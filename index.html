@@ -105,7 +105,10 @@ const MEDIAPIPE = `https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${VERSAO
 const MODELO = "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task";
 const TORNOZELO_ESQ = 27, TORNOZELO_DIR = 28;
 const LIMIAR = 0.02;       // mesmo valor do salto.py
+const RAIO = 0.1;          // raio do círculo dos pés, em alturas da imagem
+const ACOMPANHA = 0.1;     // segundos que o círculo leva para seguir os pés no chão
 const VOO_MINIMO = 0.1;    // segundos; abaixo disso é ruído da detecção
+const VOO_MAXIMO = 1.2;    // segundos (1,77 m de altura); acima disso não é salto
 const DURACAO_MAXIMA = 20; // segundos de gravação
 
 const $ = id => document.getElementById(id);
@@ -117,34 +120,58 @@ function avisar(texto, erro = false) {
   $("estado").classList.toggle("erro", erro);
 }
 
-// ---------- Cálculo (mesma lógica do salto.py, com o tempo real de cada quadro) ----------
-// quadros: [{ t: segundos, y: altura média dos tornozelos (0 = topo, 1 = base) ou null }]
+// ---------- Cálculo ----------
+// quadros: [{ t: segundos, x, y: ponto médio dos tornozelos, em alturas da imagem (y: 0 = topo, 1 = base) ou null }]
+
+// O topo do círculo fica LIMIAR acima dos tornozelos, para perceber a saída logo no início.
+const centroDoCirculo = pes => ({ x: pes.x, y: pes.y + RAIO - LIMIAR });
+
+// Recebe o estado do círculo e um quadro; devolve o novo estado.
+// pes: posição de referência no chão; saida: momento em que os pés saíram, ou null; voo: tempo do primeiro salto completo, ou 0.
+// shortcut: não mede o movimento da câmera; se ela subir e voltar em menos de VOO_MAXIMO, conta como salto.
+// Se isso acontecer na prática, rastrear o fundo da imagem.
+const CIRCULO_INICIAL = { pes: null, saida: null, t: null, semCorpo: false, voo: 0 };
+function acompanharPes(estado, { t, x, y }) {
+  if (estado.voo) return estado; // já mediu; o resto do vídeo não interessa
+  if (y === null) return { ...estado, semCorpo: true };
+
+  const noLugar = { ...estado, pes: { x, y }, saida: null, t, semCorpo: false };
+  if (!estado.pes) return noLugar;
+
+  const centro = centroDoCirculo(estado.pes);
+  const dentro = Math.hypot(x - centro.x, y - centro.y) <= RAIO;
+
+  if (estado.saida === null) {
+    if (dentro) {
+      const k = 1 - Math.exp(-(t - estado.t) / ACOMPANHA);
+      const { pes } = estado;
+      return { ...noLugar, pes: { x: pes.x + (x - pes.x) * k, y: pes.y + (y - pes.y) * k } };
+    }
+    const subiu = y < estado.pes.y - LIMIAR / 2;
+    // Saiu de lado, para baixo ou sem ser visto: o círculo só muda de lugar.
+    return subiu && !estado.semCorpo ? { ...estado, saida: t, t } : noLugar;
+  }
+
+  const voo = t - estado.saida;
+  if (voo > VOO_MAXIMO) return noLugar;
+  if (!dentro) return { ...estado, t, semCorpo: false };
+  // Se o corpo sumiu logo antes da volta, o momento da queda é desconhecido.
+  return { ...noLugar, voo: estado.semCorpo || voo < VOO_MINIMO ? 0 : voo };
+}
+
 function medirSalto(quadros) {
-  const validos = quadros.filter(q => q.y !== null).map(q => q.y).sort((a, b) => a - b);
-  if (validos.length < 10)
+  if (quadros.filter(q => q.y !== null).length < 10)
     throw new Error("O corpo não foi detectado. Grave com a pessoa inteira no quadro e boa luz.");
 
-  const chao = validos[validos.length + Math.floor(-validos.length / 4)];
-  const noAr = quadros.map(q => q.y !== null && q.y < chao - LIMIAR);
-
-  // Fica com o trecho no ar mais longo que começa e termina dentro do vídeo.
-  let melhor = null;
-  for (let i = 0; i < noAr.length; i++) {
-    if (!noAr[i]) continue;
-    const inicio = i;
-    while (i < noAr.length && noAr[i]) i++;
-    if (inicio === 0 || i === noAr.length) continue;
-    const t = quadros[i].t - quadros[inicio].t;
-    if (!melhor || t > melhor) melhor = t;
-  }
-  if (!melhor || melhor < VOO_MINIMO)
-    throw new Error("Nenhum salto completo encontrado. Comece e termine o vídeo com os pés no chão.");
+  const { voo } = quadros.reduce(acompanharPes, CIRCULO_INICIAL);
+  if (!voo)
+    throw new Error("Nenhum salto completo encontrado. Salte e volte ao mesmo lugar, com os pés sempre visíveis.");
 
   const fps = (quadros.length - 1) / (quadros[quadros.length - 1].t - quadros[0].t);
   return {
-    voo: melhor,
-    altura: 9.81 * melhor ** 2 / 8 * 100,
-    margem: 9.81 * melhor / 4 / fps * 100, // efeito de errar o tempo de voo em 1 quadro
+    voo,
+    altura: 9.81 * voo ** 2 / 8 * 100,
+    margem: 9.81 * voo / 4 / fps * 100, // efeito de errar o tempo de voo em 1 quadro
     fps
   };
 }
@@ -167,14 +194,27 @@ function carregarMediapipe() {
 
 let relogio = 0; // o MediaPipe exige tempos sempre crescentes, mesmo entre vídeos
 
-// Toca o vídeo devagar e passa cada quadro pelo MediaPipe.
+// Amarelo com os pés no chão, vermelho enquanto estão fora.
+function desenharCirculo(ctx, { pes, saida }) {
+  const { width, height } = ctx.canvas;
+  const centro = centroDoCirculo(pes);
+  ctx.beginPath();
+  ctx.arc(centro.x * height, centro.y * height, RAIO * height, 0, 2 * Math.PI);
+  ctx.lineWidth = Math.max(2, width / 250);
+  ctx.strokeStyle = saida === null ? "#ffb020" : "#d94848";
+  ctx.stroke();
+}
+
+// Toca o vídeo devagar e passa cada quadro pelo MediaPipe, até o primeiro salto completo.
 function lerQuadros(url, velocidade, mp) {
   return new Promise((resolve, reject) => {
     const quadros = [];
     const ctx = esqueleto.getContext("2d");
     const desenho = new mp.DrawingUtils(ctx);
     const base = relogio + 1000;
-    let apresentados = 0, primeiro = null;
+    let apresentados = 0, primeiro = null, circulo = CIRCULO_INICIAL;
+
+    const terminar = () => resolve({ quadros, perdidos: apresentados ? 1 - quadros.length / apresentados : 0 });
 
     const aoQuadro = (_, meta) => {
       try {
@@ -184,7 +224,10 @@ function lerQuadros(url, velocidade, mp) {
         if (!quadros.length || t > quadros[quadros.length - 1].t) {
           relogio = Math.max(relogio + 1, base + t * 1000);
           const pontos = mp.detector.detectForVideo(video, relogio).landmarks[0];
-          quadros.push({ t, y: pontos ? (pontos[TORNOZELO_ESQ].y + pontos[TORNOZELO_DIR].y) / 2 : null });
+          const media = eixo => pontos ? (pontos[TORNOZELO_ESQ][eixo] + pontos[TORNOZELO_DIR][eixo]) / 2 : null;
+          const quadro = { t, x: pontos && media("x") * video.videoWidth / video.videoHeight, y: media("y") };
+          quadros.push(quadro);
+          circulo = acompanharPes(circulo, quadro);
 
           if (esqueleto.width !== video.videoWidth) esqueleto.width = video.videoWidth;
           if (esqueleto.height !== video.videoHeight) esqueleto.height = video.videoHeight;
@@ -194,13 +237,15 @@ function lerQuadros(url, velocidade, mp) {
             desenho.drawConnectors(pontos, mp.PoseLandmarker.POSE_CONNECTIONS, { color: "#4cc79c", lineWidth: traco });
             desenho.drawLandmarks([pontos[TORNOZELO_ESQ], pontos[TORNOZELO_DIR]], { color: "#ffb020", radius: traco * 2 });
           }
+          if (circulo.pes) desenharCirculo(ctx, circulo);
           avisar(`Analisando com o MediaPipe: ${quadros.length} quadros. Mantenha esta tela aberta.`);
+          if (circulo.voo) { video.pause(); terminar(); return; }
         }
         video.requestVideoFrameCallback(aoQuadro);
       } catch (e) { reject(e); }
     };
 
-    video.onended = () => resolve({ quadros, perdidos: apresentados ? 1 - quadros.length / apresentados : 0 });
+    video.onended = terminar;
     video.onerror = () => reject(new Error("Este navegador não consegue abrir esse vídeo."));
     video.srcObject = null;
     video.src = url;

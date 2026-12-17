@@ -3,7 +3,7 @@ const assert = require("node:assert");
 const fs = require("node:fs");
 const path = require("node:path");
 
-const html = fs.readFileSync(path.join(__dirname, "index.html"), "utf8");
+const html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
 const codigo = html.slice(html.indexOf("// ---------- Configuração"), html.indexOf("// ---------- MediaPipe"));
 const medirSalto = new Function("document", codigo + "; return medirSalto;")({ getElementById: () => ({}) });
 

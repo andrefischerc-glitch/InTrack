@@ -240,19 +240,86 @@
       height: auto;
     }
     .pista {
-      padding: 26px 24px 28px;
-      gap: 18px;
+      padding: 0 0 30px;
+      display: block;
     }
     .pista .arte {
       position: relative;
-      width: calc(100% + 48px);
-      height: 290px;
-      margin: -26px -24px 0;
-      object-fit: cover;
-      object-position: top;
+      width: 100%;
+      height: auto;
     }
     .formulario {
-      padding: 34px 22px 48px;
+      display: block;
+      background: var(--papel);
+      border-radius: 26px 26px 0 0;
+      margin-top: -30px;
+      position: relative;
+      padding: 30px 22px 44px;
+    }
+    form {
+      margin: 0 auto;
+    }
+    .formulario h1 {
+      font: 700 2rem/1.1 var(--texto);
+      text-transform: none;
+      letter-spacing: 0;
+    }
+    .formulario .apoio {
+      margin: 0 0 24px;
+    }
+    label {
+      font: 600 .88rem/1.2 var(--texto);
+      letter-spacing: 0;
+      text-transform: none;
+      color: var(--tinta);
+      margin-bottom: 6px;
+    }
+    input, select, .usuario {
+      background-color: #fff;
+      border: 1.5px solid var(--linha);
+      border-radius: 12px;
+      padding: 0 14px;
+      min-height: 50px;
+    }
+    .usuario {
+      align-items: center;
+    }
+    .usuario input {
+      border: 0;
+      background-color: transparent;
+      padding: 0 0 0 2px;
+      min-height: 46px;
+    }
+    input:focus, select:focus, .usuario:focus-within {
+      border-color: var(--argila);
+      box-shadow: 0 0 0 3px rgba(196, 73, 42, .16);
+    }
+    select {
+      background-position: right 14px center;
+      padding-right: 38px;
+    }
+    .senha input {
+      padding-right: 86px;
+    }
+    .senha button {
+      right: 14px;
+      top: 50%;
+      bottom: auto;
+      transform: translateY(-50%);
+      font: 600 .85rem/1 var(--texto);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .enviar {
+      justify-content: center;
+      background: var(--argila);
+      border-radius: 12px;
+      font: 700 1.05rem/1 var(--texto);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .enviar svg {
+      display: none;
     }
   }
   @media (max-width: 420px) {

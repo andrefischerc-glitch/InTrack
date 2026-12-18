@@ -1,0 +1,110 @@
+"""Tela de cadastro (cadastro/index.html)."""
+from pathlib import Path
+
+from src.cadastro.estilo import CSS
+from src.comum.montar import documento, tag
+
+PASTA = Path(__file__).parent
+TITULO = "Criar conta · InTrack"
+DESTINO = "cadastro/index.html"
+SCRIPT = PASTA / "script.js"  # copiado para a pasta da página; o CSS (CSS) vira estilo.css
+
+ESPORTES = ["Basquete", "Vôlei", "Atletismo", "Futebol", "Handebol", "Crossfit", "Outro"]
+
+
+def campo(rotulo: str, id: str, **atributos) -> str:
+    """Rótulo + campo de texto, com o mesmo id e name."""
+    return tag("div", tag("label", rotulo, para=id), tag("input", id=id, name=id, **atributos, required=True), classe="campo")
+
+
+def campo_usuario() -> str:
+    entrada = tag("input", id="usuario", name="usuario", autocomplete="username", placeholder="seunome", required=True)
+    return tag(
+        "div",
+        tag("label", "Nome de usuário", para="usuario"),
+        tag("div", tag("span", "@"), entrada, classe="usuario"),
+        classe="campo",
+    )
+
+
+def campo_esporte() -> str:
+    opcoes = [tag("option", "Escolha", value="", selected=True, disabled=True)] + [tag("option", e) for e in ESPORTES]
+    return tag(
+        "div",
+        tag("label", "Esporte", para="esporte"),
+        tag("select", *opcoes, id="esporte", name="esporte", required=True),
+        classe="campo",
+    )
+
+
+def campo_senha() -> str:
+    entrada = tag(
+        "input", id="senha", name="senha", type="password", autocomplete="new-password",
+        minlength=8, placeholder="Mínimo de 8 caracteres", required=True,
+    )
+    mostrar = tag("button", "Mostrar", type="button", id="ver", aria_controls="senha", aria_pressed="false")
+    return tag(
+        "div",
+        tag("label", "Senha", para="senha"),
+        tag("div", entrada, mostrar, classe="senha"),
+        classe="campo",
+    )
+
+
+def termos() -> str:
+    texto = (
+        'Li e aceito os <a href="#">termos de uso</a> e a '
+        '<a href="#">política de privacidade</a>.'
+    )
+    return tag(
+        "div",
+        tag("input", id="aceito", type="checkbox", required=True),
+        tag("label", texto, para="aceito"),
+        classe="termos",
+    )
+
+
+SETA = (
+    '<svg viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">'
+    '<path d="M0 7h24M18 1l6 6-6 6"/></svg>'
+)
+
+
+def formulario() -> str:
+    return tag(
+        "form",
+        tag("h1", "Criar conta"),
+        tag("p", "Monte seu perfil de atleta e acompanhe a evolução de cada salto.", classe="apoio"),
+        campo("Nome completo", "nome", autocomplete="name", placeholder="Como você é conhecido na quadra"),
+        campo_usuario(),
+        campo("E-mail", "email", type="email", autocomplete="email", placeholder="voce@exemplo.com"),
+        tag(
+            "div",
+            campo_esporte(),
+            campo("Nascimento", "nascimento", type="date", autocomplete="bday"),
+            classe="duas",
+        ),
+        campo_senha(),
+        termos(),
+        tag("button", "Criar conta", SETA, classe="enviar", type="submit"),
+        tag("p", 'Já tem conta? <a href="#">Entrar</a>', classe="entrar"),
+        id="cadastro", novalidate=True,
+    )
+
+
+def ilustracao() -> str:
+    """Lado esquerdo: a imagem em assets/cena.png. O nome da marca já aparece nela."""
+    imagem = tag(
+        "img", classe="arte", src="../assets/cena.png", width=960, height=1042,
+        alt="Silhuetas de atletas de tênis, vôlei, futebol e basquete ligadas pela trajetória de uma bola, "
+            "ao lado de uma régua de salto vertical.",
+    )
+    return tag("aside", imagem, tag("div", "InTrack", classe="marca"), classe="pista")
+
+
+def gerar() -> str:
+    corpo = ilustracao() + "\n" + tag("main", formulario(), classe="formulario")
+    return documento(
+        TITULO, corpo, origem="src/cadastro/pagina.py",
+        estilos=["estilo.css"], scripts=["script.js"],
+    )

@@ -1,10 +1,10 @@
-// Testa o cálculo do index.html com dados simulados. Rodar: node teste_salto.js
+// Testa o cálculo de src/salto/medidor.js com dados simulados. Rodar: node teste_salto.js
 const assert = require("node:assert");
 const fs = require("node:fs");
 const path = require("node:path");
 
-const html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
-const codigo = html.slice(html.indexOf("// ---------- Configuração"), html.indexOf("// ---------- MediaPipe"));
+const fonte = fs.readFileSync(path.join(__dirname, "..", "src", "salto", "medidor.js"), "utf8");
+const codigo = fonte.slice(fonte.indexOf("// ---------- Configuração"), fonte.indexOf("// ---------- MediaPipe"));
 const medirSalto = new Function("document", codigo + "; return medirSalto;")({ getElementById: () => ({}) });
 
 const FPS = 30, CHAO = 0.75, VOO = 0.6;

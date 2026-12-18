@@ -11,6 +11,7 @@ from src.comum.montar import documento, tag
 PASTA = Path(__file__).parent
 TITULO = "Salto vertical"
 DESTINO = "salto/index.html"
+EXTRAS = [PASTA.parent / "comum" / "supabase.js", PASTA.parent / "comum" / "protecao.js"]
 SCRIPT = PASTA / "medidor.js"  # copiado para a pasta da página; o CSS (CSS) vira estilo.css
 
 
@@ -73,8 +74,8 @@ def resultado() -> str:
 
 
 def gerar() -> str:
-    corpo = tag("main", tag("h1", "Salto vertical"), tag("div", camera(), resultado(), classe="colunas"))
+    corpo = tag("main", tag("h1", "Salto vertical"), tag("button", "Sair", id="sair", classe="sair"), tag("div", camera(), resultado(), classe="colunas"))
     return documento(
         TITULO, corpo, origem="src/salto/pagina.py",
-        estilos=["estilo.css"], scripts=["medidor.js"],
+        estilos=["estilo.css"], scripts=["https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2", "supabase.js", "protecao.js", "medidor.js"],
     )

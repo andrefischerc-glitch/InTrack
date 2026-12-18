@@ -77,3 +77,14 @@ Para um bom resultado:
 ## Publicação
 
 O site é publicado pelo GitHub Pages a partir da branch `main`, pasta raiz. Os arquivos gerados precisam estar commitados.
+
+
+
+D3k1ngbr4b0%23%40
+## Login e cadastro (Supabase)
+
+- Contas, senhas e e-mails ficam no Supabase Auth; o e-mail é único (não dá para cadastrar de novo).
+- O perfil (nome, @usuario único, esporte, nascimento) fica na tabela `perfis`, criada por `supabase/schema.sql`
+  (rode uma vez em *SQL Editor*). As regras RLS fazem cada pessoa ver só o próprio perfil.
+- `src/comum/supabase.js` guarda a URL e a chave *publishable* (públicas). **Nunca** coloque a chave `secret`/`service_role` nem a senha do banco no código.
+- Páginas: `cadastro/`, `login/` e `salto/` (protegida: sem login volta para `login/`).

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Arquivo gerado por build.py a partir de src/login/pagina.py. Não edite aqui: altere o código em src/ e rode build.py. -->
+<title>Entrar · InTrack</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<aside class="pista">
+  <img class="arte" src="../assets/cena.png" width="960" height="1042" alt="Silhuetas de atletas de tênis, vôlei, futebol e basquete ligadas pela trajetória de uma bola, ao lado de uma régua de salto vertical.">
+  <div class="marca">InTrack</div>
+</aside>
+<main class="formulario">
+  <form id="login" novalidate>
+    <h1>Entrar</h1>
+    <p class="apoio">Que bom te ver de novo. Entre para medir seus saltos.</p>
+    <div class="campo">
+      <label for="email">E-mail</label>
+      <input id="email" name="email" type="email" autocomplete="email" placeholder="voce@exemplo.com" required>
+    </div>
+    <div class="campo">
+      <label for="senha">Senha</label>
+      <div class="senha">
+        <input id="senha" name="senha" type="password" autocomplete="current-password" placeholder="Sua senha" required>
+        <button type="button" id="ver" aria-controls="senha" aria-pressed="false">Mostrar</button>
+      </div>
+    </div>
+    <p id="aviso" class="aviso" role="alert" hidden></p>
+    <button class="enviar" type="submit">
+      Entrar
+      <svg viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 7h24M18 1l6 6-6 6"/></svg>
+    </button>
+    <p class="entrar">Ainda não tem conta? <a href="../cadastro/index.html">Criar conta</a></p>
+  </form>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -7,6 +7,7 @@ from src.comum.montar import documento, tag
 PASTA = Path(__file__).parent
 TITULO = "Criar conta · InTrack"
 DESTINO = "cadastro/index.html"
+EXTRAS = [PASTA.parent / "comum" / "supabase.js"]  # JavaScript comum, copiado junto
 SCRIPT = PASTA / "script.js"  # copiado para a pasta da página; o CSS (CSS) vira estilo.css
 
 ESPORTES = ["Basquete", "Vôlei", "Atletismo", "Futebol", "Handebol", "Crossfit", "Outro"]
@@ -37,10 +38,10 @@ def campo_esporte() -> str:
     )
 
 
-def campo_senha() -> str:
+def campo_senha(autocompletar: str = "new-password", dica: str = "Mínimo de 8 caracteres", minimo: int | None = 8) -> str:
     entrada = tag(
-        "input", id="senha", name="senha", type="password", autocomplete="new-password",
-        minlength=8, placeholder="Mínimo de 8 caracteres", required=True,
+        "input", id="senha", name="senha", type="password", autocomplete=autocompletar,
+        minlength=minimo, placeholder=dica, required=True,
     )
     mostrar = tag("button", "Mostrar", type="button", id="ver", aria_controls="senha", aria_pressed="false")
     return tag(
@@ -86,8 +87,9 @@ def formulario() -> str:
         ),
         campo_senha(),
         termos(),
+        tag("p", "", id="aviso", classe="aviso", role="alert", hidden=True),
         tag("button", "Criar conta", SETA, classe="enviar", type="submit"),
-        tag("p", 'Já tem conta? <a href="#">Entrar</a>', classe="entrar"),
+        tag("p", 'Já tem conta? <a href="../login/index.html">Entrar</a>', classe="entrar"),
         id="cadastro", novalidate=True,
     )
 
@@ -106,5 +108,6 @@ def gerar() -> str:
     corpo = ilustracao() + "\n" + tag("main", formulario(), classe="formulario")
     return documento(
         TITULO, corpo, origem="src/cadastro/pagina.py",
-        estilos=["estilo.css"], scripts=["script.js"],
+        estilos=["estilo.css"],
+        scripts=["https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2", "supabase.js", "script.js"],
     )

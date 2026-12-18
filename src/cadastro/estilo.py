@@ -177,6 +177,9 @@ CSS = css(
         outline_offset="3px",
     ),
     regra(".entrar", margin="18px 0 0", color="var(--suave)"),
+    regra(".aviso", margin="0 0 16px", color="#b3261e", font_weight="600"),
+    regra(".aviso.ok", color="var(--verde)"),
+    regra(".aviso[hidden]", display="none"),
     media(
         "(max-width: 820px)",
         regra("body", grid_template_columns="minmax(0, 1fr)", height="auto"),

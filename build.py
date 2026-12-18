@@ -15,9 +15,10 @@ sys.path.insert(0, str(RAIZ))
 
 from src.cadastro import pagina as cadastro  # noqa: E402
 from src.inicio import pagina as inicio  # noqa: E402
+from src.login import pagina as login  # noqa: E402
 from src.salto import pagina as salto  # noqa: E402
 
-PAGINAS = [inicio, cadastro, salto]
+PAGINAS = [inicio, cadastro, login, salto]
 
 
 def main() -> None:
@@ -30,8 +31,10 @@ def main() -> None:
         if css:  # estilo escrito em Python (estilo.py) vira o arquivo estilo.css
             (destino.parent / "estilo.css").write_text(css + "\n", encoding="utf-8", newline="\n")
             print(f"gerado: {destino.parent.relative_to(RAIZ).as_posix()}/estilo.css")
-        script = getattr(pagina, "SCRIPT", None)
-        if script:  # o JavaScript é copiado para a pasta da página
+        scripts = list(getattr(pagina, "EXTRAS", []))
+        if getattr(pagina, "SCRIPT", None):
+            scripts.append(pagina.SCRIPT)
+        for script in scripts:  # o JavaScript é copiado para a pasta da página
             shutil.copyfile(script, destino.parent / script.name)
             print(f"copiado: {destino.parent.relative_to(RAIZ).as_posix()}/{script.name}")
 

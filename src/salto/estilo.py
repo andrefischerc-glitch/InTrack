@@ -21,8 +21,9 @@ CSS = css(
         color="var(--texto)",
         font="16px/1.5 system-ui, sans-serif",
     ),
-    regra("main", max_width="1080px", margin="0 auto", padding="20px 16px 40px", display="grid", gap="20px"),
+    regra("main", max_width="1080px", margin="0 auto", padding="20px 16px 40px", display="grid", gap="20px", position="relative"),
     regra("h1", font_size="1.5rem", margin="0"),
+    regra(".sair", position="absolute", top="20px", right="16px", font="inherit", font_size=".9rem", padding="6px 14px", cursor="pointer"),
     regra("h2", font_size="1rem", margin="0 0 8px"),
     regra(".colunas", display="grid", gap="20px"),
     media(

@@ -22,7 +22,7 @@ CSS = css(
         ".pista",
         position="relative",
         overflow="hidden",
-        background="var(--argila)",
+        background="#c4391d",
         color="#fff",
         padding="40px 48px",
         display="flex",
@@ -39,7 +39,7 @@ CSS = css(
         clip_path="inset(50%)",
         white_space="nowrap",
     ),  # o nome já aparece na imagem
-    # Ilustração (assets/cena.png): ocupa a largura do painel e some suavemente na base.
+    # Ilustração (assets/cena.png): ocupa a largura do painel sem esmaecer na base.
     regra(
         ".pista .arte",
         position="absolute",
@@ -48,8 +48,6 @@ CSS = css(
         width="100%",
         height="auto",
         display="block",
-        _webkit_mask_image="linear-gradient(#000 82%, transparent)",
-        mask_image="linear-gradient(#000 82%, transparent)",
     ),
     # ---------- Lado do formulário ----------
     regra(".formulario", display="grid", place_items="center", padding="48px 32px", min_width="0"),
@@ -191,8 +189,6 @@ CSS = css(
             margin="-26px -24px 0",
             object_fit="cover",
             object_position="top",
-            _webkit_mask_image="linear-gradient(#000 62%, transparent)",
-            mask_image="linear-gradient(#000 62%, transparent)",
         ),
         regra(".formulario", padding="34px 22px 48px"),
     ),

@@ -25,7 +25,7 @@
   .pista {
     position: relative;
     overflow: hidden;
-    background: var(--argila);
+    background: #c4391d;
     color: #fff;
     padding: 40px 48px;
     display: flex;
@@ -50,8 +50,6 @@
     width: 100%;
     height: auto;
     display: block;
-    -webkit-mask-image: linear-gradient(#000 82%, transparent);
-    mask-image: linear-gradient(#000 82%, transparent);
   }
   .formulario {
     display: grid;
@@ -241,8 +239,6 @@
       margin: -26px -24px 0;
       object-fit: cover;
       object-position: top;
-      -webkit-mask-image: linear-gradient(#000 62%, transparent);
-      mask-image: linear-gradient(#000 62%, transparent);
     }
     .formulario {
       padding: 34px 22px 48px;

@@ -275,8 +275,8 @@
       margin-bottom: 6px;
     }
     input, select, .usuario {
-      background-color: #fff;
-      border: 1.5px solid var(--linha);
+      background-color: transparent;
+      border: 2px solid var(--linha);
       border-radius: 12px;
       padding: 0 14px;
       min-height: 50px;
@@ -292,7 +292,6 @@
     }
     input:focus, select:focus, .usuario:focus-within {
       border-color: var(--argila);
-      box-shadow: 0 0 0 3px rgba(196, 73, 42, .16);
     }
     select {
       background-position: right 14px center;
@@ -312,7 +311,6 @@
     }
     .enviar {
       justify-content: center;
-      background: var(--argila);
       border-radius: 12px;
       font: 700 1.05rem/1 var(--texto);
       letter-spacing: 0;

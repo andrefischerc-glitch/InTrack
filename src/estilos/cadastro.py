@@ -208,15 +208,15 @@ CSS = css(
         ),
         regra(
             "input, select, .usuario",
-            background_color="#fff",
-            border="1.5px solid var(--linha)",
+            background_color="transparent",
+            border="2px solid var(--linha)",
             border_radius="12px",
             padding="0 14px",
             min_height="50px",
         ),
         regra(".usuario", align_items="center"),
         regra(".usuario input", border="0", background_color="transparent", padding="0 0 0 2px", min_height="46px"),
-        regra("input:focus, select:focus, .usuario:focus-within", border_color="var(--argila)", box_shadow="0 0 0 3px rgba(196, 73, 42, .16)"),
+        regra("input:focus, select:focus, .usuario:focus-within", border_color="var(--argila)"),
         regra("select", background_position="right 14px center", padding_right="38px"),
         regra(".senha input", padding_right="86px"),
         regra(
@@ -232,7 +232,6 @@ CSS = css(
         regra(
             ".enviar",
             justify_content="center",
-            background="var(--argila)",
             border_radius="12px",
             font="700 1.05rem/1 var(--texto)",
             letter_spacing="0",

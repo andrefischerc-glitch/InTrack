@@ -16,24 +16,26 @@ As páginas são escritas em **Python** (pasta `src/`). O `build.py` gera os arq
 
 ```
 InTrack/
-├── build.py                    Gera as páginas a partir do código em src/
+├── build.py                    Gera o site a partir do código em src/
 ├── index.html                  GERADO: página inicial, leva ao cadastro
-├── cadastro/                   GERADO: index.html + estilo.css + script.js
-├── salto/                      GERADO: index.html + estilo.css + medidor.js
+├── cadastro/ login/ salto/     GERADO: uma pasta por tela, só com o index.html
+├── estilos/                    GERADO: arquivos .css (cadastro.css, salto.css)
+├── scripts/                    GERADO: arquivos .js copiados de src/scripts/
+├── imagens/                    Imagens do site (cena.png)
 │
 ├── src/                        Código-fonte (é aqui que se edita)
-│   ├── comum/                  montar.py (HTML em Python) e estilo.py (CSS em Python)
-│   ├── inicio/pagina.py        Página inicial
-│   ├── cadastro/               pagina.py (HTML), estilo.py (CSS), script.js
-│   └── salto/                  pagina.py (HTML), estilo.py (CSS), medidor.js (cálculo, câmera e MediaPipe)
+│   ├── paginas/                HTML escrito em Python: inicio, cadastro, login, salto
+│   ├── estilos/                CSS escrito em Python: cadastro.py, salto.py
+│   ├── scripts/                JavaScript: cadastro, login, medidor (cálculo, câmera e MediaPipe), supabase, protecao
+│   └── comum/                  montar.py (gera HTML) e estilo.py (gera CSS)
 │
-├── assets/                     Imagens usadas pelas páginas (cena.png)
+├── supabase/schema.sql         Tabelas e regras de segurança do banco
 └── visao-computacional/
     ├── salto.py                Versão em Python, para testar com vídeos gravados
-    └── teste_salto.js          Testes do cálculo de src/salto/medidor.js
+    └── teste_salto.js          Testes do cálculo de src/scripts/medidor.js
 ```
 
-**Não edite os arquivos gerados** (os `index.html`, os `estilo.css` e as cópias dos `.js` dentro de `cadastro/` e `salto/`): eles são sobrescritos pelo `build.py`. Mude o código em `src/` e gere de novo.
+**Não edite os arquivos gerados** (os `index.html`, `estilos/` e `scripts/`): eles são sobrescritos pelo `build.py`. Mude o código em `src/` e gere de novo. `imagens/` não é gerada: é só colocar as imagens lá.
 
 ## Como rodar
 
@@ -86,5 +88,5 @@ D3k1ngbr4b0%23%40
 - Contas, senhas e e-mails ficam no Supabase Auth; o e-mail é único (não dá para cadastrar de novo).
 - O perfil (nome, @usuario único, esporte, nascimento) fica na tabela `perfis`, criada por `supabase/schema.sql`
   (rode uma vez em *SQL Editor*). As regras RLS fazem cada pessoa ver só o próprio perfil.
-- `src/comum/supabase.js` guarda a URL e a chave *publishable* (públicas). **Nunca** coloque a chave `secret`/`service_role` nem a senha do banco no código.
+- `src/scripts/supabase.js` guarda a URL e a chave *publishable* (públicas). **Nunca** coloque a chave `secret`/`service_role` nem a senha do banco no código.
 - Páginas: `cadastro/`, `login/` e `salto/` (protegida: sem login volta para `login/`).

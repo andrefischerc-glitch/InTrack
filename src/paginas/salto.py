@@ -3,16 +3,14 @@
 O cálculo, a câmera e o MediaPipe ficam em medidor.js; o teste do cálculo está em
 visao-computacional/teste_salto.js.
 """
-from pathlib import Path
-
-from src.salto.estilo import CSS
 from src.comum.montar import documento, tag
+from src.estilos.salto import CSS
+from src.paginas.cadastro import SUPABASE_CDN
 
-PASTA = Path(__file__).parent
 TITULO = "Salto vertical"
 DESTINO = "salto/index.html"
-EXTRAS = [PASTA.parent / "comum" / "supabase.js", PASTA.parent / "comum" / "protecao.js"]
-SCRIPT = PASTA / "medidor.js"  # copiado para a pasta da página; o CSS (CSS) vira estilo.css
+ESTILO = "salto"  # CSS escrito em src/estilos/salto.py, gerado em estilos/salto.css
+SCRIPTS = ["supabase.js", "protecao.js", "medidor.js"]  # de src/scripts/, copiados para scripts/
 
 
 def camera() -> str:
@@ -76,6 +74,7 @@ def resultado() -> str:
 def gerar() -> str:
     corpo = tag("main", tag("h1", "Salto vertical"), tag("button", "Sair", id="sair", classe="sair"), tag("div", camera(), resultado(), classe="colunas"))
     return documento(
-        TITULO, corpo, origem="src/salto/pagina.py",
-        estilos=["estilo.css"], scripts=["https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2", "supabase.js", "protecao.js", "medidor.js"],
+        TITULO, corpo, origem="src/paginas/salto.py",
+        estilos=[f"../estilos/{ESTILO}.css"],
+        scripts=[SUPABASE_CDN] + [f"../scripts/{s}" for s in SCRIPTS],
     )

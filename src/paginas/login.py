@@ -1,15 +1,12 @@
 """Tela de login (login/index.html). Usa o mesmo visual do cadastro."""
-from pathlib import Path
-
-from src.cadastro.estilo import CSS
-from src.cadastro.pagina import SETA, campo, campo_senha, ilustracao
+from src.estilos.cadastro import CSS
+from src.paginas.cadastro import SETA, SUPABASE_CDN, campo, campo_senha, ilustracao
 from src.comum.montar import documento, tag
 
-PASTA = Path(__file__).parent
 TITULO = "Entrar · InTrack"
 DESTINO = "login/index.html"
-SCRIPT = PASTA / "script.js"
-EXTRAS = [PASTA.parent / "comum" / "supabase.js"]
+ESTILO = "cadastro"  # usa o mesmo visual do cadastro
+SCRIPTS = ["supabase.js", "login.js"]
 
 
 def formulario() -> str:
@@ -29,7 +26,7 @@ def formulario() -> str:
 def gerar() -> str:
     corpo = ilustracao() + "\n" + tag("main", formulario(), classe="formulario")
     return documento(
-        TITULO, corpo, origem="src/login/pagina.py",
-        estilos=["estilo.css"],
-        scripts=["https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2", "supabase.js", "script.js"],
+        TITULO, corpo, origem="src/paginas/login.py",
+        estilos=[f"../estilos/{ESTILO}.css"],
+        scripts=[SUPABASE_CDN] + [f"../scripts/{s}" for s in SCRIPTS],
     )

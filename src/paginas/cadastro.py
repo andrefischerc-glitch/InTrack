@@ -1,14 +1,12 @@
 """Tela de cadastro (cadastro/index.html)."""
-from pathlib import Path
-
-from src.cadastro.estilo import CSS
+from src.estilos.cadastro import CSS
 from src.comum.montar import documento, tag
 
-PASTA = Path(__file__).parent
 TITULO = "Criar conta · InTrack"
 DESTINO = "cadastro/index.html"
-EXTRAS = [PASTA.parent / "comum" / "supabase.js"]  # JavaScript comum, copiado junto
-SCRIPT = PASTA / "script.js"  # copiado para a pasta da página; o CSS (CSS) vira estilo.css
+SUPABASE_CDN = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"
+ESTILO = "cadastro"  # CSS escrito em src/estilos/cadastro.py, gerado em estilos/cadastro.css
+SCRIPTS = ["supabase.js", "cadastro.js"]  # de src/scripts/, copiados para scripts/
 
 ESPORTES = ["Basquete", "Vôlei", "Atletismo", "Futebol", "Handebol", "Crossfit", "Outro"]
 
@@ -95,9 +93,9 @@ def formulario() -> str:
 
 
 def ilustracao() -> str:
-    """Lado esquerdo: a imagem em assets/cena.png. O nome da marca já aparece nela."""
+    """Lado esquerdo: a imagem em imagens/cena.png. O nome da marca já aparece nela."""
     imagem = tag(
-        "img", classe="arte", src="../assets/cena.png", width=960, height=1042,
+        "img", classe="arte", src="../imagens/cena.png", width=960, height=1042,
         alt="Silhuetas de atletas de tênis, vôlei, futebol e basquete ligadas pela trajetória de uma bola, "
             "ao lado de uma régua de salto vertical.",
     )
@@ -107,7 +105,7 @@ def ilustracao() -> str:
 def gerar() -> str:
     corpo = ilustracao() + "\n" + tag("main", formulario(), classe="formulario")
     return documento(
-        TITULO, corpo, origem="src/cadastro/pagina.py",
-        estilos=["estilo.css"],
-        scripts=["https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2", "supabase.js", "script.js"],
+        TITULO, corpo, origem="src/paginas/cadastro.py",
+        estilos=[f"../estilos/{ESTILO}.css"],
+        scripts=[SUPABASE_CDN] + [f"../scripts/{s}" for s in SCRIPTS],
     )

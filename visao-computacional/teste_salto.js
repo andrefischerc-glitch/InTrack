@@ -40,4 +40,13 @@ recusa(filmar(t => (t > 1.4 && t < 1.8 ? { x: null, y: null } : {})));
 // Vale o primeiro salto completo, mesmo que depois venha outro mais longo.
 perto(filmar(t => (t > 1.9 && t < 2.8 ? { y: CHAO - 2 * (t - 1.9) * (2.8 - t) } : {})));
 
+// Detalhes para diagnóstico: instante de saída e de volta, quadros no ar e quanto o pé subiu.
+{
+  const r = medirSalto(filmar());
+  assert.ok(Math.abs(r.decolagem - 1) <= 2 / FPS, `decolagem: ${r.decolagem}`);
+  assert.ok(Math.abs(r.pouso - 1.6) <= 2 / FPS, `pouso: ${r.pouso}`);
+  assert.ok(Math.abs(r.quadrosVoo - VOO * FPS) <= 3, `quadros no ar: ${r.quadrosVoo}`);
+  assert.ok(Math.abs(r.subida - 0.18) <= 0.02, `subida: ${r.subida}`);
+}
+
 console.log("Tudo certo.");

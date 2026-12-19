@@ -28,6 +28,13 @@
         </label>
         <button id="baixar" hidden>Baixar vídeo</button>
       </div>
+      <div class="ajuste">
+        <label for="raio">Tamanho do círculo</label>
+        <input id="raio" type="range" min="5" max="20" step="1" value="10">
+        <output id="raioValor" for="raio">10%</output>
+        <button id="raioPadrao" type="button">Padrão</button>
+      </div>
+      <p class="suave">O círculo aparece em volta dos seus pés durante a análise. Maior: ignora passinhos e balanços. Menor: percebe a saída do chão mais cedo. Vale para a próxima medição.</p>
     </section>
     <section class="painel">
       <h2>Último salto</h2>

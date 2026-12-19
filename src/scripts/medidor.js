@@ -4,7 +4,8 @@ const MEDIAPIPE = `https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${VERSAO
 const MODELO = "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task";
 const TORNOZELO_ESQ = 27, TORNOZELO_DIR = 28;
 const LIMIAR = 0.02;       // mesmo valor do salto.py
-const RAIO = 0.1;          // raio do círculo dos pés, em alturas da imagem
+const RAIO_PADRAO = 0.1;   // raio do círculo dos pés, em alturas da imagem
+let RAIO = RAIO_PADRAO;    // a pessoa ajusta na tela (ver "Interface")
 const ACOMPANHA = 0.1;     // segundos que o círculo leva para seguir os pés no chão
 const VOO_MINIMO = 0.1;    // segundos; abaixo disso é ruído da detecção
 const VOO_MAXIMO = 1.2;    // segundos (1,77 m de altura); acima disso não é salto
@@ -299,6 +300,20 @@ function ocupar(sim) {
   $("rotuloArquivo").classList.toggle("desativado", sim);
   $("baixar").hidden = sim || !urlVideo;
 }
+
+// Tamanho do círculo: a pessoa ajusta no controle e a escolha fica guardada no aparelho.
+function definirRaio(valor, salvar = true) {
+  const v = Math.min(0.2, Math.max(0.05, Number(valor) || RAIO_PADRAO));
+  RAIO = v;
+  $("raio").value = Math.round(v * 100);
+  $("raioValor").textContent = Math.round(v * 100) + "%";
+  if (salvar) try { localStorage.setItem("raio", String(v)); } catch {}
+}
+$("raio").addEventListener("input", () => definirRaio($("raio").value / 100));
+$("raioPadrao").addEventListener("click", () => definirRaio(RAIO_PADRAO));
+let raioGuardado = null;
+try { raioGuardado = localStorage.getItem("raio"); } catch {}
+definirRaio(raioGuardado === null ? RAIO_PADRAO : raioGuardado, false);
 
 let tentativas = [];
 try { tentativas = JSON.parse(localStorage.getItem("saltos")) || []; } catch {}

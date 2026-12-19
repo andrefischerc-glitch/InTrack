@@ -61,6 +61,9 @@ CSS = css(
     regra("#estado", margin="12px 0", min_height="3em"),
     regra("#estado.erro", color="var(--gravar)", font_weight="600"),
     regra(".botoes", display="flex", flex_wrap="wrap", gap="10px"),
+    regra(".ajuste", display="flex", align_items="center", flex_wrap="wrap", gap="10px", margin_top="14px"),
+    regra(".ajuste input", flex="1 1 140px", accent_color="var(--acao)", min_width="120px"),
+    regra(".ajuste output", min_width="3ch", text_align="right", font_variant_numeric="tabular-nums"),
     regra(
         "button, .arquivo",
         font="inherit",

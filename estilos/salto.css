@@ -104,6 +104,23 @@
     flex-wrap: wrap;
     gap: 10px;
   }
+  .ajuste {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .ajuste input {
+    flex: 1 1 140px;
+    accent-color: var(--acao);
+    min-width: 120px;
+  }
+  .ajuste output {
+    min-width: 3ch;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
   button, .arquivo {
     font: inherit;
     font-weight: 600;

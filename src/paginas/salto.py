@@ -34,7 +34,21 @@ def camera() -> str:
         tag("button", "Baixar vídeo", id="baixar", hidden=True),
         classe="botoes",
     )
-    return tag("section", palco, estado, botoes)
+    ajuste = tag(
+        "div",
+        tag("label", "Tamanho do círculo", para="raio"),
+        tag("input", id="raio", type="range", min=5, max=20, step=1, value=10),
+        tag("output", "10%", id="raioValor", **{"for": "raio"}),
+        tag("button", "Padrão", id="raioPadrao", type="button"),
+        classe="ajuste",
+    )
+    dica = tag(
+        "p",
+        "O círculo aparece em volta dos seus pés durante a análise. Maior: ignora passinhos e balanços. "
+        "Menor: percebe a saída do chão mais cedo. Vale para a próxima medição.",
+        classe="suave",
+    )
+    return tag("section", palco, estado, botoes, ajuste, dica)
 
 
 def resultado() -> str:

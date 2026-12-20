@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guia de estilo · InTrack</title>
+<!-- Guia escrito à mão (não é gerado pelo build.py). Fonte da verdade: src/estilos/cadastro.py. Se o estilo do cadastro mudar, atualize este guia. -->
+<style>
+:root{
+  --argila:#c4492a; --tinta:#14201b; --papel:#f4efe6; --linha:#cdc3b1; --suave:#5d675f; --verde:#0b6b4f;
+  --pista:#c4391d; --erro:#b3261e; --linha-hover:#a89d88; --placeholder:#a39b8b;
+  --titulo:"Bahnschrift","Arial Narrow","Helvetica Neue Condensed","Roboto Condensed",sans-serif;
+  --texto:"Segoe UI","Helvetica Neue",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--papel);color:var(--tinta);font:16px/1.55 var(--texto)}
+a{color:var(--verde);font-weight:600;text-underline-offset:3px}
+code,.mono{font-family:Consolas,"Cascadia Mono",monospace;font-size:.88em}
+code{background:#e9e2d3;padding:1px 6px;border-radius:4px}
+
+/* ---------- Estrutura do guia ---------- */
+.capa{background:var(--pista);color:#fff;padding:56px 6vw 48px;position:relative;overflow:hidden}
+.capa small{font:700 .78rem/1 var(--titulo);letter-spacing:.24em;text-transform:uppercase;opacity:.9}
+.capa h1{margin:14px 0 10px;font:700 clamp(2.6rem,7vw,4.6rem)/.95 var(--titulo);text-transform:uppercase;letter-spacing:.01em}
+.capa p{margin:0;max-width:54ch;font-size:1.1rem;opacity:.95}
+.capa::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,#ff9a1f 0%,rgba(255,154,31,0) 70%);opacity:.7}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:0 48px;max-width:1180px;margin:0 auto;padding:0 6vw}
+nav.indice{position:sticky;top:0;align-self:start;padding:32px 0;max-height:100vh;overflow:auto}
+nav.indice a{display:block;padding:5px 0;color:var(--suave);font-weight:600;font-size:.92rem;text-decoration:none}
+nav.indice a:hover{color:var(--argila)}
+nav.indice b{display:block;margin:0 0 10px;font:700 .74rem/1 var(--titulo);letter-spacing:.2em;text-transform:uppercase;color:var(--tinta)}
+main{padding:32px 0 96px;min-width:0}
+section{padding:36px 0;border-top:2px solid var(--linha)}
+section:first-child{border-top:0;padding-top:8px}
+h2{margin:0 0 6px;font:700 2rem/1.05 var(--titulo);text-transform:uppercase;letter-spacing:.01em}
+h2 .n{color:var(--argila);margin-right:10px}
+h3{margin:30px 0 10px;font:700 .8rem/1 var(--titulo);letter-spacing:.2em;text-transform:uppercase;color:var(--suave)}
+.lede{margin:0 0 22px;color:var(--suave);max-width:68ch}
+p{margin:0 0 12px}
+ul{margin:0 0 12px;padding-left:20px} li{margin-bottom:4px}
+
+table{width:100%;border-collapse:collapse;font-size:.94rem;margin:8px 0 6px}
+th{text-align:left;font:700 .72rem/1 var(--titulo);letter-spacing:.18em;text-transform:uppercase;color:var(--suave);padding:0 12px 10px 0;border-bottom:2px solid var(--linha)}
+td{padding:10px 12px 10px 0;border-bottom:1px solid #e2dacb;vertical-align:top}
+.tabela{overflow-x:auto}
+
+.regras{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}
+.faca,.evite{padding:16px 18px;border-left:4px solid var(--verde);background:#ece6d9}
+.evite{border-color:var(--erro)}
+.faca b,.evite b{display:block;font:700 .74rem/1 var(--titulo);letter-spacing:.2em;text-transform:uppercase;margin-bottom:8px;color:var(--verde)}
+.evite b{color:var(--erro)}
+.faca p,.evite p,.faca ul,.evite ul{margin-bottom:6px;font-size:.94rem}
+.nota{padding:14px 18px;background:#ece6d9;border-left:4px solid var(--argila);margin:16px 0;font-size:.95rem}
+
+/* ---------- Cores ---------- */
+.cores{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;margin:12px 0}
+.cor{background:#fff;border:1px solid var(--linha)}
+.cor .amostra{height:92px;display:flex;align-items:flex-end;padding:10px 12px;font:700 .74rem/1 var(--titulo);letter-spacing:.18em;text-transform:uppercase}
+.cor .info{padding:12px 14px;font-size:.88rem}
+.cor .info strong{display:block;font-size:1rem}
+.cor .info .mono{color:var(--suave)}
+.cor .info p{margin:6px 0 0;color:var(--suave)}
+
+/* ---------- Tipografia ---------- */
+.escala{display:grid;gap:0}
+.escala>div{display:grid;grid-template-columns:150px 1fr;gap:20px;align-items:baseline;padding:16px 0;border-bottom:1px solid #e2dacb}
+.escala .rotulo{font-size:.82rem;color:var(--suave)}
+.escala .rotulo b{display:block;color:var(--tinta);font-size:.9rem}
+
+/* ---------- Painéis de demonstração ---------- */
+.palco{background:var(--papel);border:2px dashed var(--linha);padding:28px;margin:12px 0}
+.palco.larg{max-width:470px}
+.palco.mobile{max-width:375px;padding:22px}
+.legenda{font:700 .72rem/1 var(--titulo);letter-spacing:.2em;text-transform:uppercase;color:var(--suave);margin:18px 0 6px}
+
+/* ---------- Componentes (réplica fiel do cadastro.css, escopada) ---------- */
+.c label{display:block;font:700 .74rem/1 var(--titulo);letter-spacing:.2em;text-transform:uppercase;color:var(--suave);margin-bottom:4px}
+.c .campo{margin-bottom:20px}
+.c input,.c select{width:100%;font:inherit;font-size:1.05rem;color:var(--tinta);background:transparent;border:0;border-bottom:2px solid var(--linha);border-radius:0;padding:8px 0 9px;min-height:44px;transition:border-color .15s}
+.c input::placeholder{color:var(--placeholder)}
+.c input:hover,.c select:hover{border-color:var(--linha-hover)}
+.c input:focus,.c select:focus{outline:none;border-color:var(--argila)}
+.c input.forcar-hover{border-color:var(--linha-hover)}
+.c input.forcar-foco{border-color:var(--argila)}
+.c select{appearance:none;cursor:pointer;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1.5l6 6 6-6' fill='none' stroke='%2314201b' stroke-width='2'/%3E%3C/svg%3E") right 2px center no-repeat}
+.c .usuario{display:flex;align-items:baseline;border-bottom:2px solid var(--linha);transition:border-color .15s}
+.c .usuario:hover{border-color:var(--linha-hover)}
+.c .usuario:focus-within{border-color:var(--argila)}
+.c .usuario span{color:var(--argila);font-weight:700;font-size:1.05rem;padding-right:2px}
+.c .usuario input{border:0}
+.c .senha{position:relative}
+.c .senha input{padding-right:76px}
+.c .senha button{position:absolute;right:0;bottom:6px;border:0;background:none;cursor:pointer;min-height:32px;font:700 .74rem/1 var(--titulo);letter-spacing:.18em;text-transform:uppercase;color:var(--verde);padding:4px 0 4px 8px}
+.c .termos{display:flex;gap:12px;align-items:flex-start;margin:6px 0;font-size:.92rem;color:var(--suave)}
+.c .termos input{width:20px;min-height:20px;height:20px;margin:2px 0 0;padding:0;flex:none;accent-color:var(--argila)}
+.c .termos label{all:unset;cursor:pointer}
+.c .enviar{width:100%;display:flex;justify-content:space-between;align-items:center;cursor:pointer;border:0;background:var(--tinta);color:var(--papel);padding:0 22px;min-height:58px;font:700 1.15rem/1 var(--titulo);letter-spacing:.16em;text-transform:uppercase;transition:background .15s,transform .15s}
+.c .enviar svg{width:26px;height:14px;transition:transform .2s}
+.c .enviar:hover,.c .enviar.forcar-hover{background:var(--argila)}
+.c .enviar:hover svg,.c .enviar.forcar-hover svg{transform:translateX(5px)}
+.c .enviar:active{transform:translateY(1px)}
+.c .enviar[disabled]{opacity:.6;cursor:not-allowed}
+.c .aviso{margin:0 0 16px;color:var(--erro);font-weight:600}
+.c .aviso.ok{color:var(--verde)}
+.c .entrar{margin:18px 0 0;color:var(--suave)}
+.c .duas{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.c button:focus-visible,.c a:focus-visible{outline:3px solid var(--verde);outline-offset:3px}
+
+/* Variante celular (<= 820px): campos em caixa */
+.c.m label{font:600 .88rem/1.2 var(--texto);letter-spacing:0;text-transform:none;color:var(--tinta);margin-bottom:6px}
+.c.m input,.c.m select,.c.m .usuario{background-color:transparent;border:2px solid var(--linha);border-radius:12px;padding:0 14px;min-height:50px}
+.c.m .usuario{align-items:center}
+.c.m .usuario input{border:0;padding:0 0 0 2px;min-height:46px}
+.c.m input:focus,.c.m select:focus,.c.m .usuario:focus-within{border-color:var(--argila)}
+.c.m select{background-position:right 14px center;padding-right:38px}
+.c.m .senha input{padding-right:86px}
+.c.m .senha button{right:14px;top:50%;bottom:auto;transform:translateY(-50%);font:600 .85rem/1 var(--texto);letter-spacing:0;text-transform:none}
+.c.m .enviar{justify-content:center;border-radius:12px;font:700 1.05rem/1 var(--texto);letter-spacing:0;text-transform:none}
+.c.m .enviar svg{display:none}
+
+/* ---------- Layout demo ---------- */
+.maquete{display:grid;grid-template-columns:5fr 6fr;height:210px;border:2px solid var(--tinta);margin:12px 0;max-width:640px}
+.maquete .a{background:var(--pista);color:#fff;display:grid;place-items:center;font:700 .74rem/1 var(--titulo);letter-spacing:.2em;text-transform:uppercase}
+.maquete .b{background:var(--papel);display:grid;place-items:center;font:700 .74rem/1 var(--titulo);letter-spacing:.2em;text-transform:uppercase;color:var(--suave)}
+.maquete .b i{display:block;width:62%;height:6px;background:var(--linha);margin:8px 0}
+.maquete.cel{grid-template-columns:1fr;grid-template-rows:90px 1fr;width:150px;height:260px}
+.maquete.cel .b{border-radius:18px 18px 0 0;margin-top:-14px;align-content:center}
+
+.degraus{display:flex;flex-wrap:wrap;gap:10px 18px;margin:10px 0}
+.degraus div{display:flex;align-items:center;gap:8px;font-size:.88rem;color:var(--suave)}
+.degraus i{display:block;background:var(--argila)}
+
+.raios{display:flex;gap:28px;flex-wrap:wrap;margin:10px 0}
+.raios div{font-size:.88rem;color:var(--suave)}
+.raios i{display:block;width:96px;height:54px;border:2px solid var(--tinta);margin-bottom:6px}
+
+pre{margin:10px 0;padding:18px 20px;background:var(--tinta);color:#e8e1d2;overflow:auto;font:.84rem/1.6 Consolas,"Cascadia Mono",monospace}
+pre .c1{color:#8d9a92} pre .c2{color:#f08a68} pre .c3{color:#7fd1b0}
+
+footer{max-width:1180px;margin:0 auto;padding:24px 6vw 60px;color:var(--suave);font-size:.88rem;border-top:2px solid var(--linha)}
+
+@media (max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  nav.indice{position:static;padding:20px 0 0;max-height:none;display:flex;flex-wrap:wrap;gap:4px 16px}
+  nav.indice b{width:100%}
+  .regras{grid-template-columns:1fr}
+  .escala>div{grid-template-columns:1fr;gap:4px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="capa">
+  <small>InTrack · Sistema visual v1.0</small>
+  <h1>Guia de estilo</h1>
+  <p>O visual do InTrack nasce da tela de cadastro: papel quente, tinta verde-escura, argila de pista de atletismo e títulos condensados de placar esportivo. Este guia documenta o que já existe e como repetir.</p>
+</header>
+
+<div class="layout">
+<nav class="indice" aria-label="Índice">
+  <b>Neste guia</b>
+  <a href="#essencia">1 · Essência</a>
+  <a href="#cores">2 · Cores</a>
+  <a href="#tipografia">3 · Tipografia</a>
+  <a href="#layout">4 · Layout e espaço</a>
+  <a href="#forma">5 · Formas e bordas</a>
+  <a href="#componentes">6 · Componentes</a>
+  <a href="#estados">7 · Estados</a>
+  <a href="#imagem">8 · Ilustração</a>
+  <a href="#movimento">9 · Movimento</a>
+  <a href="#acessibilidade">10 · Acessibilidade</a>
+  <a href="#voz">11 · Voz e textos</a>
+  <a href="#tokens">12 · Tokens e código</a>
+  <a href="#lacunas">13 · Lacunas e decisões</a>
+</nav>
+
+<main>
+
+<!-- 1 -->
+<section id="essencia">
+  <h2><span class="n">01</span>Essência</h2>
+  <p class="lede">Atlético, direto e quente. É um placar de quadra impresso em papel: pouca decoração, muito contraste, uma cor de energia.</p>
+  <table>
+    <tr><th>Princípio</th><th>Na prática</th></tr>
+    <tr><td><b>Papel, não branco</b></td><td>O fundo é sempre <code>--papel</code> (#f4efe6), nunca <code>#fff</code>. Dá calor e diferencia o InTrack de apps genéricos.</td></tr>
+    <tr><td><b>Uma cor de energia</b></td><td>Argila (<code>--argila</code>) é o único acento vivo: foco, @, hover do botão. Verde é só para ação secundária e confirmação.</td></tr>
+    <tr><td><b>Tinta, não preto</b></td><td>Texto e botão primário usam <code>--tinta</code> (#14201b), um verde quase preto, em vez de #000.</td></tr>
+    <tr><td><b>Condensado = esporte</b></td><td>Títulos e rótulos em maiúsculas condensadas com espaçamento largo remetem a placar e numeração de camisa.</td></tr>
+    <tr><td><b>Linhas, não caixas</b></td><td>No desktop os campos são só uma linha inferior. As caixas arredondadas só aparecem no celular, onde o dedo precisa de área clara.</td></tr>
+    <tr><td><b>Sem sombras</b></td><td>Profundidade vem de contraste de cor e de sobreposição (a folha clara sobe sobre a ilustração no celular), nunca de box-shadow.</td></tr>
+  </table>
+</section>
+
+<!-- 2 -->
+<section id="cores">
+  <h2><span class="n">02</span>Cores</h2>
+  <p class="lede">Seis cores oficiais em <code>:root</code> mais quatro de apoio escritas direto no CSS do cadastro. Contrastes calculados (WCAG) sobre o papel.</p>
+
+  <h3>Base</h3>
+  <div class="cores">
+    <div class="cor"><div class="amostra" style="background:#f4efe6;color:#14201b">Aa</div><div class="info"><strong>Papel</strong><span class="mono">--papel · #f4efe6</span><p>Fundo de toda página e da folha do formulário. Cor de texto sobre botão escuro.</p></div></div>
+    <div class="cor"><div class="amostra" style="background:#14201b;color:#f4efe6">Aa</div><div class="info"><strong>Tinta</strong><span class="mono">--tinta · #14201b</span><p>Texto principal, títulos, botão primário. 14,6:1 sobre papel.</p></div></div>
+    <div class="cor"><div class="amostra" style="background:#5d675f;color:#fff">Aa</div><div class="info"><strong>Suave</strong><span class="mono">--suave · #5d675f</span><p>Texto de apoio, rótulos, subtítulos. 5,1:1 sobre papel (passa AA).</p></div></div>
+    <div class="cor"><div class="amostra" style="background:#cdc3b1;color:#14201b">Aa</div><div class="info"><strong>Linha</strong><span class="mono">--linha · #cdc3b1</span><p>Bordas de campos e divisórias. Hover usa #a89d88.</p></div></div>
+  </div>
+
+  <h3>Acento e ação</h3>
+  <div class="cores">
+    <div class="cor"><div class="amostra" style="background:#c4492a;color:#fff">Aa</div><div class="info"><strong>Argila</strong><span class="mono">--argila · #c4492a</span><p>Foco, “@”, hover do botão primário, checkbox. 4,2:1 sobre papel: use em texto grande ou elementos gráficos.</p></div></div>
+    <div class="cor"><div class="amostra" style="background:#0b6b4f;color:#fff">Aa</div><div class="info"><strong>Verde</strong><span class="mono">--verde · #0b6b4f</span><p>Links, “Mostrar senha”, anel de foco do teclado, mensagem de sucesso. 5,7:1.</p></div></div>
+    <div class="cor"><div class="amostra" style="background:#c4391d;color:#fff">Aa</div><div class="info"><strong>Pista</strong><span class="mono">#c4391d (sem variável)</span><p>Fundo do painel da ilustração; ponto da identidade. Branco sobre ela: 5,3:1.</p></div></div>
+    <div class="cor"><div class="amostra" style="background:#b3261e;color:#fff">Aa</div><div class="info"><strong>Erro</strong><span class="mono">#b3261e (sem variável)</span><p>Mensagens de erro (<code>.aviso</code>). 5,7:1 sobre papel.</p></div></div>
+  </div>
+
+  <h3>Auxiliares</h3>
+  <div class="cores">
+    <div class="cor"><div class="amostra" style="background:#a39b8b;color:#14201b">Aa</div><div class="info"><strong>Placeholder</strong><span class="mono">#a39b8b</span><p>Só para texto-exemplo dentro de campos. 2,4:1: nunca para informação essencial.</p></div></div>
+    <div class="cor"><div class="amostra" style="background:#a89d88;color:#14201b">Aa</div><div class="info"><strong>Linha em hover</strong><span class="mono">#a89d88</span><p>Borda inferior/caixa do campo quando o mouse passa.</p></div></div>
+  </div>
+
+  <h3>Regras de uso</h3>
+  <div class="regras">
+    <div class="faca"><b>Faça</b><ul>
+      <li>Proporção aproximada: 70% papel, 20% tinta, 8% pista/argila, 2% verde.</li>
+      <li>Texto longo em tinta; secundário em suave.</li>
+      <li>Verde para o que é clicável em texto (links, “Mostrar”).</li>
+    </ul></div>
+    <div class="evite"><b>Evite</b><ul>
+      <li>Fundo branco puro ou preto puro.</li>
+      <li>Argila e verde lado a lado como pares decorativos.</li>
+      <li>Texto em argila para parágrafos (4,2:1 não passa AA em texto pequeno).</li>
+      <li>Degradês, sombras e cores novas sem passar por este guia.</li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section id="tipografia">
+  <h2><span class="n">03</span>Tipografia</h2>
+  <p class="lede">Duas famílias do sistema, sem arquivo de fonte para baixar: uma condensada para títulos e rótulos, uma humanista para leitura.</p>
+  <table>
+    <tr><th>Papel</th><th>Variável</th><th>Pilha</th></tr>
+    <tr><td><b>Título</b></td><td><code>--titulo</code></td><td class="mono">"Bahnschrift", "Arial Narrow", "Helvetica Neue Condensed", "Roboto Condensed", sans-serif</td></tr>
+    <tr><td><b>Texto</b></td><td><code>--texto</code></td><td class="mono">"Segoe UI", "Helvetica Neue", Roboto, Arial, sans-serif</td></tr>
+  </table>
+
+  <h3>Escala</h3>
+  <div class="escala">
+    <div><div class="rotulo"><b>Título de página</b>desktop · 700 2,6rem/1<br>MAIÚSCULAS · +.01em</div><div style="font:700 2.6rem/1 var(--titulo);text-transform:uppercase;letter-spacing:.01em">Criar conta</div></div>
+    <div><div class="rotulo"><b>Título (celular)</b>700 2rem/1,1 em <i>texto</i><br>caixa normal</div><div style="font:700 2rem/1.1 var(--texto)">Criar conta</div></div>
+    <div><div class="rotulo"><b>Texto de apoio</b>16px/1,5 · cor suave</div><div style="color:var(--suave)">Monte seu perfil de atleta e acompanhe a evolução de cada salto.</div></div>
+    <div><div class="rotulo"><b>Rótulo (desktop)</b>700 .74rem/1 · +.2em<br>MAIÚSCULAS · cor suave</div><div style="font:700 .74rem/1 var(--titulo);letter-spacing:.2em;text-transform:uppercase;color:var(--suave)">Nome completo</div></div>
+    <div><div class="rotulo"><b>Rótulo (celular)</b>600 .88rem/1,2 em <i>texto</i><br>cor tinta</div><div style="font:600 .88rem/1.2 var(--texto)">Nome completo</div></div>
+    <div><div class="rotulo"><b>Valor do campo</b>inherit · 1.05rem</div><div style="font-size:1.05rem">voce@exemplo.com</div></div>
+    <div><div class="rotulo"><b>Botão primário</b>700 1.15rem/1 · +.16em<br>MAIÚSCULAS (celular: 1.05rem, caixa normal)</div><div style="font:700 1.15rem/1 var(--titulo);letter-spacing:.16em;text-transform:uppercase">Criar conta</div></div>
+    <div><div class="rotulo"><b>Ação inline</b>700 .74rem/1 · +.18em<br>MAIÚSCULAS · verde</div><div style="font:700 .74rem/1 var(--titulo);letter-spacing:.18em;text-transform:uppercase;color:var(--verde)">Mostrar</div></div>
+    <div><div class="rotulo"><b>Texto auxiliar</b>.92rem · cor suave</div><div style="font-size:.92rem;color:var(--suave)">Li e aceito os termos de uso e a política de privacidade.</div></div>
+  </div>
+
+  <div class="nota"><b>Regra de ouro:</b> a família condensada sempre vem em MAIÚSCULAS com espaçamento entre letras. No celular, a mesma hierarquia passa para a família de texto em caixa normal, porque o condensado em caixa alta cansa em telas pequenas.</div>
+</section>
+
+<!-- 4 -->
+<section id="layout">
+  <h2><span class="n">04</span>Layout e espaço</h2>
+  <p class="lede">Duas metades: a pista (ilustração) e a folha (conteúdo). No celular a folha sobe sobre a imagem.</p>
+
+  <div style="display:flex;gap:40px;flex-wrap:wrap;align-items:flex-end">
+    <div>
+      <div class="legenda">Desktop · acima de 820px</div>
+      <div class="maquete"><div class="a">Pista · 5fr</div><div class="b"><div style="text-align:center">Folha · 6fr<i></i><i></i><i></i></div></div></div>
+    </div>
+    <div>
+      <div class="legenda">Celular · até 820px</div>
+      <div class="maquete cel"><div class="a">Pista</div><div class="b">Folha</div></div>
+    </div>
+  </div>
+
+  <table>
+    <tr><th>Elemento</th><th>Valor</th></tr>
+    <tr><td>Grade da página</td><td><code>grid-template-columns: minmax(340px, 5fr) 6fr</code></td></tr>
+    <tr><td>Largura máx. do formulário</td><td><code>430px</code>, centralizado na folha</td></tr>
+    <tr><td>Padding do painel da pista</td><td><code>40px 48px</code>; no celular <code>0 0 30px</code></td></tr>
+    <tr><td>Padding da folha</td><td><code>48px 32px</code>; no celular <code>30px 22px 44px</code></td></tr>
+    <tr><td>Folha no celular</td><td>raio <code>26px 26px 0 0</code> e <code>margin-top: -30px</code> (sobrepõe a imagem)</td></tr>
+    <tr><td>Quebra principal</td><td><code>max-width: 820px</code></td></tr>
+    <tr><td>Quebra secundária</td><td><code>max-width: 420px</code>: “Esporte / Nascimento” empilham</td></tr>
+  </table>
+
+  <h3>Espaçamentos recorrentes</h3>
+  <div class="degraus">
+    <div><i style="width:4px;height:4px"></i>4px · rótulo→campo</div>
+    <div><i style="width:6px;height:6px"></i>6px · título→apoio</div>
+    <div><i style="width:12px;height:12px"></i>12px · checkbox→texto</div>
+    <div><i style="width:16px;height:16px"></i>16px · antes do botão/aviso</div>
+    <div><i style="width:20px;height:20px"></i>20px · entre campos, colunas</div>
+    <div><i style="width:26px;height:26px"></i>26px · em volta dos termos</div>
+    <div><i style="width:30px;height:30px"></i>30px · apoio→formulário</div>
+    <div><i style="width:48px;height:48px"></i>48px · padding da folha</div>
+  </div>
+  <p>Na prática: <b>4 · 6 · 12 · 16 · 20 · 26 · 30 · 48</b>. Prefira estes degraus a números novos.</p>
+
+  <h3>Áreas de toque</h3>
+  <ul>
+    <li>Campos: altura mínima <b>44px</b> (desktop) e <b>50px</b> (celular).</li>
+    <li>Botão primário: altura mínima <b>58px</b>.</li>
+    <li>Botões de texto (“Mostrar”): mínimo <b>32px</b> de altura.</li>
+    <li>Checkbox: <b>20×20px</b>, com o rótulo inteiro clicável.</li>
+  </ul>
+</section>
+
+<!-- 5 -->
+<section id="forma">
+  <h2><span class="n">05</span>Formas e bordas</h2>
+  <p class="lede">Desktop é reto e editorial; celular é arredondado e tátil.</p>
+  <div class="raios">
+    <div><i style="border-radius:0;border-width:0 0 2px 0"></i>0 · campos no desktop (só linha inferior)</div>
+    <div><i style="border-radius:0;background:var(--tinta)"></i>0 · botão primário no desktop</div>
+    <div><i style="border-radius:12px;border-color:var(--linha)"></i>12px · campos e botão no celular</div>
+    <div><i style="border-radius:26px 26px 0 0;background:var(--papel)"></i>26px topo · folha no celular</div>
+  </div>
+  <table>
+    <tr><th>Item</th><th>Valor</th></tr>
+    <tr><td>Espessura de borda</td><td><b>2px</b> em campos, caixas e divisórias (não use 1px)</td></tr>
+    <tr><td>Cor padrão da borda</td><td><code>--linha</code>; hover #a89d88; foco <code>--argila</code></td></tr>
+    <tr><td>Sombras</td><td>Nenhuma</td></tr>
+    <tr><td>Anel de foco do teclado</td><td><code>outline: 3px solid var(--verde); outline-offset: 3px</code> em botões e links</td></tr>
+  </table>
+</section>
+
+<!-- 6 -->
+<section id="componentes">
+  <h2><span class="n">06</span>Componentes</h2>
+  <p class="lede">Cada exemplo abaixo é renderizado com o mesmo CSS do cadastro.</p>
+
+  <h3>Campo de texto</h3>
+  <div class="legenda">Desktop</div>
+  <div class="palco larg c">
+    <div class="campo"><label for="d1">Nome completo</label><input id="d1" placeholder="Como você é conhecido na quadra"></div>
+    <div class="campo" style="margin:0"><label for="d2">E-mail</label><input id="d2" type="email" placeholder="voce@exemplo.com"></div>
+  </div>
+  <div class="legenda">Celular</div>
+  <div class="palco mobile c m">
+    <div class="campo"><label for="m1">Nome completo</label><input id="m1" placeholder="Como você é conhecido na quadra"></div>
+    <div class="campo" style="margin:0"><label for="m2">E-mail</label><input id="m2" type="email" placeholder="voce@exemplo.com"></div>
+  </div>
+  <p>Anatomia: rótulo (acima, 4px de distância) → entrada → 20px até o próximo campo. O texto-exemplo mostra um caso real, nunca “Digite aqui”.</p>
+
+  <h3>Nome de usuário com “@”</h3>
+  <div class="palco larg c">
+    <div class="campo" style="margin:0"><label for="u1">Nome de usuário</label><div class="usuario"><span>@</span><input id="u1" placeholder="seunome"></div></div>
+  </div>
+  <p>O “@” é sempre argila, 700, e o foco/hover acontece no conjunto todo (<code>:focus-within</code>).</p>
+
+  <h3>Seletor e duas colunas</h3>
+  <div class="palco larg c">
+    <div class="duas">
+      <div class="campo" style="margin:0"><label for="s1">Esporte</label>
+        <select id="s1"><option>Escolha</option><option>Basquete</option><option>Vôlei</option><option>Atletismo</option></select></div>
+      <div class="campo" style="margin:0"><label for="s2">Nascimento</label><input id="s2" type="date"></div>
+    </div>
+  </div>
+  <p>Setinha desenhada em SVG inline, na cor tinta. Pares curtos (esporte + data) vão lado a lado; abaixo de 420px empilham.</p>
+
+  <h3>Senha com “Mostrar”</h3>
+  <div class="palco larg c">
+    <div class="campo" style="margin:0"><label for="p1">Senha</label>
+      <div class="senha"><input id="p1" type="password" placeholder="Mínimo de 8 caracteres"><button type="button">Mostrar</button></div></div>
+  </div>
+  <p>O botão fica dentro do campo, alinhado à direita, em verde. Alterna o texto para “Ocultar”.</p>
+
+  <h3>Checkbox de termos</h3>
+  <div class="palco larg c">
+    <div class="termos"><input id="t1" type="checkbox"><label for="t1">Li e aceito os <a href="#">termos de uso</a> e a <a href="#">política de privacidade</a>.</label></div>
+  </div>
+  <p>Checkbox nativo com <code>accent-color: var(--argila)</code>; o texto todo é clicável; links em verde 600 com sublinhado a 3px.</p>
+
+  <h3>Botão primário</h3>
+  <div class="legenda">Desktop</div>
+  <div class="palco larg c">
+    <button class="enviar" type="button"><span>Criar conta</span><svg viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 7h24M18 1l6 6-6 6"/></svg></button>
+  </div>
+  <div class="legenda">Celular</div>
+  <div class="palco mobile c m">
+    <button class="enviar" type="button"><span>Criar conta</span><svg viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 7h24M18 1l6 6-6 6"/></svg></button>
+  </div>
+  <p>Largura total do formulário, tinta com texto papel. Desktop: texto à esquerda e seta à direita; celular: texto centralizado, sem seta, cantos de 12px. <b>Um botão primário por tela.</b></p>
+
+  <h3>Link</h3>
+  <div class="palco larg c"><p class="entrar" style="margin:0">Já tem conta? <a href="#">Entrar</a></p></div>
+  <p>Texto suave com a ação em verde 600. Sempre sublinhado.</p>
+
+  <h3>Mensagens (aviso)</h3>
+  <div class="palco larg c">
+    <p class="aviso" role="alert">Este nome de usuário já está em uso.</p>
+    <p class="aviso ok" style="margin:0">Conta criada! Enviamos um link de confirmação para o seu e-mail.</p>
+  </div>
+  <p>Aparece logo acima do botão, 600, sem ícone nem caixa. Vermelho para erro, verde (<code>.ok</code>) para sucesso. Usa <code>role="alert"</code> e fica oculto (<code>hidden</code>) quando vazio.</p>
+</section>
+
+<!-- 7 -->
+<section id="estados">
+  <h2><span class="n">07</span>Estados</h2>
+  <div class="tabela"><table>
+    <tr><th>Componente</th><th>Repouso</th><th>Hover</th><th>Foco</th><th>Ativo / outro</th></tr>
+    <tr><td><b>Campo</b></td><td>Borda <code>--linha</code></td><td>Borda #a89d88</td><td>Borda <code>--argila</code>, sem outline</td><td>Transição 0,15s</td></tr>
+    <tr><td><b>Botão primário</b></td><td>Fundo tinta</td><td>Fundo argila; seta desliza 5px</td><td>Anel verde 3px</td><td>Pressionado: desce 1px</td></tr>
+    <tr><td><b>Mostrar / links</b></td><td>Verde</td><td>—</td><td>Anel verde 3px</td><td>—</td></tr>
+    <tr><td><b>Checkbox</b></td><td>Caixa nativa</td><td>—</td><td>Anel verde 3px</td><td>Marcado em argila</td></tr>
+    <tr><td><b>Enviando</b></td><td colspan="4">O JS usa <code>botao.disabled = true</code> durante o envio. Sem estilo próprio ainda (veja “Lacunas”).</td></tr>
+  </table></div>
+
+  <div class="legenda">Amostras lado a lado</div>
+  <div class="palco c" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:24px">
+    <div><label>Repouso</label><input placeholder="voce@exemplo.com"></div>
+    <div><label>Hover</label><input class="forcar-hover" placeholder="voce@exemplo.com"></div>
+    <div><label>Foco</label><input class="forcar-foco" value="voce@exemplo.com"></div>
+  </div>
+  <div class="palco c" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px">
+    <div><label>Botão · repouso</label><button class="enviar" type="button" style="min-height:48px;font-size:1rem"><span>Criar conta</span></button></div>
+    <div><label>Botão · hover</label><button class="enviar forcar-hover" type="button" style="min-height:48px;font-size:1rem"><span>Criar conta</span></button></div>
+    <div><label>Botão · enviando*</label><button class="enviar" type="button" disabled style="min-height:48px;font-size:1rem"><span>Criar conta</span></button></div>
+  </div>
+  <p style="font-size:.88rem;color:var(--suave)">* Proposta deste guia: 60% de opacidade e cursor “não permitido”.</p>
+</section>
+
+<!-- 8 -->
+<section id="imagem">
+  <h2><span class="n">08</span>Ilustração</h2>
+  <p class="lede">A imagem <code>imagens/cena.png</code> (960×1042) é o rosto da marca. O nome “InTrack” já faz parte dela (canto superior direito), por isso no HTML ele só existe para leitores de tela (<code>.marca</code>).</p>
+  <table>
+    <tr><th>Característica</th><th>Descrição</th></tr>
+    <tr><td>Fundo</td><td>Plano na cor pista (#c4391d), com leve textura</td></tr>
+    <tr><td>Atletas</td><td>Silhuetas pretas chapadas de tênis, vôlei, futebol e basquete, no ar. Sem rosto nem detalhe interno</td></tr>
+    <tr><td>Bolas</td><td>As únicas formas brancas; marcam o ponto de ação</td></tr>
+    <tr><td>Trajetória</td><td>Riscos de laranja a amarelo-fogo (#ff9a1f no pico) ligando os atletas. É o único degradê permitido, e só na ilustração</td></tr>
+    <tr><td>Composição</td><td>Atletas nos quatro cantos, energia no centro; muito espaço vazio</td></tr>
+    <tr><td>Uso</td><td>Largura total do painel; <code>alt</code> descritivo; no celular em cima, em tamanho natural</td></tr>
+  </table>
+  <div class="regras">
+    <div class="faca"><b>Faça</b><ul><li>Silhuetas pretas + bolas brancas + fogo laranja.</li><li>Variar esportes (modalidades olímpicas).</li></ul></div>
+    <div class="evite"><b>Evite</b><ul><li>Fotos genéricas de banco de imagens.</li><li>Rostos, marcas de terceiros e texto extra sobre a arte.</li></ul></div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section id="movimento">
+  <h2><span class="n">09</span>Movimento</h2>
+  <p class="lede">Curto e funcional: confirma o clique, nunca enfeita.</p>
+  <table>
+    <tr><th>O quê</th><th>Como</th></tr>
+    <tr><td>Cor de borda e fundo do botão</td><td><code>transition: .15s</code></td></tr>
+    <tr><td>Seta do botão</td><td><code>translateX(5px)</code> em hover, <code>.2s</code></td></tr>
+    <tr><td>Clique no botão</td><td><code>translateY(1px)</code></td></tr>
+    <tr><td>Preferência do sistema</td><td><code>prefers-reduced-motion: reduce</code> zera todas as transições</td></tr>
+  </table>
+</section>
+
+<!-- 10 -->
+<section id="acessibilidade">
+  <h2><span class="n">10</span>Acessibilidade</h2>
+  <ul>
+    <li><b>Rótulos reais:</b> todo campo tem <code>&lt;label for&gt;</code> visível. O placeholder nunca substitui o rótulo.</li>
+    <li><b>Foco visível:</b> campos mudam a borda para argila; botões e links ganham anel verde de 3px.</li>
+    <li><b>Contraste:</b> texto principal 14,6:1; apoio 5,1:1; links 5,7:1; erro 5,7:1. Placeholder (2,4:1) e borda de campo (1,5:1) ficam abaixo do ideal: veja “Lacunas”.</li>
+    <li><b>Toque:</b> alvos de 44 a 58px.</li>
+    <li><b>Mensagens:</b> <code>role="alert"</code> no aviso; <code>aria-pressed</code> e <code>aria-controls</code> no botão “Mostrar”.</li>
+    <li><b>Imagem:</b> <code>alt</code> descritivo; a marca em texto oculto é <code>.marca</code> (visível só a leitores de tela).</li>
+    <li><b>Idioma:</b> <code>lang="pt-BR"</code>; autocompletar (<code>autocomplete</code>) em nome, e-mail, senha e nascimento.</li>
+  </ul>
+</section>
+
+<!-- 11 -->
+<section id="voz">
+  <h2><span class="n">11</span>Voz e textos</h2>
+  <p class="lede">Fala como um técnico: próximo, direto, no “você”, sem jargão de app.</p>
+  <table>
+    <tr><th>Regra</th><th>Exemplo real do cadastro</th></tr>
+    <tr><td>Verbo no imperativo, curto</td><td>“Criar conta”, “Entrar”, “Escolha”</td></tr>
+    <tr><td>Promessa ligada ao esporte</td><td>“Monte seu perfil de atleta e acompanhe a evolução de cada salto.”</td></tr>
+    <tr><td>Exemplo no placeholder</td><td>“Como você é conhecido na quadra”, “voce@exemplo.com”</td></tr>
+    <tr><td>Erro diz o que fazer</td><td>“Este e-mail já está cadastrado. Use ‘Entrar’.”</td></tr>
+    <tr><td>Sucesso é simples</td><td>“Conta criada! Enviamos um link de confirmação para o seu e-mail.”</td></tr>
+    <tr><td>Sem culpar a pessoa</td><td>“Senha fraca ou curta demais. Use ao menos 8 caracteres.”</td></tr>
+  </table>
+  <ul>
+    <li>Português do Brasil. Marca sempre <b>InTrack</b> (T maiúsculo, sem espaço).</li>
+    <li>Rótulos em caixa de frase; a caixa alta vem do CSS, nunca do texto digitado.</li>
+    <li>Pontuação: título sem ponto; frase de apoio com ponto; botão sem ponto.</li>
+  </ul>
+</section>
+
+<!-- 12 -->
+<section id="tokens">
+  <h2><span class="n">12</span>Tokens e código</h2>
+  <p class="lede">O CSS do InTrack é escrito em Python (<code>src/comum/estilo.py</code>) e gerado pelo <code>build.py</code>. Edite sempre os arquivos em <code>src/</code>.</p>
+
+  <h3>CSS gerado</h3>
+<pre><span class="c1">/* estilos/cadastro.css · :root */</span>
+:root {
+  --argila: <span class="c2">#c4492a</span>;   <span class="c1">/* acento: foco, @, hover */</span>
+  --tinta:  <span class="c2">#14201b</span>;   <span class="c1">/* texto e botão primário */</span>
+  --papel:  <span class="c2">#f4efe6</span>;   <span class="c1">/* fundo */</span>
+  --linha:  <span class="c2">#cdc3b1</span>;   <span class="c1">/* bordas */</span>
+  --suave:  <span class="c2">#5d675f</span>;   <span class="c1">/* texto de apoio */</span>
+  --verde:  <span class="c2">#0b6b4f</span>;   <span class="c1">/* links, ação inline, foco do teclado */</span>
+  --titulo: "Bahnschrift", "Arial Narrow", "Helvetica Neue Condensed", "Roboto Condensed", sans-serif;
+  --texto:  "Segoe UI", "Helvetica Neue", Roboto, Arial, sans-serif;
+}</pre>
+
+  <h3>Tokens sugeridos (para promover as cores soltas a variáveis)</h3>
+<pre>--pista:        <span class="c2">#c4391d</span>;   <span class="c1">/* painel da ilustração */</span>
+--erro:         <span class="c2">#b3261e</span>;   <span class="c1">/* .aviso */</span>
+--linha-hover:  <span class="c2">#a89d88</span>;   <span class="c1">/* borda em hover */</span>
+--placeholder:  <span class="c2">#a39b8b</span>;</pre>
+
+  <h3>Como escrever no padrão do projeto</h3>
+<pre><span class="c3">from</span> src.comum.estilo <span class="c3">import</span> css, media, regra
+
+CSS = css(
+    regra(<span class="c2">"input, select"</span>,
+          width=<span class="c2">"100%"</span>,
+          border_bottom=<span class="c2">"2px solid var(--linha)"</span>,   <span class="c1"># sublinhado vira hífen</span>
+          transition=<span class="c2">"border-color .15s"</span>),
+    regra(<span class="c2">"input:focus"</span>, border_color=<span class="c2">"var(--argila)"</span>),
+    media(<span class="c2">"(max-width: 820px)"</span>,
+          regra(<span class="c2">"input"</span>, border=<span class="c2">"2px solid var(--linha)"</span>, border_radius=<span class="c2">"12px"</span>)),
+)</pre>
+
+  <h3>Lista de verificação para uma tela nova</h3>
+  <ul>
+    <li>Fundo <code>--papel</code>, texto <code>--tinta</code>, sem cores fora da tabela.</li>
+    <li>Título em <code>--titulo</code> maiúsculo (desktop) / <code>--texto</code> (celular).</li>
+    <li>Campos de linha no desktop, em caixa de 12px no celular.</li>
+    <li>Um único botão primário, com altura mínima de 58px.</li>
+    <li>Espaços só nos degraus 4·6·12·16·20·26·30·48.</li>
+    <li>Foco visível, rótulos reais, <code>prefers-reduced-motion</code> respeitado.</li>
+    <li>Testada em 375px e em 1024px.</li>
+  </ul>
+</section>
+
+<!-- 13 -->
+<section id="lacunas">
+  <h2><span class="n">13</span>Lacunas e decisões</h2>
+  <p class="lede">O que a análise do código encontrou. São decisões para você tomar; nada foi alterado no projeto.</p>
+  <table>
+    <tr><th>#</th><th>Achado</th><th>Sugestão</th></tr>
+    <tr><td>1</td><td><b>Salto e corrida usam outra paleta.</b> Fundo #f3f5f4 (cinza-esverdeado), painéis brancos, verde #4cc79c no escuro, vermelho #c22f2f para gravar, com modo escuro. Nada de papel, argila ou condensado.</td><td>Migrar as telas internas para os tokens deste guia (papel/tinta/argila). Decidir se o modo escuro permanece e qual seria a versão escura do papel.</td></tr>
+    <tr><td>2</td><td>Pista (#c4391d), erro (#b3261e) e linha em hover estão escritos direto no CSS, sem variável.</td><td>Promover a tokens (seção 12).</td></tr>
+    <tr><td>3</td><td>Estado desabilitado do botão não tem estilo, embora o JS desabilite o botão durante o envio.</td><td>Aplicar 60% de opacidade e cursor “not-allowed” em <code>.enviar[disabled]</code>.</td></tr>
+    <tr><td>4</td><td>Bordas dos campos (#cdc3b1 sobre papel, 1,5:1) ficam abaixo dos 3:1 recomendados para componentes de interface. O placeholder (2,4:1) também é fraco.</td><td>Escurecer a borda para algo perto de #8f8573 (3:1) e o placeholder para #7d7667 (4,3:1); verificar o resultado visual antes.</td></tr>
+    <tr><td>5</td><td>Argila sobre papel (4,2:1) não passa AA em texto pequeno; hoje só é usada no “@” (grande e negrito) e em foco.</td><td>Manter o uso restrito; para texto pequeno em argila, escurecer para ~#b03f23.</td></tr>
+    <tr><td>6</td><td>Não há ainda estilo definido para: cartões, listas/feed, abas, avatares, tabelas, modais e navegação do app, apesar de o produto prever feed e perfil.</td><td>Definir na próxima rodada, partindo dos princípios da seção 1 (sem sombras, linha de 2px, papel).</td></tr>
+    <tr><td>7</td><td>A fonte condensada é <b>Bahnschrift</b>, presente no Windows. No celular/Mac cai para Arial Narrow/Roboto Condensed, com aparência levemente diferente.</td><td>Se quiser consistência total, hospedar uma fonte condensada própria (ex.: Barlow Condensed, licença aberta).</td></tr>
+  </table>
+</section>
+
+</main>
+</div>
+
+<footer>InTrack · Guia de estilo v1.0 · baseado em <code>src/estilos/cadastro.py</code> e <code>src/paginas/cadastro.py</code> · dezembro de 2026</footer>
+</body>
+</html>

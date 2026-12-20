@@ -93,13 +93,18 @@ def formulario() -> str:
 
 
 def ilustracao() -> str:
-    """Lado esquerdo: a imagem em imagens/cena.png. O nome da marca já aparece nela."""
+    """Lado esquerdo: a imagem em imagens/cena.png. O nome da marca já aparece nela; embaixo vai o slogan."""
     imagem = tag(
         "img", classe="arte", src="../imagens/cena.png", width=960, height=1042,
         alt="Silhuetas de atletas de tênis, vôlei, futebol e basquete ligadas pela trajetória de uma bola, "
             "ao lado de uma régua de salto vertical.",
     )
-    return tag("aside", imagem, tag("div", "InTrack", classe="marca"), classe="pista")
+    frase = tag(
+        "p",
+        tag("span", "O próximo nível"), " ", tag("span", "começa aqui.", classe="fecho"),
+        classe="frase",
+    )
+    return tag("aside", imagem, tag("div", "InTrack", classe="marca"), frase, classe="pista")
 
 
 def gerar() -> str:

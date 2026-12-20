@@ -23,7 +23,10 @@
     grid-template-columns: minmax(340px, 5fr) 6fr;
   }
   .pista {
-    position: relative;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    align-self: start;
     overflow: hidden;
     background: #c4391d;
     color: #fff;
@@ -50,6 +53,19 @@
     width: 100%;
     height: auto;
     display: block;
+  }
+  .frase {
+    margin: 0;
+    text-align: center;
+    font: 700 clamp(1.6rem, 2.9vw, 4rem)/1.12 var(--titulo);
+    text-transform: uppercase;
+    letter-spacing: .01em;
+  }
+  .frase span {
+    display: block;
+  }
+  .frase .fecho {
+    color: var(--tinta);
   }
   .formulario {
     display: grid;
@@ -240,6 +256,9 @@
       height: auto;
     }
     .pista {
+      position: relative;
+      height: auto;
+      align-self: stretch;
       padding: 0 0 30px;
       display: block;
     }
@@ -247,6 +266,10 @@
       position: relative;
       width: 100%;
       height: auto;
+    }
+    .frase {
+      padding: 20px 24px 26px;
+      font-size: clamp(1.5rem, 8.4vw, 3.2rem);
     }
     .formulario {
       display: block;

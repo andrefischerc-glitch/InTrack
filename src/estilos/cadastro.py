@@ -20,7 +20,10 @@ CSS = css(
     # ---------- Lado da pista ----------
     regra(
         ".pista",
-        position="relative",
+        position="sticky",  # fica do tamanho da janela, mesmo que o formulário role
+        top="0",
+        height="100vh",
+        align_self="start",
         overflow="hidden",
         background="#c4391d",
         color="#fff",
@@ -39,7 +42,7 @@ CSS = css(
         clip_path="inset(50%)",
         white_space="nowrap",
     ),  # o nome já aparece na imagem
-    # Ilustração (assets/cena.png): ocupa a largura do painel sem esmaecer na base.
+    # Ilustração (imagens/cena.png): ocupa a largura toda do painel, atrás do resto.
     regra(
         ".pista .arte",
         position="absolute",
@@ -49,6 +52,18 @@ CSS = css(
         height="auto",
         display="block",
     ),
+    # Slogan: menor que o título do formulário e proporcional ao painel (vw), para caber sempre no
+    # espaço vazio entre o jogador de futebol e o de basquete. Branco e tinta repetem as bolas e as silhuetas.
+    regra(
+        ".frase",
+        margin="0",
+        text_align="center",
+        font="700 clamp(1.6rem, 2.9vw, 4rem)/1.12 var(--titulo)",
+        text_transform="uppercase",
+        letter_spacing=".01em",
+    ),
+    regra(".frase span", display="block"),
+    regra(".frase .fecho", color="var(--tinta)"),
     # ---------- Lado do formulário ----------
     regra(".formulario", display="grid", place_items="center", padding="48px 32px", min_width="0"),
     regra("form", width="100%", max_width="430px"),
@@ -184,8 +199,9 @@ CSS = css(
         "(max-width: 820px)",
         # Celular: a imagem inteira em cima e o formulário como uma folha clara por cima dela.
         regra("body", grid_template_columns="minmax(0, 1fr)", height="auto"),
-        regra(".pista", padding="0 0 30px", display="block"),
+        regra(".pista", position="relative", height="auto", align_self="stretch", padding="0 0 30px", display="block"),
         regra(".pista .arte", position="relative", width="100%", height="auto"),
+        regra(".frase", padding="20px 24px 26px", font_size="clamp(1.5rem, 8.4vw, 3.2rem)"),
         regra(
             ".formulario",
             display="block",

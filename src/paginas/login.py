@@ -1,10 +1,10 @@
-"""Tela de login (login/index.html). Usa o mesmo visual do cadastro."""
+"""Tela de login (login/login.html). Usa o mesmo visual do cadastro."""
 from src.estilos.cadastro import CSS
 from src.paginas.cadastro import SETA, SUPABASE_CDN, campo, campo_senha, ilustracao
 from src.comum.montar import documento, tag
 
 TITULO = "Entrar · InTrack"
-DESTINO = "login/index.html"
+DESTINO = "login/login.html"
 ESTILO = "cadastro"  # usa o mesmo visual do cadastro
 SCRIPTS = ["supabase.js", "login.js"]
 
@@ -18,7 +18,7 @@ def formulario() -> str:
         campo_senha(autocompletar="current-password", dica="Sua senha", minimo=None),
         tag("p", "", id="aviso", classe="aviso", role="alert", hidden=True),
         tag("button", "Entrar", SETA, classe="enviar", type="submit"),
-        tag("p", 'Ainda não tem conta? <a href="../cadastro/index.html">Criar conta</a>', classe="entrar"),
+        tag("p", 'Ainda não tem conta? <a href="../cadastro/cadastro.html">Criar conta</a>', classe="entrar"),
         id="login", novalidate=True,
     )
 

@@ -1,0 +1,110 @@
+  :root {
+    --bom: #0b6b4f;
+    --atencao: #9a6200;
+    --alerta: #c22f2f;
+    --info: #5b6962;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bom: #4cc79c;
+      --atencao: #e8b04a;
+      --alerta: #ef6b6b;
+      --info: #9daba5;
+    }
+  }
+  .opcoes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .opcao label {
+    display: block;
+    font-size: .85rem;
+    color: var(--suave);
+    margin-bottom: 4px;
+  }
+  .opcao select, .opcao input {
+    width: 100%;
+    min-height: 42px;
+    font: inherit;
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--linha);
+    background: var(--painel);
+    color: var(--texto);
+  }
+  .opcao select:disabled, .opcao input:disabled {
+    opacity: .5;
+  }
+  #ritmoInfo {
+    min-height: 2.8em;
+  }
+  #blocoAlertas, #blocoDicas {
+    margin-top: 22px;
+  }
+  .alertas, .dicas {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 12px;
+  }
+  .alertas li {
+    border-left: 4px solid var(--info);
+    padding: 2px 0 2px 12px;
+  }
+  .alertas li.alerta {
+    border-left-color: var(--alerta);
+  }
+  .alertas li.atencao {
+    border-left-color: var(--atencao);
+  }
+  .alertas li.bom {
+    border-left-color: var(--bom);
+  }
+  .alertas strong {
+    display: block;
+  }
+  .alertas p {
+    margin: 2px 0 0;
+    color: var(--suave);
+    font-size: .92rem;
+  }
+  .selo {
+    display: inline-block;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    margin-right: 8px;
+    color: var(--info);
+  }
+  .alerta .selo {
+    color: var(--alerta);
+  }
+  .atencao .selo {
+    color: var(--atencao);
+  }
+  .bom .selo {
+    color: var(--bom);
+  }
+  .dicas li {
+    padding-left: 22px;
+    position: relative;
+    font-size: .95rem;
+  }
+  .dicas li::before {
+    content: '›';
+    position: absolute;
+    left: 6px;
+    color: var(--acao);
+    font-weight: 700;
+  }
+  #qualidade p {
+    margin: 10px 0 0;
+  }
+  .aviso-medico {
+    margin-top: 18px;
+    font-size: .82rem;
+  }

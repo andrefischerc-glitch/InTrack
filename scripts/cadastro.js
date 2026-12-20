@@ -20,7 +20,7 @@
         email: valor("email"),
         password: document.getElementById("senha").value,
         options: {
-          emailRedirectTo: new URL("../salto/index.html", window.location.href).href,
+          emailRedirectTo: new URL("../salto/salto.html", window.location.href).href,
           data: { nome: valor("nome"), usuario, esporte: valor("esporte"), nascimento: valor("nascimento") },
         },
       });
@@ -29,7 +29,7 @@
       if (data.user && data.user.identities && data.user.identities.length === 0) {
         return aviso("Este e-mail já está cadastrado. Use \"Entrar\".");
       }
-      if (data.session) window.location.href = "../salto/index.html";
+      if (data.session) window.location.href = "../salto/salto.html";
       else aviso("Conta criada! Enviamos um link de confirmação para o seu e-mail.", true);
     } catch (err) {
       const m = String(err.message || err);

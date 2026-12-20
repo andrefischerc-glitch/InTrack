@@ -1,9 +1,9 @@
-"""Tela de cadastro (cadastro/index.html)."""
+"""Tela de cadastro (cadastro/cadastro.html)."""
 from src.estilos.cadastro import CSS
 from src.comum.montar import documento, tag
 
 TITULO = "Criar conta · InTrack"
-DESTINO = "cadastro/index.html"
+DESTINO = "cadastro/cadastro.html"
 SUPABASE_CDN = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"
 ESTILO = "cadastro"  # CSS escrito em src/estilos/cadastro.py, gerado em estilos/cadastro.css
 SCRIPTS = ["supabase.js", "cadastro.js"]  # de src/scripts/, copiados para scripts/
@@ -87,7 +87,7 @@ def formulario() -> str:
         termos(),
         tag("p", "", id="aviso", classe="aviso", role="alert", hidden=True),
         tag("button", "Criar conta", SETA, classe="enviar", type="submit"),
-        tag("p", 'Já tem conta? <a href="../login/index.html">Entrar</a>', classe="entrar"),
+        tag("p", 'Já tem conta? <a href="../login/login.html">Entrar</a>', classe="entrar"),
         id="cadastro", novalidate=True,
     )
 

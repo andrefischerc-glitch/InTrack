@@ -41,6 +41,31 @@
     font-size: 1.5rem;
     margin: 0;
   }
+  .abas {
+    display: flex;
+    gap: 4px;
+    border-bottom: 1px solid var(--linha);
+  }
+  .abas a {
+    padding: 8px 16px;
+    color: var(--suave);
+    text-decoration: none;
+    font-weight: 600;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -1px;
+  }
+  .abas a:hover {
+    color: var(--texto);
+  }
+  .abas a[aria-current] {
+    color: var(--texto);
+    border-bottom-color: var(--acao);
+  }
+  .abas a:focus-visible {
+    outline: 3px solid var(--acao);
+    outline-offset: -3px;
+    border-radius: 6px;
+  }
   .sair {
     position: absolute;
     top: 20px;

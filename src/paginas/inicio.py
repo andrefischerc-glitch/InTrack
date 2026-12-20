@@ -3,7 +3,7 @@ from src.comum.montar import documento, tag
 
 TITULO = "InTrack"
 DESTINO = "index.html"
-PRIMEIRA_TELA = "cadastro/index.html"
+PRIMEIRA_TELA = "cadastro/cadastro.html"
 
 
 def gerar() -> str:

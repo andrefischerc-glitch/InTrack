@@ -12,7 +12,7 @@
         password: document.getElementById("senha").value,
       });
       if (error) throw error;
-      window.location.href = "../salto/index.html";
+      window.location.href = "../salto/salto.html";
     } catch (err) {
       const m = String(err.message || err);
       aviso(/not confirmed/i.test(m) ? "Confirme seu e-mail antes de entrar (veja a caixa de entrada)."

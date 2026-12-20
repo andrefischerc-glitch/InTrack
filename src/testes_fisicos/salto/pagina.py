@@ -1,16 +1,18 @@
-"""Tela de medição do salto vertical (salto/index.html).
+"""Tela de medição do salto vertical (salto/salto.html).
 
 O cálculo, a câmera e o MediaPipe ficam em medidor.js; o teste do cálculo está em
-visao-computacional/teste_salto.js.
+src/testes_fisicos/salto/teste_salto.js.
 """
+from src.comum.abas import abas
 from src.comum.montar import documento, tag
-from src.estilos.salto import CSS
+from src.testes_fisicos.salto.estilo import CSS
 from src.paginas.cadastro import SUPABASE_CDN
 
 TITULO = "Salto vertical"
-DESTINO = "salto/index.html"
-ESTILO = "salto"  # CSS escrito em src/estilos/salto.py, gerado em estilos/salto.css
-SCRIPTS = ["supabase.js", "protecao.js", "medidor.js"]  # de src/scripts/, copiados para scripts/
+DESTINO = "salto/salto.html"
+ESTILO_PROPRIO = True  # o CSS escrito em estilo.py (nesta pasta) vira salto/estilo.css
+SCRIPTS = ["supabase.js", "protecao.js"]  # compartilhados: de src/scripts/ para scripts/
+SCRIPTS_PROPRIOS = ["medidor.js"]  # desta pasta: copiados para salto/
 
 
 def camera() -> str:
@@ -86,9 +88,9 @@ def resultado() -> str:
 
 
 def gerar() -> str:
-    corpo = tag("main", tag("h1", "Salto vertical"), tag("button", "Sair", id="sair", classe="sair"), tag("div", camera(), resultado(), classe="colunas"))
+    corpo = tag("main", tag("h1", "Medir"), abas("salto"), tag("button", "Sair", id="sair", classe="sair"), tag("div", camera(), resultado(), classe="colunas"))
     return documento(
-        TITULO, corpo, origem="src/paginas/salto.py",
-        estilos=[f"../estilos/{ESTILO}.css"],
-        scripts=[SUPABASE_CDN] + [f"../scripts/{s}" for s in SCRIPTS],
+        TITULO, corpo, origem="src/testes_fisicos/salto/pagina.py",
+        estilos=["estilo.css"],
+        scripts=[SUPABASE_CDN] + [f"../scripts/{s}" for s in SCRIPTS] + SCRIPTS_PROPRIOS,
     )

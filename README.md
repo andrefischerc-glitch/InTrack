@@ -2,7 +2,7 @@
 
 Rede social para atletas, no estilo do Instagram: o atleta publica fotos e vídeos, segue outros atletas e acompanha a própria evolução com medições feitas por visão computacional.
 
-> Projeto em desenvolvimento. Hoje existem a tela de cadastro (ainda sem funcionamento) e o medidor de salto vertical.
+> Projeto em desenvolvimento. Hoje existem cadastro e login, o medidor de salto vertical e a análise de corrida.
 
 ## Demonstração
 
@@ -18,24 +18,28 @@ As páginas são escritas em **Python** (pasta `src/`). O `build.py` gera os arq
 InTrack/
 ├── build.py                    Gera o site a partir do código em src/
 ├── index.html                  GERADO: página inicial, leva ao cadastro
-├── cadastro/ login/ salto/     GERADO: uma pasta por tela, só com o index.html
-├── estilos/                    GERADO: arquivos .css (cadastro.css, salto.css)
-├── scripts/                    GERADO: arquivos .js copiados de src/scripts/
+├── cadastro/ login/            GERADO: só o cadastro.html e o login.html
+├── salto/                      GERADO: salto.html + estilo.css + medidor.js
+├── corrida/                    GERADO: corrida.html + estilo.css + corrida_calculo.js + corrida.js
+├── estilos/                    GERADO: CSS do cadastro e do login (cadastro.css)
+├── scripts/                    GERADO: JavaScript compartilhado (supabase, protecao, cadastro, login)
 ├── imagens/                    Imagens do site (cena.png)
 │
 ├── src/                        Código-fonte (é aqui que se edita)
-│   ├── paginas/                HTML escrito em Python: inicio, cadastro, login, salto
-│   ├── estilos/                CSS escrito em Python: cadastro.py, salto.py
-│   ├── scripts/                JavaScript: cadastro, login, medidor (cálculo, câmera e MediaPipe), supabase, protecao
-│   └── comum/                  montar.py (gera HTML) e estilo.py (gera CSS)
+│   ├── paginas/                HTML escrito em Python: inicio, cadastro, login
+│   ├── estilos/                CSS escrito em Python: cadastro.py
+│   ├── scripts/                JavaScript: cadastro, login, supabase, protecao
+│   ├── comum/                  montar.py (gera HTML), estilo.py (gera CSS) e abas.py (abas de medida)
+│   └── testes_fisicos/         Tudo de cada teste físico, junto
+│       ├── salto/              pagina.py, estilo.py, medidor.js (cálculo, câmera e MediaPipe),
+│       │                       teste_salto.js (testes) e salto.py (versão em Python, para vídeos gravados)
+│       └── corrida/            pagina.py, estilo.py, corrida_calculo.js (cálculo), corrida.js (câmera e MediaPipe),
+│                               teste_corrida.js (testes com um corredor simulado)
 │
-├── supabase/schema.sql         Tabelas e regras de segurança do banco
-└── visao-computacional/
-    ├── salto.py                Versão em Python, para testar com vídeos gravados
-    └── teste_salto.js          Testes do cálculo de src/scripts/medidor.js
+└── supabase/schema.sql         Tabelas e regras de segurança do banco
 ```
 
-**Não edite os arquivos gerados** (os `index.html`, `estilos/` e `scripts/`): eles são sobrescritos pelo `build.py`. Mude o código em `src/` e gere de novo. `imagens/` não é gerada: é só colocar as imagens lá.
+**Não edite os arquivos gerados** (os `.html`, `estilos/` e `scripts/`): eles são sobrescritos pelo `build.py`. Mude o código em `src/` e gere de novo. `imagens/` não é gerada: é só colocar as imagens lá.
 
 ## Como rodar
 
@@ -49,14 +53,14 @@ Depois de gerar, envie os arquivos gerados junto com as mudanças em `src/`.
 
 **Testes do cálculo:**
 ```
-cd visao-computacional
-node teste_salto.js
+node src/testes_fisicos/salto/teste_salto.js
+node src/testes_fisicos/corrida/teste_corrida.js
 ```
 
 **Script em Python do salto (vídeos gravados):**
 ```
 pip install opencv-python mediapipe==0.10.21
-python visao-computacional/salto.py caminho/do/video.mp4
+python src/testes_fisicos/salto/salto.py caminho/do/video.mp4
 ```
 Use Python 3.12 e o `mediapipe` 0.10.21. As versões novas removeram a API `mp.solutions`, usada pelo script.
 
@@ -90,3 +94,15 @@ D3k1ngbr4b0%23%40
   (rode uma vez em *SQL Editor*). As regras RLS fazem cada pessoa ver só o próprio perfil.
 - `src/scripts/supabase.js` guarda a URL e a chave *publishable* (públicas). **Nunca** coloque a chave `secret`/`service_role` nem a senha do banco no código.
 - Páginas: `cadastro/`, `login/` e `salto/` (protegida: sem login volta para `login/`).
+
+## Análise de corrida
+
+Na página de medidas há duas abas: **Salto vertical** e **Corrida**. A corrida usa o mesmo MediaPipe (pontos do corpo) e calcula, a partir de um vídeo de 8 a 15 segundos:
+
+- **Cadência**, **tempo de contato** do pé e **diferença entre as pernas** (assimetria).
+- **Vista lateral:** canela e posição do pé no contato (pisada à frente do corpo), flexão do joelho, tipo de pisada, inclinação do tronco e quanto o quadril sobe e desce.
+- **Vista frontal (de frente ou de costas):** inclinação lateral da pelve, joelho para dentro e largura da pisada.
+- **Ritmo (pace):** ao ar livre, pela velocidade com que a pessoa atravessa o quadro, usando a altura informada como régua (erro de uns 10%; precisa de câmera parada). Na esteira, calculado a partir da velocidade digitada.
+- **Pontos de atenção** (bom, atenção, alerta) e **dicas** de como melhorar. São estimativas, não diagnóstico: os limites ficam em `LIMITES`, no começo de `src/testes_fisicos/corrida/corrida_calculo.js`.
+
+Teste do cálculo: `node src/testes_fisicos/corrida/teste_corrida.js`.

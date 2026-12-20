@@ -3,13 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- Arquivo gerado por build.py a partir de src/paginas/salto.py. Não edite aqui: altere o código em src/ e rode build.py. -->
+<!-- Arquivo gerado por build.py a partir de src/testes_fisicos/salto/pagina.py. Não edite aqui: altere o código em src/ e rode build.py. -->
 <title>Salto vertical</title>
-<link rel="stylesheet" href="../estilos/salto.css">
+<link rel="stylesheet" href="estilo.css">
 </head>
 <body>
 <main>
-  <h1>Salto vertical</h1>
+  <h1>Medir</h1>
+  <nav class="abas" aria-label="Tipo de medida">
+    <a href="../salto/salto.html" aria-current="page">Salto vertical</a>
+    <a href="../corrida/corrida.html">Corrida</a>
+  </nav>
   <button id="sair" class="sair">Sair</button>
   <div class="colunas">
     <section>
@@ -77,6 +81,6 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../scripts/supabase.js"></script>
 <script src="../scripts/protecao.js"></script>
-<script src="../scripts/medidor.js"></script>
+<script src="medidor.js"></script>
 </body>
 </html>

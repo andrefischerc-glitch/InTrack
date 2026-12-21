@@ -62,10 +62,18 @@ function corredor({
         levanta = 0.18 * H * Math.sin(Math.PI * u);
       }
       if (vista === "frontal") relX = 0;
-      const tornozelo = { x: quadril.x + relX, y: G - 0.04 * H - levanta };
+      let tornozelo = { x: quadril.x + relX, y: G - 0.04 * H - levanta };
+      // A perna não estica: se o tornozelo ficaria longe demais do quadril (fim do apoio), ele sobe até onde a perna alcança.
+      // É o calcanhar descolando do chão; a ponta do pé continua apoiada onde estava.
+      const tornozeloNoChao = tornozelo;
+      const alcance = L1 + L2 - 1e-4, distQuadril = Math.hypot(tornozelo.x - quadril.x, tornozelo.y - quadril.y);
+      if (distQuadril > alcance) tornozelo = {
+        x: quadril.x + (tornozelo.x - quadril.x) * alcance / distQuadril,
+        y: quadril.y + (tornozelo.y - quadril.y) * alcance / distQuadril
+      };
       // Joelho: interseção de dois círculos, dobrado para a frente (ou, de frente, para fora/dentro).
       const dx = tornozelo.x - quadril.x, dy = tornozelo.y - quadril.y;
-      const d = Math.min(Math.hypot(dx, dy), L1 + L2 - 1e-4);
+      const d = Math.min(Math.hypot(dx, dy), alcance);
       const a = (L1 * L1 - L2 * L2 + d * d) / (2 * d), h = Math.sqrt(Math.max(0, L1 * L1 - a * a));
       const bx = quadril.x + a * dx / Math.hypot(dx, dy), by = quadril.y + a * dy / Math.hypot(dx, dy);
       let joelho;
@@ -82,14 +90,14 @@ function corredor({
       }
       // Pé: calcanhar e dedo. Nos primeiros 20% do apoio, a pisada define qual toca primeiro.
       const inicio = apoio && fase / contatoFracao < 0.2;
-      const baixo = tornozelo.y + 0.04 * H;
+      const baixo = tornozeloNoChao.y + 0.04 * H, baixoCalcanhar = tornozelo.y + 0.04 * H;
       let alturaCalc = 0.02 * H, alturaDedo = 0.02 * H;
       if (apoio) { alturaCalc = inicio && pisada === "calcanhar" ? 0 : inicio && pisada === "antepe" ? 0.04 * H : 0; alturaDedo = inicio && pisada === "calcanhar" ? 0.04 * H : 0; }
       const sentidoPe = vista === "frontal" ? 0.3 : sentido;
       p["tornozelo" + lado] = tornozelo;
       p["joelho" + lado] = joelho;
-      p["calcanhar" + lado] = { x: tornozelo.x - sentidoPe * 0.05 * H, y: baixo - alturaCalc };
-      p["dedo" + lado] = { x: tornozelo.x + sentidoPe * 0.10 * H, y: baixo - alturaDedo };
+      p["calcanhar" + lado] = { x: tornozelo.x - sentidoPe * 0.05 * H, y: baixoCalcanhar - alturaCalc };
+      p["dedo" + lado] = { x: tornozeloNoChao.x + sentidoPe * 0.10 * H, y: baixo - alturaDedo };
     }
     for (const k of Object.keys(p)) p[k] = { x: p[k].x + r(), y: p[k].y + r() };
     quadros.push({ t, p });
@@ -176,6 +184,31 @@ function corredor({
   confere("alerta de pelve", tem(r, "pelve", "alerta"), r.frontal.pelve.toFixed(1) + "°");
   confere("sem esteira, explica que falta a velocidade", r.velocidade.ms === null && /esteira/.test(r.velocidade.motivo));
   confere("dica de glúteo", r.dicas.some(d => /glúteo/.test(d)));
+}
+{
+  console.log("\nVídeo limpo: a limpeza das pernas não joga nada fora");
+  const lado = analisarCorrida(corredor(), { alturaCm: 170 });
+  confere("de lado, quase nada descartado", lado.pernasDescartadas < 0.02, (lado.pernasDescartadas * 100).toFixed(1) + "%");
+  const frente = analisarCorrida(corredor({ vista: "frontal", esteira: true }), { alturaCm: 170, vista: "frontal", esteiraKmh: 10 });
+  confere("de frente, quase nada descartado", frente.pernasDescartadas < 0.02, (frente.pernasDescartadas * 100).toFixed(1) + "%");
+}
+{
+  console.log("\nEsteira: o MediaPipe confunde a perna da esteira com a do corredor");
+  // Em 3 de cada 10 quadros (em blocos), o tornozelo e o pé esquerdos "grudam" num ponto fixo no chão, atrás do corredor.
+  const quadros = corredor({ esteira: true, velocidadeMs: 2.78 }).map((q, i) => {
+    if (i % 40 >= 12) return q;
+    const p = { ...q.p }, pe = { x: p.quadrilE.x - 0.2, y: 0.9 };
+    p.tornozeloE = pe;
+    p.calcanharE = { x: pe.x - 0.02, y: pe.y + 0.02 };
+    p.dedoE = { x: pe.x + 0.05, y: pe.y + 0.02 };
+    return { t: q.t, p };
+  });
+  const r = analisarCorrida(quadros, { alturaCm: 170, esteiraKmh: 10 });
+  confere("pernas erradas descartadas", r.pernasDescartadas > 0.1 && r.pernasDescartadas < 0.2, (r.pernasDescartadas * 100).toFixed(1) + "%");
+  confere("cadência continua ≈ 170", perto(r.cadencia, 170, 5), r.cadencia.toFixed(1));
+  confere("contato continua ≈ 283 ms", perto(r.contato * 1000, 282, 30), (r.contato * 1000).toFixed(0) + " ms");
+  confere("pernas continuam simétricas", r.assimetria.contato !== null && r.assimetria.contato < 6, r.assimetria.contato?.toFixed(1) + "%");
+  confere("avisa que confundiu a perna", r.qualidade.some(q => /esteira/.test(q)));
 }
 {
   console.log("\nCasos com problema");

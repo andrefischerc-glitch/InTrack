@@ -93,8 +93,58 @@ const formatarRitmo = segundosPorKm => {
   return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, "0")}`;
 };
 
+// ---------- Limpeza das pernas ----------
+// O MediaPipe às vezes "gruda" o joelho, o tornozelo ou o pé em outra coisa (a perna da esteira, um banco,
+// a sombra). Nesses quadros a perna fica com um tamanho impossível. Aqui comparamos coxa, canela e pé com o
+// tamanho típico deles no próprio vídeo e jogamos fora os pontos que não batem; os buracos curtos são
+// preenchidos depois, e os longos ficam de fora da análise.
+const LIMPEZA = {
+  maior: 1.3,        // segmento mais de 30% maior que o típico: ponto em outro lugar
+  menor: 0.6,        // de lado, as pernas ficam no plano da imagem e quase não encurtam
+  menorFrontal: 0.3, // de frente, a canela encurta muito quando o pé vai para trás
+  pe: 2.2            // calcanhar ou dedo longe demais do tornozelo (o calcanhar descola no fim do apoio)
+};
+
+function limparPernas(quadros, frontal) {
+  const dist = (a, b) => a && b ? Math.hypot(a.x - b.x, a.y - b.y) : null;
+  const tipico = (de, ate) => mediana(quadros.flatMap(q => ["E", "D"].map(l => dist(q.p?.[de + l], q.p?.[ate + l]))));
+  const ref = {
+    coxa: tipico("quadril", "joelho"),
+    canela: tipico("joelho", "tornozelo"),
+    calcanhar: tipico("tornozelo", "calcanhar"),
+    dedo: tipico("tornozelo", "dedo")
+  };
+  const menor = frontal ? LIMPEZA.menorFrontal : LIMPEZA.menor;
+  const foraDoTamanho = (d, r, min = menor, max = LIMPEZA.maior) => d !== null && r && (d > r * max || d < r * min);
+
+  let pernas = 0, descartadas = 0;
+  const limpos = quadros.map(q => {
+    if (!q.p) return q;
+    const p = { ...q.p };
+    for (const l of ["E", "D"]) {
+      if (!p["tornozelo" + l] && !p["joelho" + l]) continue;
+      pernas++;
+      let ruim = false;
+      if (foraDoTamanho(dist(p["quadril" + l], p["joelho" + l]), ref.coxa)) {
+        for (const nome of ["joelho", "tornozelo", "calcanhar", "dedo"]) delete p[nome + l];
+        ruim = true;
+      } else if (foraDoTamanho(dist(p["joelho" + l], p["tornozelo" + l]), ref.canela)) {
+        for (const nome of ["tornozelo", "calcanhar", "dedo"]) delete p[nome + l];
+        ruim = true;
+      }
+      for (const nome of ["calcanhar", "dedo"])
+        if (foraDoTamanho(dist(p["tornozelo" + l], p[nome + l]), ref[nome], 0, LIMPEZA.pe)) { delete p[nome + l]; ruim = true; }
+      if (ruim) descartadas++;
+    }
+    return { t: q.t, p };
+  });
+  return { quadros: limpos, descartadas: pernas ? descartadas / pernas : 0 };
+}
+
 // ---------- Análise ----------
-function analisarCorrida(quadros, { alturaCm = 170, vista = "lateral", esteiraKmh = null } = {}) {
+function analisarCorrida(quadrosBrutos, { alturaCm = 170, vista = "lateral", esteiraKmh = null } = {}) {
+  const limpeza = limparPernas(quadrosBrutos, vista === "frontal");
+  const quadros = limpeza.quadros;
   const n = quadros.length;
   if (n < 30) throw new Error("Vídeo curto demais. Grave pelo menos 5 segundos de corrida.");
   const t = quadros.map(q => q.t);
@@ -166,7 +216,9 @@ function analisarCorrida(quadros, { alturaCm = 170, vista = "lateral", esteiraKm
       let j = i;
       while (j + 1 < n && noChao[j + 1]) j++;
       const contato = (j - i + 1) / fps;
-      if (i > 0 && j < n - 1 && contato >= 0.08 && contato <= 0.7) lista.push({ lado, i0: i, i1: j, contato });
+      // Apoio colado num trecho sem o pé (perna descartada ou fora do quadro) pode estar cortado: fica de fora.
+      const inteiro = i > 0 && j < n - 1 && base[i - 1] !== null && base[j + 1] !== null;
+      if (inteiro && contato >= 0.08 && contato <= 0.7) lista.push({ lado, i0: i, i1: j, contato });
       i = j + 1;
     }
     // Dois apoios muito próximos na mesma perna são o mesmo apoio quebrado: fica o mais longo.
@@ -362,7 +414,9 @@ function analisarCorrida(quadros, { alturaCm = 170, vista = "lateral", esteiraKm
   if (eventos.length < 10) qualidade.push("Poucos passos analisados; a média fica menos confiável. Grave mais tempo.");
   if (velocidade.ms && (velocidade.ms < 1.5 || velocidade.ms > 8.5)) qualidade.push("A velocidade ficou fora do esperado para uma corrida; confira a altura informada e se a câmera estava parada.");
   if (completos < n * 0.85) qualidade.push("Em parte do vídeo o corpo não foi bem detectado. Mais luz e roupa que contraste com o fundo ajudam.");
+  if (limpeza.descartadas > 0.1) qualidade.push(`Em ${Math.round(limpeza.descartadas * 100)}% dos quadros a perna foi confundida com outra coisa (como a estrutura da esteira) e ficou de fora. Um fundo mais limpo atrás das pernas ajuda.`);
   resultado.qualidade = qualidade;
+  resultado.pernasDescartadas = limpeza.descartadas;
 
   resultado.alertas = montarAlertas(resultado);
   resultado.dicas = montarDicas(resultado);

@@ -2,7 +2,8 @@
 // A página de corrida usa o mesmo caminho do salto (câmera, gravação e MediaPipe); o cálculo está em corrida_calculo.js.
 const VERSAO = "1.4.0";
 const MEDIAPIPE = `https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${VERSAO}`;
-const MODELO = "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task";
+// Modelo "heavy": mais lento e maior (~30 MB) que o "full", mas erra bem menos as pernas quando há coisas em volta (esteira).
+const MODELO = "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_heavy/float16/1/pose_landmarker_heavy.task";
 const PONTOS = {
   nariz: 0, ombroE: 11, ombroD: 12, quadrilE: 23, quadrilD: 24, joelhoE: 25, joelhoD: 26,
   tornozeloE: 27, tornozeloD: 28, calcanharE: 29, calcanharD: 30, dedoE: 31, dedoD: 32
@@ -55,7 +56,10 @@ function carregarMediapipe() {
     const { PoseLandmarker, FilesetResolver, DrawingUtils } = await import(`${MEDIAPIPE}/vision_bundle.mjs`);
     const arquivos = await FilesetResolver.forVisionTasks(`${MEDIAPIPE}/wasm`);
     const criar = delegate => PoseLandmarker.createFromOptions(arquivos, {
-      baseOptions: { modelAssetPath: MODELO, delegate }, runningMode: "VIDEO", numPoses: 1
+      baseOptions: { modelAssetPath: MODELO, delegate }, runningMode: "VIDEO", numPoses: 1,
+      // Confiança de acompanhamento mais alta: quando o MediaPipe duvida, ele procura o corpo de novo
+      // em vez de continuar seguindo os pontos do quadro anterior (que podem ter grudado na esteira).
+      minPoseDetectionConfidence: 0.5, minPosePresenceConfidence: 0.5, minTrackingConfidence: 0.7
     });
     const detector = await criar("GPU").catch(() => criar("CPU"));
     return { detector, PoseLandmarker, DrawingUtils };

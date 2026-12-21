@@ -12,6 +12,8 @@ const VISIBILIDADE_MINIMA = 0.3;
 const DURACAO_MAXIMA = 20; // segundos de gravação
 
 const $ = id => document.getElementById(id);
+// Linhas do corpo (esqueleto do MediaPipe) sobre o vídeo: desligadas para ficar mais limpo. true volta a mostrar.
+const MOSTRAR_ESQUELETO = false;
 const video = $("video"), esqueleto = $("esqueleto");
 const numero = (v, casas) => v.toLocaleString("pt-BR", { minimumFractionDigits: casas, maximumFractionDigits: casas });
 
@@ -126,7 +128,7 @@ function lerQuadros(url, velocidade, teto, mp) {
           if (esqueleto.width !== video.videoWidth) esqueleto.width = video.videoWidth;
           if (esqueleto.height !== video.videoHeight) esqueleto.height = video.videoHeight;
           ctx.clearRect(0, 0, esqueleto.width, esqueleto.height);
-          if (pontos) {
+          if (pontos && MOSTRAR_ESQUELETO) {
             const traco = Math.max(2, esqueleto.width / 250);
             desenho.drawConnectors(pontos, mp.PoseLandmarker.POSE_CONNECTIONS, { color: "#4cc79c", lineWidth: traco });
             desenho.drawLandmarks([27, 28, 29, 30, 31, 32].map(i => pontos[i]), { color: "#ffb020", radius: traco * 1.5 });

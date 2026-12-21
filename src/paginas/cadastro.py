@@ -108,7 +108,9 @@ def ilustracao() -> str:
 
 
 def gerar() -> str:
-    corpo = ilustracao() + "\n" + tag("main", formulario(), classe="formulario")
+    # TEMPORÁRIO: atalho para os testes físicos enquanto o site não tem menu. Apagar esta linha depois.
+    atalho = tag("a", "Testes físicos", SETA, href="../salto/salto.html", classe="atalho")
+    corpo = ilustracao() + "\n" + tag("main", formulario(), classe="formulario") + "\n" + atalho
     return documento(
         TITULO, corpo, origem="src/paginas/cadastro.py",
         estilos=[f"../estilos/{ESTILO}.css"],

@@ -1,0 +1,384 @@
+  :root {
+    --argila: #c4492a;
+    --tinta: #14201b;
+    --papel: #f4efe6;
+    --linha: #cdc3b1;
+    --suave: #5d675f;
+    --verde: #0b6b4f;
+    --pista: #c4391d;
+    --areia: #e9e2d3;
+    --titulo: "Bahnschrift", "Arial Narrow", "Helvetica Neue Condensed", "Roboto Condensed", sans-serif;
+    --texto: "Segoe UI", "Helvetica Neue", Roboto, Arial, sans-serif;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--papel);
+    color: var(--tinta);
+    font: 16px/1.5 var(--texto);
+    display: grid;
+    grid-template-columns: minmax(340px, 4fr) 7fr;
+  }
+  .pista {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    background: var(--pista);
+    color: #fff;
+    padding: 40px 48px;
+    display: flex;
+    flex-direction: column;
+  }
+  .logo {
+    color: #fff;
+    text-decoration: none;
+    font: 700 1.15rem/1 var(--titulo);
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    margin-bottom: auto;
+  }
+  .foto {
+    width: 132px;
+    height: 132px;
+    border-radius: 50%;
+    background: var(--tinta);
+    color: var(--papel);
+    border: 2px solid var(--papel);
+    display: grid;
+    place-items: center;
+    font: 700 2.6rem/1 var(--titulo);
+    letter-spacing: .04em;
+    margin: 48px 0 26px;
+  }
+  .pista h1 {
+    margin: 0;
+    font: 700 clamp(2.4rem, 3.6vw, 3.4rem)/.95 var(--titulo);
+    text-transform: uppercase;
+    letter-spacing: .01em;
+  }
+  .arroba {
+    margin: 6px 0 0;
+    color: var(--tinta);
+    font-weight: 700;
+    font-size: 1.05rem;
+  }
+  .meta {
+    margin: 16px 0 0;
+    font: 700 .74rem/1.4 var(--titulo);
+    letter-spacing: .2em;
+    text-transform: uppercase;
+  }
+  .bio {
+    margin: 12px 0 0;
+    max-width: 38ch;
+  }
+  .numeros {
+    list-style: none;
+    margin: 30px 0;
+    padding: 16px 0 0;
+    border-top: 2px solid rgba(255, 255, 255, .4);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .numeros strong {
+    display: block;
+    font: 700 2rem/1 var(--titulo);
+  }
+  .numeros span {
+    display: block;
+    margin-top: 6px;
+    font: 700 .74rem/1 var(--titulo);
+    letter-spacing: .2em;
+    text-transform: uppercase;
+  }
+  .acoes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .acoes button {
+    cursor: pointer;
+    min-height: 58px;
+    padding: 0 16px;
+    font: 700 1rem/1 var(--titulo);
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    transition: background .15s, color .15s, transform .15s;
+  }
+  .primario {
+    border: 2px solid var(--tinta);
+    background: var(--tinta);
+    color: var(--papel);
+  }
+  .primario:hover {
+    background: var(--papel);
+    border-color: var(--papel);
+    color: var(--tinta);
+  }
+  .secundario {
+    border: 2px solid #fff;
+    background: transparent;
+    color: #fff;
+  }
+  .secundario:hover {
+    background: #fff;
+    color: var(--pista);
+  }
+  .acoes button:active {
+    transform: translateY(1px);
+  }
+  .folha {
+    padding: 40px 48px 48px;
+    min-width: 0;
+    max-width: 900px;
+    width: 100%;
+    justify-self: center;
+  }
+  .menu {
+    display: flex;
+    gap: 30px;
+    justify-content: flex-end;
+    margin-bottom: 48px;
+  }
+  .menu a {
+    color: var(--suave);
+    text-decoration: none;
+    font: 700 .8rem/1 var(--titulo);
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    padding: 8px 0;
+    border-bottom: 2px solid transparent;
+  }
+  .menu a:hover {
+    color: var(--tinta);
+  }
+  .menu a[aria-current] {
+    color: var(--tinta);
+    border-color: var(--argila);
+  }
+  .folha h2 {
+    margin: 0 0 16px;
+    font: 700 .8rem/1 var(--titulo);
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--suave);
+  }
+  .marcas {
+    list-style: none;
+    margin: 0 0 48px;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .marcas li {
+    border-top: 2px solid var(--tinta);
+    padding-top: 12px;
+  }
+  .marcas .rotulo {
+    display: block;
+    font: 700 .74rem/1 var(--titulo);
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--suave);
+  }
+  .marcas strong {
+    display: block;
+    white-space: nowrap;
+    margin: 12px 0 4px;
+    font: 700 3rem/1 var(--titulo);
+  }
+  .marcas small {
+    font-size: 1rem;
+    margin-left: 4px;
+    color: var(--argila);
+  }
+  .marcas .data {
+    font-size: .92rem;
+    color: var(--suave);
+  }
+  .abas {
+    display: flex;
+    gap: 30px;
+    border-bottom: 2px solid var(--linha);
+    margin-bottom: 20px;
+  }
+  .abas button {
+    border: 0;
+    background: none;
+    cursor: pointer;
+    padding: 12px 0;
+    margin-bottom: -2px;
+    border-bottom: 2px solid transparent;
+    font: 700 .8rem/1 var(--titulo);
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--suave);
+  }
+  .abas button:hover {
+    color: var(--tinta);
+  }
+  .abas [aria-selected=true] {
+    color: var(--tinta);
+    border-color: var(--argila);
+  }
+  .grade {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  .quadro {
+    position: relative;
+    aspect-ratio: 1;
+    display: flex;
+    align-items: flex-end;
+    padding: 12px;
+    text-decoration: none;
+    color: #fff;
+    transition: opacity .15s;
+  }
+  .quadro:hover {
+    opacity: .88;
+  }
+  .quadro.cor-pista {
+    background: var(--pista);
+  }
+  .quadro.cor-tinta {
+    background: var(--tinta);
+    color: var(--papel);
+  }
+  .quadro.cor-verde {
+    background: var(--verde);
+  }
+  .quadro.cor-areia {
+    background: var(--areia);
+    color: var(--tinta);
+  }
+  .legenda {
+    font: 700 .8rem/1.2 var(--titulo);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+  .video {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 12px;
+    height: 14px;
+    display: flex;
+  }
+  button:focus-visible, a:focus-visible {
+    outline: 3px solid var(--verde);
+    outline-offset: 3px;
+  }
+  .pista button:focus-visible, .pista a:focus-visible {
+    outline-color: #fff;
+  }
+  @media (max-width: 820px) {
+    body {
+      grid-template-columns: minmax(0, 1fr);
+      align-content: start;
+    }
+    .pista {
+      position: relative;
+      height: auto;
+      overflow: visible;
+      padding: 26px 22px 56px;
+    }
+    .logo {
+      margin-bottom: 0;
+    }
+    .foto {
+      width: 104px;
+      height: 104px;
+      font-size: 2rem;
+      margin: 30px 0 20px;
+    }
+    .pista h1 {
+      font: 700 2rem/1.1 var(--texto);
+      text-transform: none;
+      letter-spacing: 0;
+    }
+    .meta {
+      font: 600 .88rem/1.4 var(--texto);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .numeros {
+      margin: 26px 0;
+    }
+    .numeros strong {
+      font-size: 1.6rem;
+    }
+    .numeros span {
+      font: 600 .85rem/1.2 var(--texto);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .acoes button {
+      min-height: 50px;
+      border-radius: 12px;
+      font: 700 1rem/1 var(--texto);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .folha {
+      position: relative;
+      background: var(--papel);
+      border-radius: 26px 26px 0 0;
+      margin-top: -30px;
+      padding: 30px 16px 44px;
+    }
+    .menu {
+      justify-content: space-around;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+    .folha h2 {
+      padding: 0 6px;
+    }
+    .marcas {
+      gap: 12px;
+      margin-bottom: 30px;
+      padding: 0 6px;
+    }
+    .marcas strong {
+      font-size: clamp(1.5rem, 8vw, 2rem);
+    }
+    .marcas small {
+      font-size: .85rem;
+      margin-left: 2px;
+    }
+    .abas {
+      justify-content: space-around;
+      gap: 12px;
+      margin-bottom: 4px;
+    }
+    .grade {
+      gap: 4px;
+      margin: 0 -16px;
+    }
+    .quadro {
+      padding: 6px;
+    }
+    .legenda {
+      font-size: .62rem;
+      letter-spacing: .08em;
+    }
+    .video {
+      top: 6px;
+      right: 6px;
+      width: 10px;
+      height: 12px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      transition: none !important;
+    }
+  }

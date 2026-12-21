@@ -1,2 +1,5 @@
 __pycache__/
 *.pyc
+
+# Documento interno sobre dados pessoais e LGPD (não publicar)
+LGPD-dados-coletados.md

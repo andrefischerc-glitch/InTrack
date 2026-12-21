@@ -195,6 +195,28 @@ CSS = css(
     regra(".aviso", margin="0 0 16px", color="#b3261e", font_weight="600"),
     regra(".aviso.ok", color="var(--verde)"),
     regra(".aviso[hidden]", display="none"),
+    # TEMPORÁRIO: atalho para os testes físicos (canto superior direito).
+    regra(
+        ".atalho",
+        position="fixed",
+        top="16px",
+        right="16px",
+        z_index="10",
+        display="flex",
+        align_items="center",
+        gap="12px",
+        min_height="44px",
+        padding="0 16px",
+        background="var(--tinta)",
+        color="var(--papel)",
+        text_decoration="none",
+        font="700 .8rem/1 var(--titulo)",
+        letter_spacing=".16em",
+        text_transform="uppercase",
+        transition="background .15s",
+    ),
+    regra(".atalho svg", width="20px", height="12px"),
+    regra(".atalho:hover", background="var(--argila)"),
     media(
         "(max-width: 820px)",
         # Celular: a imagem inteira em cima e o formulário como uma folha clara por cima dela.

@@ -15,11 +15,11 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent
 sys.path.insert(0, str(RAIZ))
 
-from src.paginas import cadastro, inicio, login  # noqa: E402
+from src.paginas import cadastro, inicio, login, perfil  # noqa: E402
 from src.testes_fisicos.corrida import pagina as corrida  # noqa: E402
 from src.testes_fisicos.salto import pagina as salto  # noqa: E402
 
-PAGINAS = [inicio, cadastro, login, salto, corrida]
+PAGINAS = [inicio, cadastro, login, perfil, salto, corrida]
 
 
 def main() -> None:

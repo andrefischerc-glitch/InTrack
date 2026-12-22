@@ -1,20 +1,62 @@
-  // Perfil: carrega os dados da pessoa logada (tabela perfis), abre o "Editar perfil" e troca o banner.
-  // O banner vai para o Storage do Supabase (bucket "banners", pasta com o id da pessoa); a tabela guarda só o caminho.
-  // Recordes, números e publicações ainda são exemplo, fixos no HTML.
-  const BANNER_PADRAO = "../imagens/cena.png";
-  const BANNER_LARGURA = 1500; // o banner é salvo com no máximo 1500 × 750 px, em JPEG
+  // Perfil: carrega os dados da pessoa logada (tabela perfis) e abre a janela de editar (o lápis).
+  // Foto e banner vão para o Storage do Supabase (buckets "fotos" e "banners", pasta com o id da pessoa); a tabela guarda
+  // só o caminho. Os recordes (salto e ritmo da corrida) ficam na própria tabela perfis.
+  // Números e publicações ainda são exemplo, fixos no HTML.
   const CAMPOS = ["nome", "usuario", "esporte", "posicao", "cidade", "bio"];
+  const COLUNAS = "nome, usuario, esporte, posicao, cidade, bio, foto, banner, salto_cm, salto_data, corrida_ritmo, corrida_data";
+  const MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+
+  // As duas imagens: onde ficam, formato do recorte (largura ÷ altura) e tamanho máximo salvo, em JPEG.
+  const IMAGENS = {
+    foto: { bucket: "fotos", proporcao: 1, largura: 480, padrao: "" },
+    banner: { bucket: "banners", proporcao: 2, largura: 1500, padrao: "../imagens/cena.png" },
+  };
 
   const $ = id => document.getElementById(id);
   const pista = document.querySelector(".pista"), cabeca = document.querySelector(".apresentacao");
   const dialogo = $("editar"), form = $("form-perfil"), salvar = form.querySelector(".principal");
-  const previa = $("banner-previa"), arquivo = $("banner-arquivo"), remover = $("banner-remover");
 
   let perfil = null, uid = null;
-  let novoBanner = null; // Blob já recortado, esperando o "Salvar"
-  let tirarBanner = false;
+  // Escolhas da janela aberta, aplicadas só no "Salvar": Blob novo (já recortado) ou "remover".
+  const pendente = { foto: null, banner: null };
 
-  const urlBanner = caminho => caminho ? sb.storage.from("banners").getPublicUrl(caminho).data.publicUrl : BANNER_PADRAO;
+  const urlImagem = (tipo, caminho) =>
+    caminho ? sb.storage.from(IMAGENS[tipo].bucket).getPublicUrl(caminho).data.publicUrl : IMAGENS[tipo].padrao;
+
+  const iniciais = nome => {
+    const p = (nome || "").trim().split(/\s+/).filter(Boolean);
+    return ((p[0]?.[0] || "") + (p.length > 1 ? p[p.length - 1][0] : "")).toUpperCase();
+  };
+
+  // ---------- Recordes: conversões ----------
+  const ritmoTexto = seg => seg == null ? "" : `${Math.floor(seg / 60)}:${String(seg % 60).padStart(2, "0")}`;
+  const ritmoSegundos = texto => {
+    const m = /^(\d{1,2}):([0-5]\d)$/.exec(texto.trim());
+    return m ? Number(m[1]) * 60 + Number(m[2]) : null;
+  };
+  const numeroTexto = n => n == null ? "" : String(Number(n)).replace(".", ",");
+  const dataCurta = iso => {
+    if (!iso) return "—";
+    const [ano, mes, dia] = iso.split("-").map(Number);
+    return `${dia} ${MESES[mes - 1]}` + (ano !== new Date().getFullYear() ? ` ${ano}` : "");
+  };
+  const hoje = () => {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  };
+
+  function mostrarRecorde(chave, valor, data) {
+    $(`recorde-${chave}`).textContent = valor || "—";
+    $(`unidade-${chave}`).hidden = !valor;
+    $(`data-${chave}`).textContent = valor ? dataCurta(data) : "—";
+  }
+
+  // ---------- Mostrar o perfil ----------
+  function mostrarAvatar(img, letras, src, nome) {
+    img.hidden = !src;
+    if (src) img.src = src; else img.removeAttribute("src");
+    letras.textContent = src ? "" : iniciais(nome);
+  }
 
   function mostrar(p) {
     const partes = (p.nome || "").trim().split(/\s+/);
@@ -27,7 +69,11 @@
     $("meta").hidden = !meta;
     $("bio").textContent = p.bio || "";
     $("bio").hidden = !p.bio;
-    $("banner").src = urlBanner(p.banner);
+    $("banner").src = urlImagem("banner", p.banner);
+    mostrarAvatar($("avatar"), $("avatar-iniciais"), urlImagem("foto", p.foto), p.nome);
+    $("avatar").alt = p.foto ? `Foto de ${p.nome}` : "";
+    mostrarRecorde("salto", numeroTexto(p.salto_cm), p.salto_data);
+    mostrarRecorde("corrida", ritmoTexto(p.corrida_ritmo), p.corrida_data);
     document.title = `${p.nome} (@${p.usuario}) · InTrack`;
     pista.removeAttribute("aria-busy");
     cabeca.removeAttribute("aria-busy");
@@ -37,7 +83,7 @@
     const { data } = await sb.auth.getSession();
     if (!data.session) return window.location.replace("../conta/login.html?volta=../perfil/perfil.html");
     uid = data.session.user.id;
-    let r = await sb.from("perfis").select("nome, usuario, esporte, posicao, cidade, bio, banner").eq("id", uid).single();
+    let r = await sb.from("perfis").select(COLUNAS).eq("id", uid).single();
     if (r.error) {
       // Banco ainda sem as colunas novas (supabase/schema.sql não foi rodado de novo): mostra o que existe.
       console.warn("perfil:", r.error.message);
@@ -48,7 +94,7 @@
     mostrar(perfil);
   }
 
-  // ---------- Editar perfil ----------
+  // ---------- Abrir e fechar a janela ----------
   $("abrir-editar").addEventListener("click", () => {
     if (!perfil) return;
     aviso("");
@@ -58,9 +104,14 @@
       esporte.add(new Option(perfil.esporte, perfil.esporte));
       esporte.value = perfil.esporte;
     }
-    novoBanner = null;
-    tirarBanner = false;
-    mostrarPrevia(urlBanner(perfil.banner), Boolean(perfil.banner));
+    form.elements.salto_cm.value = perfil.salto_cm ?? "";
+    form.elements.salto_data.value = perfil.salto_data || "";
+    form.elements.corrida_ritmo.value = ritmoTexto(perfil.corrida_ritmo);
+    form.elements.corrida_data.value = perfil.corrida_data || "";
+    for (const tipo of Object.keys(IMAGENS)) {
+      pendente[tipo] = null;
+      mostrarPrevia(tipo, urlImagem(tipo, perfil[tipo]), Boolean(perfil[tipo]));
+    }
     contar();
     dialogo.showModal();
   });
@@ -70,35 +121,38 @@
   const contar = () => { contador.textContent = `${bio.value.length}/${bio.maxLength}`; };
   bio.addEventListener("input", contar);
 
-  function mostrarPrevia(src, temBanner) {
-    if (previa.src.startsWith("blob:")) URL.revokeObjectURL(previa.src);
-    previa.src = src;
-    remover.hidden = !temBanner;
+  // ---------- Foto e banner: escolhe, recorta, reduz e mostra a prévia ----------
+  function mostrarPrevia(tipo, src, tem) {
+    const img = $(`${tipo}-previa`);
+    if (img.src.startsWith("blob:")) URL.revokeObjectURL(img.src);
+    if (tipo === "foto") mostrarAvatar(img, $("foto-iniciais"), src, form.elements.nome.value || perfil.nome);
+    else img.src = src;
+    $(`${tipo}-remover`).hidden = !tem;
   }
 
-  // ---------- Banner: escolhe, recorta em 2:1 e reduz antes de enviar ----------
-  $("banner-trocar").addEventListener("click", () => arquivo.click());
-  arquivo.addEventListener("change", async () => {
-    const escolhido = arquivo.files[0];
-    arquivo.value = "";
-    if (!escolhido) return;
-    aviso("");
-    if (!/^image\/(jpeg|png|webp)$/.test(escolhido.type)) return aviso("Use uma imagem JPG, PNG ou WebP.");
-    try {
-      novoBanner = await recortar(escolhido);
-      tirarBanner = false;
-      mostrarPrevia(URL.createObjectURL(novoBanner), true);
-    } catch {
-      aviso("Não foi possível abrir esta imagem. Tente outra.");
-    }
-  });
-  remover.addEventListener("click", () => {
-    novoBanner = null;
-    tirarBanner = true;
-    mostrarPrevia(BANNER_PADRAO, false);
-  });
+  for (const tipo of Object.keys(IMAGENS)) {
+    const arquivo = $(`${tipo}-arquivo`);
+    $(`${tipo}-trocar`).addEventListener("click", () => arquivo.click());
+    arquivo.addEventListener("change", async () => {
+      const escolhido = arquivo.files[0];
+      arquivo.value = "";
+      if (!escolhido) return;
+      aviso("");
+      if (!/^image\/(jpeg|png|webp)$/.test(escolhido.type)) return aviso("Use uma imagem JPG, PNG ou WebP.");
+      try {
+        pendente[tipo] = await recortar(escolhido, IMAGENS[tipo]);
+        mostrarPrevia(tipo, URL.createObjectURL(pendente[tipo]), true);
+      } catch {
+        aviso("Não foi possível abrir esta imagem. Tente outra.");
+      }
+    });
+    $(`${tipo}-remover`).addEventListener("click", () => {
+      pendente[tipo] = "remover";
+      mostrarPrevia(tipo, IMAGENS[tipo].padrao, false);
+    });
+  }
 
-  async function recortar(arquivoImagem) {
+  async function recortar(arquivoImagem, { proporcao, largura: maxima }) {
     const img = new Image();
     const endereco = URL.createObjectURL(arquivoImagem);
     try {
@@ -108,18 +162,31 @@
       URL.revokeObjectURL(endereco);
     }
     const w = img.naturalWidth, h = img.naturalHeight;
-    // Corta pelo centro para ficar com o dobro de largura que de altura.
+    // Corta pelo centro até ficar no formato pedido (quadrado para a foto, 2:1 para o banner).
     let sx = 0, sy = 0, sw = w, sh = h;
-    if (w / h > 2) { sw = h * 2; sx = (w - sw) / 2; } else { sh = w / 2; sy = (h - sh) / 2; }
-    const largura = Math.round(Math.min(BANNER_LARGURA, sw));
+    if (w / h > proporcao) { sw = h * proporcao; sx = (w - sw) / 2; } else { sh = w / proporcao; sy = (h - sh) / 2; }
+    const largura = Math.round(Math.min(maxima, sw));
     const tela = document.createElement("canvas");
     tela.width = largura;
-    tela.height = Math.round(largura / 2);
+    tela.height = Math.round(largura / proporcao);
     tela.getContext("2d").drawImage(img, sx, sy, sw, sh, 0, 0, tela.width, tela.height);
     return new Promise((ok, erro) => tela.toBlob(b => b ? ok(b) : erro(new Error("toBlob")), "image/jpeg", 0.85));
   }
 
   // ---------- Salvar ----------
+  function lerRecordes(dados) {
+    const salto = form.elements.salto_cm.value.trim().replace(",", ".");
+    const ritmo = form.elements.corrida_ritmo.value.trim();
+    dados.salto_cm = salto ? Number(salto) : null;
+    if (salto && !(dados.salto_cm >= 1 && dados.salto_cm <= 150)) return "O salto vertical deve ficar entre 1 e 150 cm.";
+    dados.corrida_ritmo = ritmo ? ritmoSegundos(ritmo) : null;
+    if (ritmo && dados.corrida_ritmo === null) return "Escreva o ritmo em minutos e segundos por km, como 4:52.";
+    if (ritmo && !(dados.corrida_ritmo >= 120 && dados.corrida_ritmo <= 1200)) return "O ritmo deve ficar entre 2:00 e 20:00 por km.";
+    dados.salto_data = salto ? form.elements.salto_data.value || hoje() : null;
+    dados.corrida_data = ritmo ? form.elements.corrida_data.value || hoje() : null;
+    return "";
+  }
+
   form.addEventListener("submit", async e => {
     e.preventDefault();
     aviso("");
@@ -131,31 +198,36 @@
     if (!/^[a-z0-9_.]{3,20}$/.test(dados.usuario)) {
       return aviso("O nome de usuário deve ter de 3 a 20 letras minúsculas, números, ponto ou _.");
     }
+    const erroRecorde = lerRecordes(dados);
+    if (erroRecorde) return aviso(erroRecorde);
 
     salvar.disabled = true;
-    const antigo = perfil.banner || null;
-    let enviado = null;
+    const enviados = []; // [bucket, caminho] que subiram agora; se o perfil não salvar, são apagados
     try {
       if (dados.usuario !== perfil.usuario) {
         const livre = await sb.rpc("usuario_disponivel", { nome: dados.usuario });
         if (livre.error) throw livre.error;
         if (!livre.data) return aviso("Este nome de usuário já está em uso.");
       }
-      if (novoBanner) {
-        enviado = `${uid}/${Date.now()}.jpg`;
-        const up = await sb.storage.from("banners").upload(enviado, novoBanner, { contentType: "image/jpeg", cacheControl: "31536000" });
-        if (up.error) throw up.error;
-        dados.banner = enviado;
-      } else if (tirarBanner) {
-        dados.banner = null;
+      for (const tipo of Object.keys(IMAGENS)) {
+        const escolha = pendente[tipo], { bucket } = IMAGENS[tipo];
+        if (escolha === "remover") dados[tipo] = null;
+        else if (escolha) {
+          const caminho = `${uid}/${Date.now()}.jpg`;
+          const up = await sb.storage.from(bucket).upload(caminho, escolha, { contentType: "image/jpeg", cacheControl: "31536000" });
+          if (up.error) throw up.error;
+          enviados.push([bucket, caminho]);
+          dados[tipo] = caminho;
+        }
       }
 
-      const { data, error } = await sb.from("perfis").update(dados).eq("id", uid)
-        .select("nome, usuario, esporte, posicao, cidade, bio, banner").single();
+      const { data, error } = await sb.from("perfis").update(dados).eq("id", uid).select(COLUNAS).single();
       if (error) throw error;
-      enviado = null; // ficou no perfil: não apagar
-      // O banner antigo não é mais usado: apaga do Storage (se falhar, só sobra um arquivo).
-      if (antigo && antigo !== data.banner) await sb.storage.from("banners").remove([antigo]);
+      enviados.length = 0; // ficaram no perfil: não apagar
+      // Imagens antigas que não são mais usadas: apaga do Storage (se falhar, só sobra um arquivo).
+      for (const tipo of Object.keys(IMAGENS)) {
+        if (perfil[tipo] && perfil[tipo] !== data[tipo]) await sb.storage.from(IMAGENS[tipo].bucket).remove([perfil[tipo]]);
+      }
       perfil = data;
       mostrar(perfil);
       dialogo.close();
@@ -164,17 +236,17 @@
       const m = String(err.message || err);
       aviso(err.code === "23505" ? "Este nome de usuário já está em uso."
         : /column|schema cache/i.test(m) ? "O banco ainda não tem os campos novos do perfil. Rode o supabase/schema.sql atualizado no Supabase."
-        : /bucket/i.test(m) ? "O espaço para banners ainda não existe no Supabase. Rode o supabase/schema.sql atualizado."
+        : /bucket/i.test(m) ? "O espaço para fotos e banners ainda não existe no Supabase. Rode o supabase/schema.sql atualizado."
         : /exceeded|too large|size/i.test(m) ? "Imagem grande demais. Use uma de até 5 MB."
+        : err.code === "23514" ? "Algum recorde está fora do permitido. Confira os valores."
         : "Não foi possível salvar: " + m);
     } finally {
-      // Se o banner subiu mas o perfil não foi salvo, não deixa o arquivo sobrando.
-      if (enviado) await sb.storage.from("banners").remove([enviado]);
+      for (const [bucket, caminho] of enviados) await sb.storage.from(bucket).remove([caminho]);
       salvar.disabled = false;
     }
   });
 
-  // Perfil aberto em outra aba (ou na outra tela da prévia): quando uma salva, as outras se atualizam sem recarregar.
+  // Perfil aberto em outra aba: quando uma salva, as outras se atualizam sem recarregar.
   const canal = "BroadcastChannel" in window ? new BroadcastChannel("intrack-perfil") : null;
   canal?.addEventListener("message", e => {
     if (!perfil || dialogo.open) return;

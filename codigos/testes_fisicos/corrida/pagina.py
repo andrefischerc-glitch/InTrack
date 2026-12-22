@@ -1,7 +1,7 @@
 """Tela de análise de corrida (site/testes-fisicos/corrida.html).
 
 O cálculo (cadência, pisada, riscos, ritmo) fica em corrida_calculo.js; a câmera e o MediaPipe, em corrida.js.
-O teste do cálculo está em teste_corrida.js (nesta pasta).
+O teste do cálculo está em testes_automaticos/teste_corrida.js.
 """
 from codigos.comum.montar import SUPABASE_CDN, documento, publicados, tag
 from codigos.testes_fisicos.abas import abas

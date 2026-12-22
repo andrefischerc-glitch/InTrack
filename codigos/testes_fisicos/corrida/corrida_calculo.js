@@ -1,6 +1,6 @@
 // ---------- Análise de corrida ----------
 // Recebe os pontos do corpo quadro a quadro (MediaPipe) e devolve medidas, pontos de atenção e dicas.
-// Não mexe na página: o teste (teste_corrida.js, na mesma pasta) roda este arquivo no Node.
+// Não mexe na página: o teste (testes_automaticos/teste_corrida.js) roda este arquivo no Node.
 //
 // quadros: [{ t: segundos, p: null | { quadrilE: {x, y}, quadrilD: {...}, ... } }]
 // x e y em "alturas da imagem" (x já multiplicado por largura/altura; y: 0 = topo, 1 = base).

@@ -1,17 +1,17 @@
 """Página de perfil do atleta (site/perfil/perfil.html).
 
-Funciona com o Supabase (perfil.js): nome, @usuario, esporte, posição, cidade, bio e banner vêm da tabela perfis e
-são editados no "Editar perfil". Números, recordes e publicações ainda são EXEMPLO, fixos aqui.
+Funciona com o Supabase (perfil.js): foto, banner, nome, @usuario, esporte, posição, cidade, bio e os recordes vêm
+da tabela perfis e são editados na janela do lápis. Números e publicações ainda são EXEMPLO, fixos aqui.
 
 Segue o esquema do cadastro:
-  pista (vermelha)  a foto do atleta ocupa o lugar da ilustração e o nome fica onde está o slogan.
-                    Sem foto, aparece a ilustração da marca.
-  folha (papel)     quem é, números, o botão principal (Editar perfil), recordes dos testes e as publicações.
+  pista (vermelha)  o banner ocupa o lugar da ilustração e o nome fica onde está o slogan.
+                    Sem banner, aparece a ilustração da marca.
+  folha (papel)     foto de perfil e lápis (editar), quem é, números, recordes dos testes e as publicações.
 No celular a pista vai para cima e a folha sobe sobre ela; o menu vira uma barra no rodapé, ao alcance do polegar.
 """
 from codigos.perfil.estilo import CSS
 from codigos.comum.montar import SUPABASE_CDN, documento, publicados, tag
-from codigos.conta.cadastro.pagina import ESPORTES
+from codigos.comum.partes import ESPORTES, SETA
 
 TITULO = "Perfil · InTrack"
 DESTINO = "site/perfil/perfil.html"
@@ -25,11 +25,17 @@ ATLETA = {
     "seguindo": "312",
 }
 
-# Recordes (vêm dos testes físicos): teste, marca, unidade, data, as duas marcas seguintes.
+# Recordes: (chave usada nos ids e no perfil.js, nome do teste, unidade). Os valores vêm da tabela perfis.
 RECORDES = [
-    ("Salto vertical", "54", "cm", "12 dez", ("52", "51")),
-    ("Ritmo na corrida", "4:52", "/km", "8 dez", ("5:03", "5:10")),
+    ("salto", "Salto vertical", "cm"),
+    ("corrida", "Ritmo na corrida", "/km"),
 ]
+
+# Lápis do botão de editar (desenhado com 2px, como as bordas do guia).
+LAPIS = (
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">'
+    '<path d="M4 20h4L19 9l-4-4L4 16v4zM13 7l4 4"/></svg>'
+)
 
 # Publicações de exemplo. Sem fotos reais, cada quadro mostra um recorte da ilustração da marca.
 # (descrição para leitores de tela, recorte definido no CSS, duração se for vídeo)
@@ -44,12 +50,6 @@ PUBLICACOES = [
     ("Pré-temporada", 8, None),
     ("Primeira vez nos 50 cm", 9, "0:15"),
 ]
-
-SETA = (
-    '<svg viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">'
-    '<path d="M0 7h24M18 1l6 6-6 6"/></svg>'
-)
-
 
 def pista() -> str:
     """Banner (ou a ilustração, enquanto não há banner) e o nome no lugar do slogan: primeiro nome em branco, sobrenome em tinta.
@@ -74,13 +74,19 @@ def apresentacao() -> str:
           [("publicacoes", "publicações"), ("seguidores", "seguidores"), ("seguindo", "seguindo")]],
         classe="numeros",
     )
+    topo = tag(
+        "div",
+        tag("div", tag("img", id="avatar", alt="", hidden=True), tag("span", "", id="avatar-iniciais", aria_hidden="true"), classe="avatar"),
+        tag("button", LAPIS, type="button", id="abrir-editar", classe="icone", aria_label="Editar perfil", title="Editar perfil", aria_haspopup="dialog"),
+        classe="topo-perfil",
+    )
     return tag(
         "header",
+        topo,
         tag("p", tag("span", "@") + tag("span", "", id="arroba-usuario"), classe="arroba"),
         tag("p", "", id="meta", classe="meta"),
         tag("p", "", id="bio", classe="bio"),
         numeros,
-        tag("button", "Editar perfil", SETA, type="button", id="abrir-editar", classe="principal", aria_haspopup="dialog"),
         tag("p", 'Quer mostrar para o treinador? <a href="#">Copiar link do perfil</a>', classe="apoio"),
         classe="apresentacao", aria_busy="true",
     )
@@ -93,7 +99,24 @@ def campo(rotulo: str, id: str, controle: str = "", **atributos) -> str:
 
 
 def editar() -> str:
-    """Janela do "Editar perfil": banner no topo (como na página) e os dados abaixo. Um só botão principal: Salvar."""
+    """Janela do "Editar perfil": foto e banner no topo (como na página), os dados, os recordes. Um só botão principal: Salvar."""
+    foto = tag(
+        "div",
+        tag("p", "Foto de perfil", classe="rotulo"),
+        tag(
+            "div",
+            tag("div", tag("img", id="foto-previa", alt="", hidden=True), tag("span", "", id="foto-iniciais", aria_hidden="true"), classe="avatar"),
+            tag(
+                "div",
+                tag("button", "Trocar foto", type="button", id="foto-trocar", classe="secundario"),
+                tag("button", "Remover", type="button", id="foto-remover", classe="texto", hidden=True),
+                classe="banner-acoes",
+            ),
+            classe="foto-linha",
+        ),
+        tag("input", type="file", id="foto-arquivo", accept="image/jpeg,image/png,image/webp", hidden=True),
+        classe="banner-campo",
+    )
     banner = tag(
         "div",
         tag("p", "Banner", classe="rotulo"),
@@ -124,6 +147,7 @@ def editar() -> str:
             tag("button", "Cancelar", type="button", id="fechar", classe="texto"),
             classe="editar-topo",
         ),
+        foto,
         banner,
         campo("Nome", "nome", autocomplete="name", required=True, maxlength=60),
         campo("Nome de usuário", "usuario", usuario),
@@ -136,6 +160,25 @@ def editar() -> str:
             tag("p", "0/160", id="bio-contador", classe="dica contador", aria_live="polite"),
             classe="campo",
         ),
+        tag(
+            "fieldset",
+            tag("legend", "Recordes"),
+            tag("p", "Deixe em branco o teste que você ainda não fez. Sem data, fica a de hoje.", classe="dica"),
+            tag(
+                "div",
+                campo("Salto vertical (cm)", "salto_cm", type="number", inputmode="decimal", min=1, max=150, step=0.5, placeholder="Ex.: 54"),
+                campo("Data", "salto_data", type="date"),
+                classe="duas",
+            ),
+            tag(
+                "div",
+                campo("Ritmo (min/km)", "corrida_ritmo", inputmode="numeric", pattern=r"\d{1,2}:[0-5]\d", maxlength=5,
+                      placeholder="Ex.: 4:52", title="Minutos e segundos por km, como 4:52"),
+                campo("Data", "corrida_data", type="date"),
+                classe="duas",
+            ),
+            classe="recordes-campos",
+        ),
         tag("p", "", id="aviso", classe="aviso", role="alert", hidden=True),
         tag("button", "Salvar", SETA, type="submit", classe="principal"),
         id="form-perfil",
@@ -144,14 +187,15 @@ def editar() -> str:
 
 
 def recordes() -> str:
+    # Sem recorde, a marca fica "—" e a unidade some (perfil.js preenche).
     linhas = [
         tag(
             "tr",
             tag("th", teste, scope="row"),
-            tag("td", tag("strong", marca), tag("small", unidade), tag("span", f"2º {seguintes[0]} · 3º {seguintes[1]}", classe="seguintes")),
-            tag("td", data, classe="data"),
+            tag("td", tag("strong", "—", id=f"recorde-{chave}"), tag("small", unidade, id=f"unidade-{chave}", hidden=True)),
+            tag("td", "—", id=f"data-{chave}", classe="data"),
         )
-        for teste, marca, unidade, data, seguintes in RECORDES
+        for chave, teste, unidade in RECORDES
     ]
     tabela = tag(
         "table",

@@ -3,7 +3,7 @@ const VERSAO = "1.4.0";
 const MEDIAPIPE = `https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${VERSAO}`;
 const MODELO = "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task";
 const TORNOZELO_ESQ = 27, TORNOZELO_DIR = 28;
-const LIMIAR = 0.02;       // mesmo valor do salto.py
+const LIMIAR = 0.02;       // mesmo valor de ferramentas/salto.py
 const RAIO_PADRAO = 0.1;   // raio do círculo dos pés, em alturas da imagem
 let RAIO = RAIO_PADRAO;    // a pessoa ajusta na tela (ver "Interface")
 const ACOMPANHA = 0.1;     // segundos que o círculo leva para seguir os pés no chão

@@ -1,11 +1,12 @@
 """Tela de login (site/conta/login.html). Usa o mesmo visual do cadastro."""
-from codigos.conta.cadastro.estilo import CSS
-from codigos.conta.cadastro.pagina import SETA, campo, campo_senha, ilustracao
 from codigos.comum.montar import SUPABASE_CDN, documento, publicados, tag
+from codigos.comum.partes import SETA
+from codigos.conta.estilo import CSS
+from codigos.conta.partes import campo, campo_senha, ilustracao
 
 TITULO = "Entrar · InTrack"
 DESTINO = "site/conta/login.html"
-ESTILO = "cadastro"  # usa o mesmo visual do cadastro
+ESTILO = "conta"  # mesmo visual do cadastro: codigos/conta/estilo.py
 SCRIPTS = ["comum/supabase.js", "conta/login/login.js"]
 
 

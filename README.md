@@ -21,17 +21,21 @@ InTrack/
 ├── imagens/                        Imagens do site (cena.png); o build.py copia para site/imagens/
 │
 ├── codigos/                        Código-fonte (é aqui que se edita)
-│   ├── comum/                      montar.py (gera HTML), estilo.py (gera CSS), supabase.js e protecao.js
+│   ├── comum/                      usado por todas as telas: montar.py (gera HTML), estilo.py (gera CSS),
+│   │                               partes.py (seta dos botões, lista de esportes), supabase.js e protecao.js
 │   ├── inicio/                     pagina.py: o index.html da raiz
-│   ├── conta/
-│   │   ├── cadastro/               pagina.py, estilo.py (visual do cadastro e do login) e cadastro.js
+│   ├── conta/                      estilo.py (visual do cadastro e do login) e partes.py (campos e ilustração)
+│   │   ├── cadastro/               pagina.py e cadastro.js
 │   │   └── login/                  pagina.py e login.js
-│   ├── perfil/                     pagina.py e estilo.py (protótipo, com dados de exemplo)
+│   ├── perfil/                     pagina.py, estilo.py e perfil.js (carrega, edita o perfil e troca o banner)
 │   └── testes_fisicos/             abas.py (abas Salto / Corrida) e uma pasta por teste
-│       ├── salto/                  pagina.py, estilo.py, medidor.js (cálculo, câmera e MediaPipe),
-│       │                           teste_salto.js (testes) e salto.py (versão em Python, para vídeos gravados)
-│       └── corrida/                pagina.py, estilo.py, corrida_calculo.js (cálculo), corrida.js (câmera e MediaPipe),
-│                                   teste_corrida.js (testes com um corredor simulado)
+│       ├── salto/                  pagina.py, estilo.py e medidor.js (cálculo, câmera e MediaPipe)
+│       └── corrida/                pagina.py, estilo.py, corrida_calculo.js (cálculo) e corrida.js (câmera e MediaPipe)
+│
+├── testes_automaticos/             Testes do cálculo, rodam no Node (não confundir com os testes físicos)
+│                                   teste_salto.js e teste_corrida.js (com um corredor simulado)
+├── ferramentas/                    Usadas só no computador, não fazem parte do site
+│                                   celular.html (vê uma página como no celular) e salto.py (salto em vídeo gravado)
 │
 ├── site/                           GERADO: o que o GitHub Pages publica
 │   ├── conta/                      cadastro.html e login.html
@@ -41,13 +45,13 @@ InTrack/
 │   ├── scripts/                    todos os .js
 │   └── imagens/                    cópia de imagens/
 │
-├── docs/                           Guia de estilo
+├── docs/                           Guia de estilo (guia-de-estilo.html)
 └── supabase/schema.sql             Tabelas e regras de segurança do banco
 ```
 
 **Não edite o que é gerado** (`index.html` e a pasta `site/`): o `build.py` sobrescreve. Mude o código em `codigos/` (ou as imagens em `imagens/`) e gere de novo.
 
-**Página nova:** crie uma pasta em `codigos/` com `pagina.py` (e `estilo.py`, se tiver visual próprio) e coloque a página na lista `PAGINAS` do `build.py`. No `pagina.py`, `DESTINO` diz onde o `.html` é gerado, `ESTILO` dá o nome do `.css` e `SCRIPTS` lista os `.js` que ela usa (caminhos dentro de `codigos/`).
+**Página nova:** crie uma pasta em `codigos/` com `pagina.py` (e `estilo.py`, se tiver visual próprio) e coloque a página na lista `PAGINAS` do `build.py`. Uma tela não importa nada de outra: o que for usado por mais de uma vai para `comum/` (ou para a pasta do grupo, como `conta/`). No `pagina.py`, `DESTINO` diz onde o `.html` é gerado, `ESTILO` dá o nome do `.css` e `SCRIPTS` lista os `.js` que ela usa (caminhos dentro de `codigos/`).
 
 ## Como rodar
 
@@ -59,16 +63,18 @@ Depois de gerar, envie os arquivos gerados (`index.html` e `site/`) junto com as
 
 **Ver o site:** abra pela internet ou por um servidor local (a câmera só funciona em HTTPS ou em `localhost`). Exemplo: `npx serve .` na raiz do projeto.
 
+**Ver como fica no celular:** abra `ferramentas/celular.html` no navegador. Ele mostra o perfil num celular de 390 × 844, funcionando. Para outra página: `ferramentas/celular.html?pagina=conta/cadastro.html` (caminho dentro de `site/`).
+
 **Testes do cálculo:**
 ```
-node codigos/testes_fisicos/salto/teste_salto.js
-node codigos/testes_fisicos/corrida/teste_corrida.js
+node testes_automaticos/teste_salto.js
+node testes_automaticos/teste_corrida.js
 ```
 
 **Script em Python do salto (vídeos gravados):**
 ```
 pip install opencv-python mediapipe==0.10.21
-python codigos/testes_fisicos/salto/salto.py caminho/do/video.mp4
+python ferramentas/salto.py caminho/do/video.mp4
 ```
 Use Python 3.12 e o `mediapipe` 0.10.21. As versões novas removeram a API `mp.solutions`, usada pelo script.
 
@@ -98,7 +104,8 @@ O site é publicado pelo GitHub Pages a partir da branch `main`, pasta raiz. Os 
 - O perfil (nome, @usuario único, esporte, nascimento) fica na tabela `perfis`, criada por `supabase/schema.sql`
   (rode uma vez em *SQL Editor*). As regras RLS fazem cada pessoa ver só o próprio perfil.
 - `codigos/comum/supabase.js` guarda a URL e a chave *publishable* (públicas). **Nunca** coloque a chave `secret`/`service_role` nem a senha do banco no código.
-- Páginas: `site/conta/cadastro.html`, `site/conta/login.html` e os testes físicos em `site/testes-fisicos/` (protegidos: sem login voltam para o login).
+- Páginas: `site/conta/cadastro.html`, `site/conta/login.html`, `site/perfil/perfil.html` e os testes físicos em `site/testes-fisicos/` (protegidos: sem login voltam para o login, e depois de entrar voltam para a página de onde vieram).
+- Perfil: nome, @usuario, esporte, posição, cidade e bio são editados em **Editar perfil**. O banner vai para o Storage (bucket `banners`, uma pasta por pessoa), reduzido no navegador para no máximo 1500 × 750 antes de enviar. As colunas e o bucket estão no fim de `supabase/schema.sql`. Números, recordes e publicações do perfil ainda são exemplo.
 
 ## Análise de corrida
 
@@ -110,4 +117,4 @@ Na página de medidas há duas abas: **Salto vertical** e **Corrida**. A corrida
 - **Ritmo (pace):** ao ar livre, pela velocidade com que a pessoa atravessa o quadro, usando a altura informada como régua (erro de uns 10%; precisa de câmera parada). Na esteira, calculado a partir da velocidade digitada.
 - **Pontos de atenção** (bom, atenção, alerta) e **dicas** de como melhorar. São estimativas, não diagnóstico: os limites ficam em `LIMITES`, no começo de `codigos/testes_fisicos/corrida/corrida_calculo.js`.
 
-Teste do cálculo: `node codigos/testes_fisicos/corrida/teste_corrida.js`.
+Teste do cálculo: `node testes_automaticos/teste_corrida.js`.

@@ -1,4 +1,4 @@
-"""Estilo da tela de cadastro (CSS escrito em Python)."""
+"""Estilo das telas de conta, cadastro e login (CSS escrito em Python). Gerado em site/estilos/conta.css."""
 from codigos.comum.estilo import css, media, regra
 
 CSS = css(

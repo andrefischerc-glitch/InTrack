@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Celular · InTrack</title>
+<!-- Ferramenta de trabalho: mostra no computador uma página do site como ela fica num celular de 390 × 844, em tamanho
+     real e funcionando (entrar, rolar, editar...). Abre o perfil; para outra página, use ?pagina= com o caminho dentro
+     de site/, por exemplo  celular.html?pagina=conta/cadastro.html  ou  ?pagina=testes-fisicos/corrida.html.
+     Depois de rodar build.py, basta recarregar. -->
+<style>
+  body{margin:0;box-sizing:border-box;min-height:100vh;background:#f4efe6;display:flex;padding:16px}
+  /* Aparelho: tinta, cantos de celular, sem sombra (guia de estilo). Centralizado; se a janela for baixa, a página rola. */
+  .celular{margin:auto;flex:none;box-sizing:border-box;width:414px;height:868px;padding:12px;border-radius:52px;background:#14201b}
+  iframe{display:block;width:390px;height:844px;border:0;border-radius:40px;background:#f4efe6}
+</style>
+</head>
+<body>
+<div class="celular"><iframe id="tela" title="Página do InTrack no celular"></iframe></div>
+<script>
+  // Só aceita páginas de site/ (letras, números, hífen e barras), nunca outro endereço.
+  const pedida = new URLSearchParams(location.search).get("pagina") || "";
+  const pagina = /^[a-z0-9\-]+(\/[a-z0-9\-]+)*\.html$/.test(pedida) ? pedida : "perfil/perfil.html";
+  document.getElementById("tela").src = "../site/" + pagina;
+</script>
+</body>
+</html>

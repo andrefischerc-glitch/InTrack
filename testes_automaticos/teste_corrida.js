@@ -1,9 +1,9 @@
 // Testa a análise de corrida (corrida_calculo.js) com um corredor simulado de medidas conhecidas.
-// Rodar: node teste_corrida.js
+// Rodar (na raiz): node testes_automaticos/teste_corrida.js
 const fs = require("fs");
 const path = require("path");
 
-const codigo = fs.readFileSync(path.join(__dirname, "corrida_calculo.js"), "utf8");
+const codigo = fs.readFileSync(path.join(__dirname, "..", "codigos", "testes_fisicos", "corrida", "corrida_calculo.js"), "utf8");
 const { analisarCorrida, formatarRitmo } = new Function(codigo + "; return { analisarCorrida, formatarRitmo };")();
 
 let falhas = 0;

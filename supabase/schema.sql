@@ -51,32 +51,45 @@ $$;
 grant execute on function public.usuario_disponivel(text) to anon, authenticated;
 
 -- ---------- Perfil editável (página de perfil) ----------
--- Campos que o atleta preenche em "Editar perfil". banner guarda o caminho da imagem no Storage (bucket "banners").
+-- Campos que o atleta muda na janela de editar. foto e banner guardam o caminho da imagem no Storage.
 alter table public.perfis add column if not exists posicao text check (char_length(posicao) <= 40);
 alter table public.perfis add column if not exists cidade  text check (char_length(cidade) <= 60);
 alter table public.perfis add column if not exists bio     text check (char_length(bio) <= 160);
 alter table public.perfis add column if not exists banner  text;
+alter table public.perfis add column if not exists foto    text;
 
--- Bucket público de banners: qualquer um vê a imagem pelo link; até 5 MB, só JPG, PNG ou WebP.
+-- Recordes mostrados no perfil: salto vertical em cm e ritmo da corrida em segundos por km (292 = 4:52/km).
+alter table public.perfis add column if not exists salto_cm      numeric(4, 1) check (salto_cm between 1 and 150);
+alter table public.perfis add column if not exists salto_data    date;
+alter table public.perfis add column if not exists corrida_ritmo integer check (corrida_ritmo between 120 and 1200);
+alter table public.perfis add column if not exists corrida_data  date;
+
+-- Buckets públicos de imagens (qualquer um vê pelo link); até 5 MB, só JPG, PNG ou WebP.
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
-values ('banners', 'banners', true, 5242880, array['image/jpeg', 'image/png', 'image/webp'])
+values ('banners', 'banners', true, 5242880, array['image/jpeg', 'image/png', 'image/webp']),
+       ('fotos',   'fotos',   true, 5242880, array['image/jpeg', 'image/png', 'image/webp'])
 on conflict (id) do update
   set public = excluded.public, file_size_limit = excluded.file_size_limit, allowed_mime_types = excluded.allowed_mime_types;
 
--- Cada pessoa só envia, troca e apaga arquivos na pasta com o próprio id (banners/<id>/arquivo.jpg).
-drop policy if exists "banners: ver os proprios" on storage.objects;
-create policy "banners: ver os proprios" on storage.objects for select to authenticated
-  using (bucket_id = 'banners' and (storage.foldername(name))[1] = (select auth.uid())::text);
-
+-- Cada pessoa só envia, troca e apaga arquivos na pasta com o próprio id (banners/<id>/x.jpg, fotos/<id>/x.jpg).
+drop policy if exists "banners: ver os proprios" on storage.objects;  -- nomes antigos, de antes das fotos
 drop policy if exists "banners: enviar" on storage.objects;
-create policy "banners: enviar" on storage.objects for insert to authenticated
-  with check (bucket_id = 'banners' and (storage.foldername(name))[1] = (select auth.uid())::text);
-
 drop policy if exists "banners: trocar" on storage.objects;
-create policy "banners: trocar" on storage.objects for update to authenticated
-  using (bucket_id = 'banners' and (storage.foldername(name))[1] = (select auth.uid())::text)
-  with check (bucket_id = 'banners' and (storage.foldername(name))[1] = (select auth.uid())::text);
-
 drop policy if exists "banners: apagar" on storage.objects;
-create policy "banners: apagar" on storage.objects for delete to authenticated
-  using (bucket_id = 'banners' and (storage.foldername(name))[1] = (select auth.uid())::text);
+
+drop policy if exists "imagens: ver as proprias" on storage.objects;
+create policy "imagens: ver as proprias" on storage.objects for select to authenticated
+  using (bucket_id in ('banners', 'fotos') and (storage.foldername(name))[1] = (select auth.uid())::text);
+
+drop policy if exists "imagens: enviar" on storage.objects;
+create policy "imagens: enviar" on storage.objects for insert to authenticated
+  with check (bucket_id in ('banners', 'fotos') and (storage.foldername(name))[1] = (select auth.uid())::text);
+
+drop policy if exists "imagens: trocar" on storage.objects;
+create policy "imagens: trocar" on storage.objects for update to authenticated
+  using (bucket_id in ('banners', 'fotos') and (storage.foldername(name))[1] = (select auth.uid())::text)
+  with check (bucket_id in ('banners', 'fotos') and (storage.foldername(name))[1] = (select auth.uid())::text);
+
+drop policy if exists "imagens: apagar" on storage.objects;
+create policy "imagens: apagar" on storage.objects for delete to authenticated
+  using (bucket_id in ('banners', 'fotos') and (storage.foldername(name))[1] = (select auth.uid())::text);

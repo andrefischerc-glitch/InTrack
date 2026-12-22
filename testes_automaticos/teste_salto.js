@@ -1,9 +1,9 @@
-// Testa o cálculo de medidor.js com dados simulados. Rodar: node teste_salto.js
+// Testa o cálculo de medidor.js com dados simulados. Rodar (na raiz): node testes_automaticos/teste_salto.js
 const assert = require("node:assert");
 const fs = require("node:fs");
 const path = require("node:path");
 
-const fonte = fs.readFileSync(path.join(__dirname, "medidor.js"), "utf8");
+const fonte = fs.readFileSync(path.join(__dirname, "..", "codigos", "testes_fisicos", "salto", "medidor.js"), "utf8");
 const codigo = fonte.slice(fonte.indexOf("// ---------- Configuração"), fonte.indexOf("// ---------- MediaPipe"));
 const medirSalto = new Function("document", codigo + "; return medirSalto;")({ getElementById: () => ({}) });
 

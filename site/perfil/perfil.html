@@ -24,6 +24,13 @@
   </nav>
   <div class="coluna">
     <header class="apresentacao" aria-busy="true">
+      <div class="topo-perfil">
+        <div class="avatar">
+          <img id="avatar" alt="" hidden>
+          <span id="avatar-iniciais" aria-hidden="true"></span>
+        </div>
+        <button type="button" id="abrir-editar" class="icone" aria-label="Editar perfil" title="Editar perfil" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13 7l4 4"/></svg></button>
+      </div>
       <p class="arroba"><span>@</span><span id="arroba-usuario"></span></p>
       <p id="meta" class="meta"></p>
       <p id="bio" class="bio"></p>
@@ -32,10 +39,6 @@
         <span><b>1.204</b> seguidores</span>
         <span><b>312</b> seguindo</span>
       </p>
-      <button type="button" id="abrir-editar" class="principal" aria-haspopup="dialog">
-        Editar perfil
-        <svg viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 7h24M18 1l6 6-6 6"/></svg>
-      </button>
       <p class="apoio">Quer mostrar para o treinador? <a href="#">Copiar link do perfil</a></p>
     </header>
     <section class="recordes" aria-labelledby="recordes">
@@ -52,20 +55,18 @@
           <tr>
             <th scope="row">Salto vertical</th>
             <td>
-              <strong>54</strong>
-              <small>cm</small>
-              <span class="seguintes">2º 52 · 3º 51</span>
+              <strong id="recorde-salto">—</strong>
+              <small id="unidade-salto" hidden>cm</small>
             </td>
-            <td class="data">12 dez</td>
+            <td id="data-salto" class="data">—</td>
           </tr>
           <tr>
             <th scope="row">Ritmo na corrida</th>
             <td>
-              <strong>4:52</strong>
-              <small>/km</small>
-              <span class="seguintes">2º 5:03 · 3º 5:10</span>
+              <strong id="recorde-corrida">—</strong>
+              <small id="unidade-corrida" hidden>/km</small>
             </td>
-            <td class="data">8 dez</td>
+            <td id="data-corrida" class="data">—</td>
           </tr>
         </tbody>
       </table>
@@ -95,6 +96,20 @@
     <div class="editar-topo">
       <h2 id="editar-titulo" tabindex="-1" autofocus>Editar perfil</h2>
       <button type="button" id="fechar" class="texto">Cancelar</button>
+    </div>
+    <div class="banner-campo">
+      <p class="rotulo">Foto de perfil</p>
+      <div class="foto-linha">
+        <div class="avatar">
+          <img id="foto-previa" alt="" hidden>
+          <span id="foto-iniciais" aria-hidden="true"></span>
+        </div>
+        <div class="banner-acoes">
+          <button type="button" id="foto-trocar" class="secundario">Trocar foto</button>
+          <button type="button" id="foto-remover" class="texto" hidden>Remover</button>
+        </div>
+      </div>
+      <input type="file" id="foto-arquivo" accept="image/jpeg,image/png,image/webp" hidden>
     </div>
     <div class="banner-campo">
       <p class="rotulo">Banner</p>
@@ -145,6 +160,30 @@
       <textarea id="bio-campo" name="bio" rows="3" maxlength="160" aria-describedby="bio-contador"></textarea>
       <p id="bio-contador" class="dica contador" aria-live="polite">0/160</p>
     </div>
+    <fieldset class="recordes-campos">
+      <legend>Recordes</legend>
+      <p class="dica">Deixe em branco o teste que você ainda não fez. Sem data, fica a de hoje.</p>
+      <div class="duas">
+        <div class="campo">
+          <label for="salto_cm">Salto vertical (cm)</label>
+          <input id="salto_cm" name="salto_cm" type="number" inputmode="decimal" min="1" max="150" step="0.5" placeholder="Ex.: 54">
+        </div>
+        <div class="campo">
+          <label for="salto_data">Data</label>
+          <input id="salto_data" name="salto_data" type="date">
+        </div>
+      </div>
+      <div class="duas">
+        <div class="campo">
+          <label for="corrida_ritmo">Ritmo (min/km)</label>
+          <input id="corrida_ritmo" name="corrida_ritmo" inputmode="numeric" pattern="\d{1,2}:[0-5]\d" maxlength="5" placeholder="Ex.: 4:52" title="Minutos e segundos por km, como 4:52">
+        </div>
+        <div class="campo">
+          <label for="corrida_data">Data</label>
+          <input id="corrida_data" name="corrida_data" type="date">
+        </div>
+      </div>
+    </fieldset>
     <p id="aviso" class="aviso" role="alert" hidden></p>
     <button type="submit" class="principal">
       Salvar

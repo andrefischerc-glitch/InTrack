@@ -1,7 +1,7 @@
 """Tela de medição do salto vertical (site/testes-fisicos/salto.html).
 
 O cálculo, a câmera e o MediaPipe ficam em medidor.js; o teste do cálculo está em
-codigos/testes_fisicos/salto/teste_salto.js.
+testes_automaticos/teste_salto.js.
 """
 from codigos.comum.montar import SUPABASE_CDN, documento, publicados, tag
 from codigos.testes_fisicos.abas import abas

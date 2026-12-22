@@ -11,7 +11,7 @@ Segue o esquema do cadastro, numa coluna só no meio da tela (como um feed):
 """
 from codigos.perfil.estilo import CSS
 from codigos.comum.montar import SUPABASE_CDN, documento, publicados, tag
-from codigos.comum.partes import ESPORTES, SETA
+from codigos.comum.partes import ESPORTES, OUTRO, SETA
 
 TITULO = "Perfil · InTrack"
 DESTINO = "site/perfil/perfil.html"
@@ -30,6 +30,38 @@ RECORDES = [
     ("salto", "Salto vertical", "cm"),
     ("corrida", "Ritmo na corrida", "/km"),
 ]
+
+# Exemplo do campo Modalidade para cada esporte (o perfil.js troca o exemplo quando o esporte muda).
+# Sem esporte escolhido, ou com um esporte fora desta lista, vale MODALIDADE_PADRAO.
+MODALIDADES = {
+    "Atletismo": "Ex.: 100 m rasos",
+    "Basquete": "Ex.: 3x3",
+    "Beach tennis": "Ex.: Duplas",
+    "Boxe": "Ex.: Peso-leve",
+    "Ciclismo": "Ex.: Mountain bike",
+    "Corrida de rua": "Ex.: Meia maratona",
+    "CrossFit": "Ex.: RX",
+    "Futebol": "Ex.: Society",
+    "Futebol americano": "Ex.: Flag football",
+    "Futevôlei": "Ex.: Duplas",
+    "Futsal": "Ex.: Sub-20",
+    "Ginástica": "Ex.: Artística",
+    "Handebol": "Ex.: Handebol de praia",
+    "Jiu-jítsu": "Ex.: No-gi",
+    "Judô": "Ex.: Meio-leve (-73 kg)",
+    "Muay thai": "Ex.: Amador",
+    "Natação": "Ex.: 50 m livre",
+    "Padel": "Ex.: Duplas",
+    "Skate": "Ex.: Street",
+    "Surfe": "Ex.: Shortboard",
+    "Taekwondo": "Ex.: Kyorugui (luta)",
+    "Tênis": "Ex.: Simples",
+    "Tênis de mesa": "Ex.: Simples",
+    "Vôlei": "Ex.: Quadra 6v6",
+    "Vôlei de praia": "Ex.: Duplas",
+    OUTRO: "Ex.: Categoria ou prova",
+}
+MODALIDADE_PADRAO = "Ex.: 100 m rasos"
 
 # Lápis do botão de editar (desenhado com 2px, como as bordas do guia).
 LAPIS = (
@@ -145,7 +177,12 @@ def editar() -> str:
         tag("input", id="usuario", name="usuario", autocomplete="username", required=True, maxlength=20, spellcheck="false", autocapitalize="none"),
         classe="usuario",
     )
-    esportes = tag("select", tag("option", "Escolha", value=""), *[tag("option", e) for e in ESPORTES], id="esporte", name="esporte")
+    esportes = tag(
+        "select",
+        tag("option", "Escolha", value=""),
+        *[tag("option", e, data_exemplo=MODALIDADES.get(e)) for e in ESPORTES + [OUTRO]],
+        id="esporte", name="esporte",
+    )
     bio = tag("textarea", "", id="bio-campo", name="bio", rows=3, maxlength=160, aria_describedby="bio-contador")
     form = tag(
         "form",
@@ -159,7 +196,13 @@ def editar() -> str:
         banner,
         campo("Nome", "nome", autocomplete="name", required=True, maxlength=60),
         campo("Nome de usuário", "usuario", usuario),
-        tag("div", campo("Esporte", "esporte", esportes), campo("Modalidade", "modalidade", maxlength=40, placeholder="Ex.: 100 m rasos"), classe="duas"),
+        tag("div", campo("Esporte", "esporte", esportes), campo("Modalidade", "modalidade", maxlength=40, placeholder=MODALIDADE_PADRAO, data_padrao=MODALIDADE_PADRAO), classe="duas"),
+        tag(
+            "div",
+            tag("label", "Qual esporte?", para="esporte_outro"),
+            tag("input", id="esporte_outro", name="esporte_outro", maxlength=40, placeholder="Ex.: Remo", required=True, disabled=True),
+            classe="campo", id="campo-outro", hidden=True,  # só com "Outro" escolhido; perfil.js mostra e esconde
+        ),
         campo("Cidade", "cidade", autocomplete="address-level2", maxlength=60, placeholder="Ex.: Curitiba, PR"),
         tag(
             "div",

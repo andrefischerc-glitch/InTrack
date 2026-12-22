@@ -1,6 +1,15 @@
   const form = document.getElementById("cadastro");
   const botao = form.querySelector(".enviar");
 
+  // "Outro" no esporte: mostra o campo "Qual esporte?". Escondido, ele fica desligado e não é cobrado nem enviado.
+  const esporte = document.getElementById("esporte"), outro = document.getElementById("esporte_outro");
+  esporte.addEventListener("change", () => {
+    const aberto = esporte.value === "Outro";
+    document.getElementById("campo-outro").hidden = !aberto;
+    outro.disabled = !aberto;
+    if (aberto) outro.focus();
+  });
+
   form.addEventListener("submit", async e => {
     e.preventDefault();
     aviso("");
@@ -21,7 +30,7 @@
         password: document.getElementById("senha").value,
         options: {
           emailRedirectTo: new URL("../testes-fisicos/salto.html", window.location.href).href,
-          data: { nome: valor("nome"), usuario, esporte: valor("esporte"), nascimento: valor("nascimento") },
+          data: { nome: valor("nome"), usuario, esporte: esporte.value === "Outro" ? valor("esporte_outro") : valor("esporte"), nascimento: valor("nascimento") },
         },
       });
       if (error) throw error;

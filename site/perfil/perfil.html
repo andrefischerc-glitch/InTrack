@@ -130,19 +130,42 @@
         <label for="esporte">Esporte</label>
         <select id="esporte" name="esporte">
           <option value="">Escolha</option>
-          <option>Basquete</option>
-          <option>Vôlei</option>
-          <option>Atletismo</option>
-          <option>Futebol</option>
-          <option>Handebol</option>
-          <option>Crossfit</option>
-          <option>Outro</option>
+          <option data-exemplo="Ex.: 100 m rasos">Atletismo</option>
+          <option data-exemplo="Ex.: 3x3">Basquete</option>
+          <option data-exemplo="Ex.: Duplas">Beach tennis</option>
+          <option data-exemplo="Ex.: Peso-leve">Boxe</option>
+          <option data-exemplo="Ex.: Mountain bike">Ciclismo</option>
+          <option data-exemplo="Ex.: Meia maratona">Corrida de rua</option>
+          <option data-exemplo="Ex.: RX">CrossFit</option>
+          <option data-exemplo="Ex.: Society">Futebol</option>
+          <option data-exemplo="Ex.: Flag football">Futebol americano</option>
+          <option data-exemplo="Ex.: Duplas">Futevôlei</option>
+          <option data-exemplo="Ex.: Sub-20">Futsal</option>
+          <option data-exemplo="Ex.: Artística">Ginástica</option>
+          <option data-exemplo="Ex.: Handebol de praia">Handebol</option>
+          <option data-exemplo="Ex.: No-gi">Jiu-jítsu</option>
+          <option data-exemplo="Ex.: Meio-leve (-73 kg)">Judô</option>
+          <option data-exemplo="Ex.: Amador">Muay thai</option>
+          <option data-exemplo="Ex.: 50 m livre">Natação</option>
+          <option data-exemplo="Ex.: Duplas">Padel</option>
+          <option data-exemplo="Ex.: Street">Skate</option>
+          <option data-exemplo="Ex.: Shortboard">Surfe</option>
+          <option data-exemplo="Ex.: Kyorugui (luta)">Taekwondo</option>
+          <option data-exemplo="Ex.: Simples">Tênis</option>
+          <option data-exemplo="Ex.: Simples">Tênis de mesa</option>
+          <option data-exemplo="Ex.: Quadra 6v6">Vôlei</option>
+          <option data-exemplo="Ex.: Duplas">Vôlei de praia</option>
+          <option data-exemplo="Ex.: Categoria ou prova">Outro</option>
         </select>
       </div>
       <div class="campo">
         <label for="modalidade">Modalidade</label>
-        <input id="modalidade" name="modalidade" maxlength="40" placeholder="Ex.: 100 m rasos">
+        <input id="modalidade" name="modalidade" maxlength="40" placeholder="Ex.: 100 m rasos" data-padrao="Ex.: 100 m rasos">
       </div>
+    </div>
+    <div class="campo" id="campo-outro" hidden>
+      <label for="esporte_outro">Qual esporte?</label>
+      <input id="esporte_outro" name="esporte_outro" maxlength="40" placeholder="Ex.: Remo" required disabled>
     </div>
     <div class="campo">
       <label for="cidade">Cidade</label>
@@ -186,6 +209,6 @@
 </dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../scripts/supabase.js?v=cb3b57fd"></script>
-<script src="../scripts/perfil.js?v=1ded21b5"></script>
+<script src="../scripts/perfil.js?v=255daf19"></script>
 </body>
 </html>

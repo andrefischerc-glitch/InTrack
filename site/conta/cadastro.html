@@ -41,12 +41,31 @@
         <label for="esporte">Esporte</label>
         <select id="esporte" name="esporte" required>
           <option value="" selected disabled>Escolha</option>
-          <option>Basquete</option>
-          <option>Vôlei</option>
           <option>Atletismo</option>
+          <option>Basquete</option>
+          <option>Beach tennis</option>
+          <option>Boxe</option>
+          <option>Ciclismo</option>
+          <option>Corrida de rua</option>
+          <option>CrossFit</option>
           <option>Futebol</option>
+          <option>Futebol americano</option>
+          <option>Futevôlei</option>
+          <option>Futsal</option>
+          <option>Ginástica</option>
           <option>Handebol</option>
-          <option>Crossfit</option>
+          <option>Jiu-jítsu</option>
+          <option>Judô</option>
+          <option>Muay thai</option>
+          <option>Natação</option>
+          <option>Padel</option>
+          <option>Skate</option>
+          <option>Surfe</option>
+          <option>Taekwondo</option>
+          <option>Tênis</option>
+          <option>Tênis de mesa</option>
+          <option>Vôlei</option>
+          <option>Vôlei de praia</option>
           <option>Outro</option>
         </select>
       </div>
@@ -54,6 +73,10 @@
         <label for="nascimento">Nascimento</label>
         <input id="nascimento" name="nascimento" type="date" autocomplete="bday" required>
       </div>
+    </div>
+    <div class="campo" id="campo-outro" hidden>
+      <label for="esporte_outro">Qual esporte?</label>
+      <input id="esporte_outro" name="esporte_outro" maxlength="40" placeholder="Ex.: Remo" required disabled>
     </div>
     <div class="campo">
       <label for="senha">Senha</label>
@@ -80,6 +103,6 @@
 </a>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../scripts/supabase.js?v=cb3b57fd"></script>
-<script src="../scripts/cadastro.js?v=3d1d6f7a"></script>
+<script src="../scripts/cadastro.js?v=8414aca1"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 """Tela de cadastro (site/conta/cadastro.html)."""
 from codigos.comum.montar import SUPABASE_CDN, documento, publicados, tag
-from codigos.comum.partes import ESPORTES, SETA
+from codigos.comum.partes import ESPORTES, OUTRO, SETA
 from codigos.conta.estilo import CSS
 from codigos.conta.partes import campo, campo_senha, ilustracao
 
@@ -21,13 +21,19 @@ def campo_usuario() -> str:
 
 
 def campo_esporte() -> str:
-    opcoes = [tag("option", "Escolha", value="", selected=True, disabled=True)] + [tag("option", e) for e in ESPORTES]
+    opcoes = [tag("option", "Escolha", value="", selected=True, disabled=True)] + [tag("option", e) for e in ESPORTES + [OUTRO]]
     return tag(
         "div",
         tag("label", "Esporte", para="esporte"),
         tag("select", *opcoes, id="esporte", name="esporte", required=True),
         classe="campo",
     )
+
+
+def campo_outro() -> str:
+    """'Qual esporte?': só aparece (e só é obrigatório) quando a pessoa escolhe "Outro". cadastro.js mostra e esconde."""
+    entrada = tag("input", id="esporte_outro", name="esporte_outro", maxlength=40, placeholder="Ex.: Remo", required=True, disabled=True)
+    return tag("div", tag("label", "Qual esporte?", para="esporte_outro"), entrada, classe="campo", id="campo-outro", hidden=True)
 
 
 def termos() -> str:
@@ -57,6 +63,7 @@ def formulario() -> str:
             campo("Nascimento", "nascimento", type="date", autocomplete="bday"),
             classe="duas",
         ),
+        campo_outro(),
         campo_senha(),
         termos(),
         tag("p", "", id="aviso", classe="aviso", role="alert", hidden=True),

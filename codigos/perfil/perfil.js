@@ -96,11 +96,12 @@
     if (!perfil) return;
     aviso("");
     for (const campo of CAMPOS) form.elements[campo].value = perfil[campo] || "";
+    // Esporte fora da lista (escrito em "Outro"): a lista fica em "Outro" e o nome vai para "Qual esporte?".
     const esporte = form.elements.esporte;
-    if (perfil.esporte && ![...esporte.options].some(o => o.value === perfil.esporte)) {
-      esporte.add(new Option(perfil.esporte, perfil.esporte));
-      esporte.value = perfil.esporte;
-    }
+    const naLista = [...esporte.options].some(o => o.value === perfil.esporte && o.value !== "Outro");
+    esporte.value = !perfil.esporte ? "" : naLista ? perfil.esporte : "Outro";
+    outro.value = perfil.esporte && !naLista ? perfil.esporte : "";
+    trocouEsporte();
     form.elements.salto_cm.value = perfil.salto_cm ?? "";
     form.elements.salto_data.value = perfil.salto_data || "";
     form.elements.corrida_ritmo.value = ritmoTexto(perfil.corrida_ritmo);
@@ -113,6 +114,21 @@
     dialogo.showModal();
   });
   $("fechar").addEventListener("click", () => dialogo.close());
+
+  // Ao trocar o esporte: o exemplo de Modalidade acompanha (data-exemplo de cada opção, escrito em pagina.py) e,
+  // com "Outro", aparece "Qual esporte?". Escondido, esse campo fica desligado e não é cobrado nem salvo.
+  const modalidade = form.elements.modalidade, outro = form.elements.esporte_outro;
+  function trocouEsporte() {
+    const opcao = form.elements.esporte.selectedOptions[0];
+    modalidade.placeholder = opcao?.dataset.exemplo || modalidade.dataset.padrao;
+    const aberto = form.elements.esporte.value === "Outro";
+    $("campo-outro").hidden = !aberto;
+    outro.disabled = !aberto;
+  }
+  form.elements.esporte.addEventListener("change", () => {
+    trocouEsporte();
+    if (!outro.disabled) outro.focus();
+  });
 
   const bio = form.elements.bio, contador = $("bio-contador");
   const contar = () => { contador.textContent = `${bio.value.length}/${bio.maxLength}`; };
@@ -190,6 +206,7 @@
     if (!form.reportValidity()) return;
     const dados = {};
     for (const campo of CAMPOS) dados[campo] = form.elements[campo].value.trim() || null;
+    if (dados.esporte === "Outro") dados.esporte = outro.value.trim() || null;
     dados.usuario = (dados.usuario || "").replace(/^@/, "").toLowerCase();
     if (!dados.nome) return aviso("Escreva o seu nome.");
     if (!/^[a-z0-9_.]{3,20}$/.test(dados.usuario)) {

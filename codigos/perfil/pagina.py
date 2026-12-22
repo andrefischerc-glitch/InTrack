@@ -1,127 +1,196 @@
-"""Página de perfil do atleta (site/perfil/perfil.html). PROTÓTIPO: os dados abaixo são de exemplo, ainda sem Supabase.
+"""Página de perfil do atleta (site/perfil/perfil.html).
 
-Segue o visual do cadastro: a "pista" vermelha guarda quem é o atleta e a "folha" de papel guarda o que ele publica.
+Funciona com o Supabase (perfil.js): nome, @usuario, esporte, posição, cidade, bio e banner vêm da tabela perfis e
+são editados no "Editar perfil". Números, recordes e publicações ainda são EXEMPLO, fixos aqui.
+
+Segue o esquema do cadastro:
+  pista (vermelha)  a foto do atleta ocupa o lugar da ilustração e o nome fica onde está o slogan.
+                    Sem foto, aparece a ilustração da marca.
+  folha (papel)     quem é, números, o botão principal (Editar perfil), recordes dos testes e as publicações.
+No celular a pista vai para cima e a folha sobe sobre ela; o menu vira uma barra no rodapé, ao alcance do polegar.
 """
 from codigos.perfil.estilo import CSS
-from codigos.comum.montar import documento, tag
+from codigos.comum.montar import SUPABASE_CDN, documento, publicados, tag
+from codigos.conta.cadastro.pagina import ESPORTES
 
 TITULO = "Perfil · InTrack"
 DESTINO = "site/perfil/perfil.html"
 ESTILO = "perfil"  # CSS escrito em estilo.py (nesta pasta), gerado em site/estilos/perfil.css
+SCRIPTS = ["comum/supabase.js", "perfil/perfil.js"]  # caminhos em codigos/, copiados para site/scripts/
 
-# Dados de exemplo. Depois virão da tabela perfis (e de posts/seguidores) no Supabase.
+# Números de exemplo. Depois virão das tabelas de posts e seguidores no Supabase.
 ATLETA = {
-    "nome": "Marina Duarte",
-    "usuario": "marinaduarte",
-    "esporte": "Vôlei",
-    "posicao": "Ponteira",
-    "cidade": "Curitiba, PR",
-    "bio": "Ponteira do Clube Atlético Curitiba. Treinando para passar dos 60 cm de impulsão até julho.",
-    "numeros": [("48", "Publicações"), ("1,2 mil", "Seguidores"), ("312", "Seguindo")],
+    "publicacoes": "48",
+    "seguidores": "1.204",
+    "seguindo": "312",
 }
 
-# Melhores marcas (vêm dos testes de salto e corrida).
-MARCAS = [
-    ("Salto", "54", "cm", "12 dez"),
-    ("Cadência", "172", "ppm", "8 dez"),
-    ("Ritmo", "4:52", "/km", "8 dez"),
+# Recordes (vêm dos testes físicos): teste, marca, unidade, data, as duas marcas seguintes.
+RECORDES = [
+    ("Salto vertical", "54", "cm", "12 dez", ("52", "51")),
+    ("Ritmo na corrida", "4:52", "/km", "8 dez", ("5:03", "5:10")),
 ]
 
-# Publicações de exemplo: (texto, cor do quadro, é vídeo?).
+# Publicações de exemplo. Sem fotos reais, cada quadro mostra um recorte da ilustração da marca.
+# (descrição para leitores de tela, recorte definido no CSS, duração se for vídeo)
 PUBLICACOES = [
-    ("Novo recorde: 54 cm", "pista", True),
-    ("Treino de bloqueio", "tinta", False),
-    ("Final estadual", "verde", False),
-    ("Pliometria · semana 6", "areia", True),
-    ("Corrida leve 6 km", "tinta", False),
-    ("Dia de jogo", "pista", False),
-    ("Saque viagem", "areia", True),
-    ("Pré-temporada", "verde", False),
-    ("50 cm pela 1ª vez", "tinta", True),
+    ("Salto de 54 cm, novo recorde", 1, "0:12"),
+    ("Treino de bloqueio", 2, None),
+    ("Final do estadual", 3, None),
+    ("Pliometria, semana 6", 4, "0:31"),
+    ("Corrida leve de 6 km", 5, None),
+    ("Dia de jogo", 6, None),
+    ("Saque viagem em câmera lenta", 7, "0:08"),
+    ("Pré-temporada", 8, None),
+    ("Primeira vez nos 50 cm", 9, "0:15"),
 ]
 
-PLAY = '<svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z" fill="currentColor"/></svg>'
+SETA = (
+    '<svg viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">'
+    '<path d="M0 7h24M18 1l6 6-6 6"/></svg>'
+)
 
 
-def iniciais(nome: str) -> str:
-    partes = nome.split()
-    return (partes[0][0] + partes[-1][0]).upper()
+def pista() -> str:
+    """Banner (ou a ilustração, enquanto não há banner) e o nome no lugar do slogan: primeiro nome em branco, sobrenome em tinta.
+    Fica escondido (aria-busy) até perfil.js preencher com os dados da pessoa."""
+    foto = tag("img", id="banner", classe="arte", src="../imagens/cena.png", alt="")
+    nome = tag("h1", tag("span", "", id="nome-primeiro"), " ", tag("span", "", id="nome-fecho", classe="fecho"), id="nome-atleta", classe="nome")
+    return tag("aside", foto, nome, classe="pista", aria_busy="true")
 
 
-def identidade() -> str:
-    """Pista: foto, nome, esporte, bio, números e ações do atleta."""
-    a = ATLETA
-    numeros = tag(
-        "ul",
-        *[tag("li", tag("strong", valor), tag("span", rotulo)) for valor, rotulo in a["numeros"]],
-        classe="numeros",
-    )
-    acoes = tag(
-        "div",
-        tag("button", "Editar perfil", type="button", classe="primario"),
-        tag("button", "Compartilhar", type="button", classe="secundario"),
-        classe="acoes",
-    )
-    return tag(
-        "aside",
-        tag("a", "InTrack", href="#", classe="logo"),
-        tag("div", iniciais(a["nome"]), classe="foto", role="img", aria_label=f"Foto de {a['nome']}"),
-        tag("h1", a["nome"]),
-        tag("p", "@" + a["usuario"], classe="arroba"),
-        tag("p", f"{a['esporte']} · {a['posicao']} · {a['cidade']}", classe="meta"),
-        tag("p", a["bio"], classe="bio"),
-        numeros,
-        acoes,
-        classe="pista",
-    )
-
-
-def navegacao() -> str:
-    itens = [("Feed", "#", False), ("Testes", "../testes-fisicos/salto.html", False), ("Perfil", "#", True)]
+def menu() -> str:
+    itens = [("Feed", "#", False), ("Testes", "../testes-fisicos/salto.html", False), ("Perfil", "perfil.html", True)]
     links = [tag("a", texto, href=href, aria_current="page" if atual else None) for texto, href, atual in itens]
     return tag("nav", *links, classe="menu", aria_label="Principal")
 
 
-def marcas() -> str:
-    cartoes = [
-        tag(
-            "li",
-            tag("span", rotulo, classe="rotulo"),
-            tag("strong", valor, tag("small", unidade)),
-            tag("span", data, classe="data"),
-        )
-        for rotulo, valor, unidade, data in MARCAS
-    ]
+def apresentacao() -> str:
+    a = ATLETA
+    # Cada número fica grudado no seu rótulo, para não quebrar a linha entre eles.
+    numeros = tag(
+        "p",
+        *[tag("span", tag("b", a[chave]) + " " + rotulo) for chave, rotulo in
+          [("publicacoes", "publicações"), ("seguidores", "seguidores"), ("seguindo", "seguindo")]],
+        classe="numeros",
+    )
     return tag(
-        "section",
-        tag("h2", "Melhores marcas"),
-        tag("ul", *cartoes, classe="marcas"),
+        "header",
+        tag("p", tag("span", "@") + tag("span", "", id="arroba-usuario"), classe="arroba"),
+        tag("p", "", id="meta", classe="meta"),
+        tag("p", "", id="bio", classe="bio"),
+        numeros,
+        tag("button", "Editar perfil", SETA, type="button", id="abrir-editar", classe="principal", aria_haspopup="dialog"),
+        tag("p", 'Quer mostrar para o treinador? <a href="#">Copiar link do perfil</a>', classe="apoio"),
+        classe="apresentacao", aria_busy="true",
     )
 
 
-def abas() -> str:
-    nomes = ["Publicações", "Vídeos", "Marcas"]
-    botoes = [
-        tag("button", nome, type="button", role="tab", aria_selected="true" if i == 0 else "false")
-        for i, nome in enumerate(nomes)
+def campo(rotulo: str, id: str, controle: str = "", **atributos) -> str:
+    """Rótulo + campo. Sem 'controle', monta um input de texto com o mesmo id e name."""
+    controle = controle or tag("input", id=id, name=id, **atributos)
+    return tag("div", tag("label", rotulo, para=id), controle, classe="campo")
+
+
+def editar() -> str:
+    """Janela do "Editar perfil": banner no topo (como na página) e os dados abaixo. Um só botão principal: Salvar."""
+    banner = tag(
+        "div",
+        tag("p", "Banner", classe="rotulo"),
+        tag("img", id="banner-previa", classe="banner-previa", src="../imagens/cena.png", alt=""),
+        tag(
+            "div",
+            tag("button", "Trocar banner", type="button", id="banner-trocar", classe="secundario"),
+            tag("button", "Remover", type="button", id="banner-remover", classe="texto", hidden=True),
+            classe="banner-acoes",
+        ),
+        tag("input", type="file", id="banner-arquivo", accept="image/jpeg,image/png,image/webp", hidden=True),
+        tag("p", "Imagem deitada, de preferência 1500 × 750 px. Ela é cortada pelo centro para caber.", classe="dica"),
+        classe="banner-campo",
+    )
+    usuario = tag(
+        "div",
+        tag("span", "@"),
+        tag("input", id="usuario", name="usuario", autocomplete="username", required=True, maxlength=20, spellcheck="false", autocapitalize="none"),
+        classe="usuario",
+    )
+    esportes = tag("select", tag("option", "Escolha", value=""), *[tag("option", e) for e in ESPORTES], id="esporte", name="esporte")
+    bio = tag("textarea", "", id="bio-campo", name="bio", rows=3, maxlength=160, aria_describedby="bio-contador")
+    form = tag(
+        "form",
+        tag(
+            "div",
+            tag("h2", "Editar perfil", id="editar-titulo", tabindex="-1", autofocus=True),  # foco no título ao abrir, não no "Cancelar"
+            tag("button", "Cancelar", type="button", id="fechar", classe="texto"),
+            classe="editar-topo",
+        ),
+        banner,
+        campo("Nome", "nome", autocomplete="name", required=True, maxlength=60),
+        campo("Nome de usuário", "usuario", usuario),
+        tag("div", campo("Esporte", "esporte", esportes), campo("Posição", "posicao", maxlength=40, placeholder="Ex.: Ponteira"), classe="duas"),
+        campo("Cidade", "cidade", autocomplete="address-level2", maxlength=60, placeholder="Ex.: Curitiba, PR"),
+        tag(
+            "div",
+            tag("label", "Bio", para="bio-campo"),
+            bio,
+            tag("p", "0/160", id="bio-contador", classe="dica contador", aria_live="polite"),
+            classe="campo",
+        ),
+        tag("p", "", id="aviso", classe="aviso", role="alert", hidden=True),
+        tag("button", "Salvar", SETA, type="submit", classe="principal"),
+        id="form-perfil",
+    )
+    return tag("dialog", form, id="editar", classe="editar", aria_labelledby="editar-titulo")
+
+
+def recordes() -> str:
+    linhas = [
+        tag(
+            "tr",
+            tag("th", teste, scope="row"),
+            tag("td", tag("strong", marca), tag("small", unidade), tag("span", f"2º {seguintes[0]} · 3º {seguintes[1]}", classe="seguintes")),
+            tag("td", data, classe="data"),
+        )
+        for teste, marca, unidade, data, seguintes in RECORDES
     ]
-    return tag("div", *botoes, classe="abas", role="tablist", aria_label="Conteúdo do perfil")
+    tabela = tag(
+        "table",
+        tag("thead", tag("tr", tag("th", "Teste", scope="col"), tag("th", "Recorde", scope="col"), tag("th", "Data", scope="col"))),
+        tag("tbody", *linhas),
+    )
+    return tag(
+        "section",
+        tag("h2", "Recordes", id="recordes"),
+        tabela,
+        tag("p", '<a href="../testes-fisicos/salto.html">Fazer um teste</a>', classe="apoio"),
+        classe="recordes", aria_labelledby="recordes",
+    )
 
 
-def grade() -> str:
+def publicacoes() -> str:
+    abas = tag(
+        "div",
+        tag("button", "Publicações", type="button", role="tab", aria_selected="true"),
+        tag("button", "Vídeos", type="button", role="tab", aria_selected="false"),
+        classe="abas", role="tablist", aria_label="Publicações do atleta",
+    )
     quadros = [
         tag(
             "a",
-            tag("span", PLAY, classe="video") if video else "",
-            tag("span", texto, classe="legenda"),
-            href="#", classe=f"quadro cor-{cor}", aria_label=("Vídeo: " if video else "Foto: ") + texto,
+            tag("span", duracao, classe="duracao") if duracao else "",
+            href="#", classe=f"quadro recorte-{recorte}", aria_label=("Vídeo: " if duracao else "Foto: ") + texto,
         )
-        for texto, cor, video in PUBLICACOES
+        for texto, recorte, duracao in PUBLICACOES
     ]
-    return tag("div", *quadros, classe="grade", role="tabpanel")
+    return tag("section", abas, tag("div", *quadros, classe="grade", role="tabpanel"), classe="publicacoes")
 
 
 def gerar() -> str:
-    folha = tag("main", navegacao(), marcas(), abas(), grade(), classe="folha")
-    corpo = identidade() + "\n" + folha
-    return documento(TITULO, corpo, origem="codigos/perfil/pagina.py", estilos=[f"../estilos/{ESTILO}.css"])
+    folha = tag("main", menu(), tag("div", apresentacao(), recordes(), publicacoes(), classe="coluna"), classe="folha")
+    return documento(
+        TITULO,
+        pista() + "\n" + folha + "\n" + editar(),
+        origem="codigos/perfil/pagina.py",
+        estilos=[f"../estilos/{ESTILO}.css"],
+        scripts=[SUPABASE_CDN] + publicados(SCRIPTS),
+    )

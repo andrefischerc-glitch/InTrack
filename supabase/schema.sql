@@ -49,3 +49,34 @@ language sql stable security definer set search_path = public as $$
   select not exists (select 1 from public.perfis where lower(usuario) = lower(nome));
 $$;
 grant execute on function public.usuario_disponivel(text) to anon, authenticated;
+
+-- ---------- Perfil editável (página de perfil) ----------
+-- Campos que o atleta preenche em "Editar perfil". banner guarda o caminho da imagem no Storage (bucket "banners").
+alter table public.perfis add column if not exists posicao text check (char_length(posicao) <= 40);
+alter table public.perfis add column if not exists cidade  text check (char_length(cidade) <= 60);
+alter table public.perfis add column if not exists bio     text check (char_length(bio) <= 160);
+alter table public.perfis add column if not exists banner  text;
+
+-- Bucket público de banners: qualquer um vê a imagem pelo link; até 5 MB, só JPG, PNG ou WebP.
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('banners', 'banners', true, 5242880, array['image/jpeg', 'image/png', 'image/webp'])
+on conflict (id) do update
+  set public = excluded.public, file_size_limit = excluded.file_size_limit, allowed_mime_types = excluded.allowed_mime_types;
+
+-- Cada pessoa só envia, troca e apaga arquivos na pasta com o próprio id (banners/<id>/arquivo.jpg).
+drop policy if exists "banners: ver os proprios" on storage.objects;
+create policy "banners: ver os proprios" on storage.objects for select to authenticated
+  using (bucket_id = 'banners' and (storage.foldername(name))[1] = (select auth.uid())::text);
+
+drop policy if exists "banners: enviar" on storage.objects;
+create policy "banners: enviar" on storage.objects for insert to authenticated
+  with check (bucket_id = 'banners' and (storage.foldername(name))[1] = (select auth.uid())::text);
+
+drop policy if exists "banners: trocar" on storage.objects;
+create policy "banners: trocar" on storage.objects for update to authenticated
+  using (bucket_id = 'banners' and (storage.foldername(name))[1] = (select auth.uid())::text)
+  with check (bucket_id = 'banners' and (storage.foldername(name))[1] = (select auth.uid())::text);
+
+drop policy if exists "banners: apagar" on storage.objects;
+create policy "banners: apagar" on storage.objects for delete to authenticated
+  using (bucket_id = 'banners' and (storage.foldername(name))[1] = (select auth.uid())::text);

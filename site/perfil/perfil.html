@@ -8,110 +8,152 @@
 <link rel="stylesheet" href="../estilos/perfil.css">
 </head>
 <body>
-<aside class="pista">
-  <a href="#" class="logo">InTrack</a>
-  <div class="foto" role="img" aria-label="Foto de Marina Duarte">MD</div>
-  <h1>Marina Duarte</h1>
-  <p class="arroba">@marinaduarte</p>
-  <p class="meta">Vôlei · Ponteira · Curitiba, PR</p>
-  <p class="bio">Ponteira do Clube Atlético Curitiba. Treinando para passar dos 60 cm de impulsão até julho.</p>
-  <ul class="numeros">
-    <li>
-      <strong>48</strong>
-      <span>Publicações</span>
-    </li>
-    <li>
-      <strong>1,2 mil</strong>
-      <span>Seguidores</span>
-    </li>
-    <li>
-      <strong>312</strong>
-      <span>Seguindo</span>
-    </li>
-  </ul>
-  <div class="acoes">
-    <button type="button" class="primario">Editar perfil</button>
-    <button type="button" class="secundario">Compartilhar</button>
-  </div>
+<aside class="pista" aria-busy="true">
+  <img id="banner" class="arte" src="../imagens/cena.png" alt="">
+  <h1 id="nome-atleta" class="nome">
+    <span id="nome-primeiro"></span>
+     
+    <span id="nome-fecho" class="fecho"></span>
+  </h1>
 </aside>
 <main class="folha">
   <nav class="menu" aria-label="Principal">
     <a href="#">Feed</a>
     <a href="../testes-fisicos/salto.html">Testes</a>
-    <a href="#" aria-current="page">Perfil</a>
+    <a href="perfil.html" aria-current="page">Perfil</a>
   </nav>
-  <section>
-    <h2>Melhores marcas</h2>
-    <ul class="marcas">
-      <li>
-        <span class="rotulo">Salto</span>
-        <strong>
-          54
-          <small>cm</small>
-        </strong>
-        <span class="data">12 dez</span>
-      </li>
-      <li>
-        <span class="rotulo">Cadência</span>
-        <strong>
-          172
-          <small>ppm</small>
-        </strong>
-        <span class="data">8 dez</span>
-      </li>
-      <li>
-        <span class="rotulo">Ritmo</span>
-        <strong>
-          4:52
-          <small>/km</small>
-        </strong>
-        <span class="data">8 dez</span>
-      </li>
-    </ul>
-  </section>
-  <div class="abas" role="tablist" aria-label="Conteúdo do perfil">
-    <button type="button" role="tab" aria-selected="true">Publicações</button>
-    <button type="button" role="tab" aria-selected="false">Vídeos</button>
-    <button type="button" role="tab" aria-selected="false">Marcas</button>
-  </div>
-  <div class="grade" role="tabpanel">
-    <a href="#" class="quadro cor-pista" aria-label="Vídeo: Novo recorde: 54 cm">
-      <span class="video"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z" fill="currentColor"/></svg></span>
-      <span class="legenda">Novo recorde: 54 cm</span>
-    </a>
-    <a href="#" class="quadro cor-tinta" aria-label="Foto: Treino de bloqueio">
-      
-      <span class="legenda">Treino de bloqueio</span>
-    </a>
-    <a href="#" class="quadro cor-verde" aria-label="Foto: Final estadual">
-      
-      <span class="legenda">Final estadual</span>
-    </a>
-    <a href="#" class="quadro cor-areia" aria-label="Vídeo: Pliometria · semana 6">
-      <span class="video"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z" fill="currentColor"/></svg></span>
-      <span class="legenda">Pliometria · semana 6</span>
-    </a>
-    <a href="#" class="quadro cor-tinta" aria-label="Foto: Corrida leve 6 km">
-      
-      <span class="legenda">Corrida leve 6 km</span>
-    </a>
-    <a href="#" class="quadro cor-pista" aria-label="Foto: Dia de jogo">
-      
-      <span class="legenda">Dia de jogo</span>
-    </a>
-    <a href="#" class="quadro cor-areia" aria-label="Vídeo: Saque viagem">
-      <span class="video"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z" fill="currentColor"/></svg></span>
-      <span class="legenda">Saque viagem</span>
-    </a>
-    <a href="#" class="quadro cor-verde" aria-label="Foto: Pré-temporada">
-      
-      <span class="legenda">Pré-temporada</span>
-    </a>
-    <a href="#" class="quadro cor-tinta" aria-label="Vídeo: 50 cm pela 1ª vez">
-      <span class="video"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z" fill="currentColor"/></svg></span>
-      <span class="legenda">50 cm pela 1ª vez</span>
-    </a>
+  <div class="coluna">
+    <header class="apresentacao" aria-busy="true">
+      <p class="arroba"><span>@</span><span id="arroba-usuario"></span></p>
+      <p id="meta" class="meta"></p>
+      <p id="bio" class="bio"></p>
+      <p class="numeros">
+        <span><b>48</b> publicações</span>
+        <span><b>1.204</b> seguidores</span>
+        <span><b>312</b> seguindo</span>
+      </p>
+      <button type="button" id="abrir-editar" class="principal" aria-haspopup="dialog">
+        Editar perfil
+        <svg viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 7h24M18 1l6 6-6 6"/></svg>
+      </button>
+      <p class="apoio">Quer mostrar para o treinador? <a href="#">Copiar link do perfil</a></p>
+    </header>
+    <section class="recordes" aria-labelledby="recordes">
+      <h2 id="recordes">Recordes</h2>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Teste</th>
+            <th scope="col">Recorde</th>
+            <th scope="col">Data</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Salto vertical</th>
+            <td>
+              <strong>54</strong>
+              <small>cm</small>
+              <span class="seguintes">2º 52 · 3º 51</span>
+            </td>
+            <td class="data">12 dez</td>
+          </tr>
+          <tr>
+            <th scope="row">Ritmo na corrida</th>
+            <td>
+              <strong>4:52</strong>
+              <small>/km</small>
+              <span class="seguintes">2º 5:03 · 3º 5:10</span>
+            </td>
+            <td class="data">8 dez</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="apoio"><a href="../testes-fisicos/salto.html">Fazer um teste</a></p>
+    </section>
+    <section class="publicacoes">
+      <div class="abas" role="tablist" aria-label="Publicações do atleta">
+        <button type="button" role="tab" aria-selected="true">Publicações</button>
+        <button type="button" role="tab" aria-selected="false">Vídeos</button>
+      </div>
+      <div class="grade" role="tabpanel">
+        <a href="#" class="quadro recorte-1" aria-label="Vídeo: Salto de 54 cm, novo recorde"><span class="duracao">0:12</span></a>
+        <a href="#" class="quadro recorte-2" aria-label="Foto: Treino de bloqueio"></a>
+        <a href="#" class="quadro recorte-3" aria-label="Foto: Final do estadual"></a>
+        <a href="#" class="quadro recorte-4" aria-label="Vídeo: Pliometria, semana 6"><span class="duracao">0:31</span></a>
+        <a href="#" class="quadro recorte-5" aria-label="Foto: Corrida leve de 6 km"></a>
+        <a href="#" class="quadro recorte-6" aria-label="Foto: Dia de jogo"></a>
+        <a href="#" class="quadro recorte-7" aria-label="Vídeo: Saque viagem em câmera lenta"><span class="duracao">0:08</span></a>
+        <a href="#" class="quadro recorte-8" aria-label="Foto: Pré-temporada"></a>
+        <a href="#" class="quadro recorte-9" aria-label="Vídeo: Primeira vez nos 50 cm"><span class="duracao">0:15</span></a>
+      </div>
+    </section>
   </div>
 </main>
+<dialog id="editar" class="editar" aria-labelledby="editar-titulo">
+  <form id="form-perfil">
+    <div class="editar-topo">
+      <h2 id="editar-titulo" tabindex="-1" autofocus>Editar perfil</h2>
+      <button type="button" id="fechar" class="texto">Cancelar</button>
+    </div>
+    <div class="banner-campo">
+      <p class="rotulo">Banner</p>
+      <img id="banner-previa" class="banner-previa" src="../imagens/cena.png" alt="">
+      <div class="banner-acoes">
+        <button type="button" id="banner-trocar" class="secundario">Trocar banner</button>
+        <button type="button" id="banner-remover" class="texto" hidden>Remover</button>
+      </div>
+      <input type="file" id="banner-arquivo" accept="image/jpeg,image/png,image/webp" hidden>
+      <p class="dica">Imagem deitada, de preferência 1500 × 750 px. Ela é cortada pelo centro para caber.</p>
+    </div>
+    <div class="campo">
+      <label for="nome">Nome</label>
+      <input id="nome" name="nome" autocomplete="name" required maxlength="60">
+    </div>
+    <div class="campo">
+      <label for="usuario">Nome de usuário</label>
+      <div class="usuario">
+        <span>@</span>
+        <input id="usuario" name="usuario" autocomplete="username" required maxlength="20" spellcheck="false" autocapitalize="none">
+      </div>
+    </div>
+    <div class="duas">
+      <div class="campo">
+        <label for="esporte">Esporte</label>
+        <select id="esporte" name="esporte">
+          <option value="">Escolha</option>
+          <option>Basquete</option>
+          <option>Vôlei</option>
+          <option>Atletismo</option>
+          <option>Futebol</option>
+          <option>Handebol</option>
+          <option>Crossfit</option>
+          <option>Outro</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label for="posicao">Posição</label>
+        <input id="posicao" name="posicao" maxlength="40" placeholder="Ex.: Ponteira">
+      </div>
+    </div>
+    <div class="campo">
+      <label for="cidade">Cidade</label>
+      <input id="cidade" name="cidade" autocomplete="address-level2" maxlength="60" placeholder="Ex.: Curitiba, PR">
+    </div>
+    <div class="campo">
+      <label for="bio-campo">Bio</label>
+      <textarea id="bio-campo" name="bio" rows="3" maxlength="160" aria-describedby="bio-contador"></textarea>
+      <p id="bio-contador" class="dica contador" aria-live="polite">0/160</p>
+    </div>
+    <p id="aviso" class="aviso" role="alert" hidden></p>
+    <button type="submit" class="principal">
+      Salvar
+      <svg viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 7h24M18 1l6 6-6 6"/></svg>
+    </button>
+  </form>
+</dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../scripts/supabase.js"></script>
+<script src="../scripts/perfil.js"></script>
 </body>
 </html>

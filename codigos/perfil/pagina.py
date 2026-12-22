@@ -4,12 +4,13 @@ Funciona com o Supabase (perfil.js): foto, banner, nome, @usuario, esporte, moda
 da tabela perfis e são editados na janela do lápis. Números e publicações ainda são EXEMPLO, fixos aqui.
 
 Segue o esquema do cadastro, numa coluna só no meio da tela (como um feed):
-  menu              barra fixa no topo; no celular vira uma barra no rodapé, ao alcance do polegar.
+  menu              Feed, Testes, Perfil e Publicar (comum/app.py, igual nos testes); no celular, no rodapé.
   pista             o banner, da largura da coluna. Sem banner, aparece a ilustração da marca.
   folha (papel)     foto de perfil e lápis (editar), @usuario com o nome embaixo (pequeno), números, recordes dos
                     testes e as publicações. No celular ela sobe sobre o banner, com os cantos de cima arredondados.
 """
 from codigos.perfil.estilo import CSS
+from codigos.comum.app import menu
 from codigos.comum.montar import SUPABASE_CDN, documento, publicados, tag
 from codigos.comum.partes import ESPORTES, OUTRO, SETA
 
@@ -69,12 +70,6 @@ LAPIS = (
     '<path d="M4 20h4L19 9l-4-4L4 16v4zM13 7l4 4"/></svg>'
 )
 
-# "+" do botão Publicar.
-MAIS = (
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">'
-    '<path d="M12 5v14M5 12h14"/></svg>'
-)
-
 # Publicações de exemplo. Sem fotos reais, cada quadro mostra um recorte da ilustração da marca.
 # (descrição para leitores de tela, recorte definido no CSS, duração se for vídeo)
 PUBLICACOES = [
@@ -94,14 +89,6 @@ def pista() -> str:
     Fica escondido (aria-busy) até perfil.js preencher com os dados da pessoa."""
     foto = tag("img", id="banner", classe="arte", src="../imagens/cena.png", alt="")
     return tag("aside", foto, classe="pista", aria_busy="true")
-
-
-def menu() -> str:
-    """Feed, Testes e Perfil, mais o botão Publicar (para postar foto ou vídeo; ainda sem função)."""
-    itens = [("Feed", "#", False), ("Testes", "../testes-fisicos/salto.html", False), ("Perfil", "perfil.html", True)]
-    links = [tag("a", texto, href=href, aria_current="page" if atual else None) for texto, href, atual in itens]
-    publicar = tag("button", MAIS + "Publicar", type="button", id="publicar", classe="publicar", title="Publicar foto ou vídeo")
-    return tag("nav", *links, publicar, classe="menu", aria_label="Principal")
 
 
 def apresentacao() -> str:
@@ -284,7 +271,7 @@ def gerar() -> str:
     folha = tag("main", apresentacao(), recordes(), publicacoes(), classe="folha")
     return documento(
         TITULO,
-        menu() + "\n" + tag("div", pista(), folha, classe="app") + "\n" + editar(),
+        menu("perfil") + "\n" + tag("div", pista(), folha, classe="app") + "\n" + editar(),
         origem="codigos/perfil/pagina.py",
         estilos=[f"../estilos/{ESTILO}.css"],
         scripts=[SUPABASE_CDN] + publicados(SCRIPTS),

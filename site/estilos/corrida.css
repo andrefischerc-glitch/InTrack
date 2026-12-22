@@ -2,37 +2,41 @@
     --bom: #0b6b4f;
     --atencao: #9a6200;
     --alerta: #c22f2f;
-    --info: #5b6962;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bom: #4cc79c;
-      --atencao: #e8b04a;
-      --alerta: #ef6b6b;
-      --info: #9daba5;
-    }
+    --info: #5d675f;
   }
   .opcoes {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 12px;
-    margin-bottom: 14px;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 16px 20px;
+    margin-bottom: 18px;
   }
   .opcao label {
     display: block;
-    font-size: .85rem;
-    color: var(--suave);
     margin-bottom: 4px;
+    font: 700 .74rem/1 var(--titulo);
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--suave);
   }
   .opcao select, .opcao input {
     width: 100%;
-    min-height: 42px;
+    min-height: 44px;
     font: inherit;
-    padding: 6px 10px;
-    border-radius: 8px;
-    border: 1px solid var(--linha);
-    background: var(--painel);
-    color: var(--texto);
+    font-size: 1.05rem;
+    padding: 8px 0 9px;
+    border: 0;
+    border-bottom: 2px solid var(--linha);
+    border-radius: 0;
+    background: transparent;
+    color: var(--tinta);
+    transition: border-color .15s;
+  }
+  .opcao select:focus, .opcao input:focus {
+    outline: none;
+    border-color: var(--argila);
+  }
+  .opcao input::placeholder {
+    color: #9aa19c;
   }
   .opcao select:disabled, .opcao input:disabled {
     opacity: .5;
@@ -41,14 +45,14 @@
     min-height: 2.8em;
   }
   #blocoAlertas, #blocoDicas {
-    margin-top: 22px;
+    margin-top: 26px;
   }
   .alertas, .dicas {
     list-style: none;
     padding: 0;
     margin: 0;
     display: grid;
-    gap: 12px;
+    gap: 14px;
   }
   .alertas li {
     border-left: 4px solid var(--info);
@@ -73,11 +77,10 @@
   }
   .selo {
     display: inline-block;
-    font-size: .72rem;
-    font-weight: 700;
-    letter-spacing: .04em;
-    text-transform: uppercase;
     margin-right: 8px;
+    font: 700 .74rem/1 var(--titulo);
+    letter-spacing: .14em;
+    text-transform: uppercase;
     color: var(--info);
   }
   .alerta .selo {
@@ -98,13 +101,28 @@
     content: '›';
     position: absolute;
     left: 6px;
-    color: var(--acao);
+    color: var(--argila);
     font-weight: 700;
   }
   #qualidade p {
     margin: 10px 0 0;
   }
   .aviso-medico {
-    margin-top: 18px;
+    margin-top: 20px;
     font-size: .82rem;
+  }
+  @media (max-width: 820px) {
+    .opcao label {
+      font: 600 .88rem/1.2 var(--texto);
+      letter-spacing: 0;
+      text-transform: none;
+      color: var(--tinta);
+      margin-bottom: 6px;
+    }
+    .opcao select, .opcao input {
+      border: 2px solid var(--linha);
+      border-radius: 12px;
+      padding: 0 14px;
+      min-height: 50px;
+    }
   }

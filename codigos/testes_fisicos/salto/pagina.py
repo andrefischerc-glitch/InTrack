@@ -4,10 +4,10 @@ O cálculo, a câmera e o MediaPipe ficam em medidor.js; o teste do cálculo est
 testes_automaticos/teste_salto.js.
 """
 from codigos.comum.montar import SUPABASE_CDN, documento, publicados, tag
-from codigos.testes_fisicos.abas import abas
+from codigos.testes_fisicos.abas import tela
 from codigos.testes_fisicos.salto.estilo import CSS
 
-TITULO = "Salto vertical"
+TITULO = "Salto vertical · InTrack"
 DESTINO = "site/testes-fisicos/salto.html"
 ESTILO = "salto"  # CSS escrito em estilo.py (nesta pasta), gerado em site/estilos/salto.css
 SCRIPTS = ["comum/supabase.js", "comum/protecao.js", "testes_fisicos/salto/medidor.js"]  # caminhos em codigos/, copiados para site/scripts/
@@ -86,7 +86,7 @@ def resultado() -> str:
 
 
 def gerar() -> str:
-    corpo = tag("main", tag("h1", "Medir"), abas("salto"), tag("button", "Sair", id="sair", classe="sair"), tag("div", camera(), resultado(), classe="colunas"))
+    corpo = tela("salto", tag("div", camera(), resultado(), classe="colunas"))
     return documento(
         TITULO, corpo, origem="codigos/testes_fisicos/salto/pagina.py",
         estilos=[f"../estilos/{ESTILO}.css"],

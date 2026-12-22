@@ -22,7 +22,8 @@ InTrack/
 │
 ├── codigos/                        Código-fonte (é aqui que se edita)
 │   ├── comum/                      usado por todas as telas: montar.py (gera HTML), estilo.py (gera CSS),
-│   │                               partes.py (seta dos botões, lista de esportes), supabase.js e protecao.js
+│   │                               partes.py (seta dos botões, lista de esportes), supabase.js e protecao.js,
+│   │                               app.py (menu Feed/Testes/Perfil/Publicar e a coluna do app, do perfil e dos testes)
 │   ├── inicio/                     pagina.py: o index.html da raiz
 │   ├── conta/                      estilo.py (visual do cadastro e do login) e partes.py (campos e ilustração)
 │   │   ├── cadastro/               pagina.py e cadastro.js

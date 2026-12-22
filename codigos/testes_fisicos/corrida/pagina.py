@@ -4,7 +4,7 @@ O cálculo (cadência, pisada, riscos, ritmo) fica em corrida_calculo.js; a câm
 O teste do cálculo está em testes_automaticos/teste_corrida.js.
 """
 from codigos.comum.montar import SUPABASE_CDN, documento, publicados, tag
-from codigos.testes_fisicos.abas import abas
+from codigos.testes_fisicos.abas import tela
 from codigos.testes_fisicos.corrida.estilo import CSS
 
 TITULO = "Corrida · InTrack"
@@ -83,13 +83,7 @@ def resultado() -> str:
 
 
 def gerar() -> str:
-    corpo = tag(
-        "main",
-        tag("h1", "Medir"),
-        abas("corrida"),
-        tag("button", "Sair", id="sair", classe="sair"),
-        tag("div", camera(), resultado(), classe="colunas"),
-    )
+    corpo = tela("corrida", tag("div", camera(), resultado(), classe="colunas"))
     return documento(
         TITULO, corpo, origem="codigos/testes_fisicos/corrida/pagina.py",
         estilos=["../estilos/salto.css", f"../estilos/{ESTILO}.css"],

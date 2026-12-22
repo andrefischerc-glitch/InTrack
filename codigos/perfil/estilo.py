@@ -4,6 +4,7 @@ Mesmas regras do cadastro e do guia de estilo (docs/guia-de-estilo.html): papel 
 argila como único acento, verde só para o que é clicável em texto, títulos condensados em maiúsculas, linhas em vez de
 caixas no computador, cantos arredondados só no celular, bordas de 2px e nenhuma sombra ou degradê.
 """
+from codigos.comum.app import CELULAR, base
 from codigos.comum.estilo import css, media, regra
 
 # Recortes da ilustração (imagens/cena.png, 960 × 1042) usados como fotos de exemplo nas publicações.
@@ -47,81 +48,10 @@ def recortes() -> list:
 ROTULO = "700 .74rem/1 var(--titulo)"  # rótulo do guia: condensado, maiúsculas, espaçado
 
 CSS = css(
-    regra(
-        ":root",
-        **{"--argila": "#c4492a", "--tinta": "#14201b", "--papel": "#ffffff", "--linha": "#d9dcda", "--suave": "#5d675f", "--verde": "#0b6b4f", "--pista": "#c4391d", "--titulo": "\"Bahnschrift\", \"Arial Narrow\", \"Helvetica Neue Condensed\", \"Roboto Condensed\", sans-serif", "--texto": "\"Segoe UI\", \"Helvetica Neue\", Roboto, Arial, sans-serif"},
-    ),
-    regra("*", box_sizing="border-box"),
-    regra(
-        "body",
-        margin="0",
-        min_height="100vh",
-        background="var(--papel)",
-        color="var(--tinta)",
-        font="16px/1.5 var(--texto)",
-        display="flex",
-        flex_direction="column",
-    ),
-    # No computador o perfil é uma coluna só, no meio da tela (como um feed): menu em cima e, embaixo, o app (banner e folha).
-    # --largura é a largura dessa coluna; o banner tem a mesma largura.
-    regra(":root", **{"--largura": "640px"}),
-    # ---------- Menu: barra fixa no topo, centralizada, com o botão Publicar no fim ----------
-    regra(
-        ".menu",
-        position="sticky",
-        top="0",
-        z_index="10",
-        display="flex",
-        justify_content="center",
-        align_items="center",
-        gap="44px",
-        background="var(--papel)",
-        border_bottom="2px solid var(--linha)",
-        padding="0 24px",
-    ),
-    regra(
-        ".menu a",
-        color="var(--suave)",
-        text_decoration="none",
-        font="700 1rem/1 var(--titulo)",
-        letter_spacing=".18em",
-        text_transform="uppercase",
-        padding="24px 0 20px",
-        margin_bottom="-2px",  # o sublinhado do link atual fica por cima da linha da barra
-        border_bottom="2px solid transparent",
-    ),
-    # Publicar: o único botão cheio do menu, na cor de acento
-    regra(
-        ".publicar",
-        display="inline-flex",
-        align_items="center",
-        gap="8px",
-        border="0",
-        background="var(--argila)",
-        color="#fff",
-        cursor="pointer",
-        padding="0 20px",
-        min_height="44px",
-        font="700 1rem/1 var(--titulo)",
-        letter_spacing=".16em",
-        text_transform="uppercase",
-        transition="background .15s",
-    ),
-    regra(".publicar svg", width="18px", height="18px", flex="none"),
-    regra(".publicar:hover", background="var(--tinta)"),
-    regra(".menu a:hover", color="var(--tinta)"),
-    regra(".menu a[aria-current]", color="var(--tinta)", border_color="var(--argila)"),
+    # Cores, menu (Feed, Testes, Perfil, Publicar) e a coluna do app com contorno: comuns às telas de dentro.
+    # No computador o perfil é uma coluna de 640 px no meio da tela (como um feed); o banner tem a mesma largura.
+    *base("640px"),
     # ---------- Pista: só o banner ----------
-    # O app: coluna central com contorno na cor de acento dos lados, que vai até o fim da tela e o separa do resto.
-    regra(
-        ".app",
-        flex="1",
-        width="100%",
-        max_width="var(--largura)",
-        margin="0 auto",
-        border_left="2px solid var(--argila)",
-        border_right="2px solid var(--argila)",
-    ),
     regra(".pista", background="var(--pista)"),
     # Banner deitado (2 × 1, o mesmo recorte do envio), cortado pelo centro em vez de esticado.
     regra(".pista .arte", display="block", width="100%", aspect_ratio="2 / 1", object_fit="cover"),
@@ -284,7 +214,6 @@ CSS = css(
     ),
     # Enquanto perfil.js não carrega os dados, nome, banner e apresentação ficam escondidos (sem piscar o exemplo).
     regra(".pista[aria-busy=true] .arte, .apresentacao[aria-busy=true] > :not(.numeros)", visibility="hidden"),
-    regra("[hidden]", display="none !important"),
     # ---------- Editar perfil: janela por cima da página, com os campos do cadastro ----------
     regra("body:has(.editar[open])", overflow="hidden"),  # a página de trás não rola junto
     regra(
@@ -395,10 +324,8 @@ CSS = css(
     regra(".aviso", margin="0 0 16px", color="#b3261e", font_weight="600"),
     regra(".principal:disabled", opacity=".6", cursor="wait"),
     media(
-        "(max-width: 820px)",
-        # Celular: o banner em cima, a folha sobe sobre ele e o menu vai para o rodapé.
-        regra("body", padding_bottom="58px"),
-        regra(".app", border="0"),  # no celular o app já ocupa a tela toda
+        CELULAR,
+        # Celular: o banner em cima e a folha sobe sobre ele (o menu vai para o rodapé, em comum/app.py).
         regra(
             ".folha",
             position="relative",
@@ -407,52 +334,6 @@ CSS = css(
             margin_top="-30px",
             padding="30px 22px 44px",
         ),
-        regra(
-            ".menu",
-            position="fixed",
-            z_index="10",
-            top="auto",  # desfaz o top: 0 da barra do computador, senão o menu cobre a tela toda
-            left="0",
-            right="0",
-            bottom="0",
-            margin="0",
-            gap="0",
-            background="var(--papel)",
-            border_top="2px solid var(--linha)",
-            border_bottom="0",
-            padding="0 0 env(safe-area-inset-bottom)",
-        ),
-        regra(
-            ".menu a",
-            flex="1",
-            text_align="center",
-            min_height="56px",
-            padding="18px 0 0",
-            border_bottom="0",
-            border_top="2px solid transparent",
-            margin="-2px 0 0",
-            font="600 .88rem/1.2 var(--texto)",
-            letter_spacing="0",
-            text_transform="none",
-        ),
-        regra(".menu a[aria-current]", border_color="var(--argila)"),
-        regra(
-            ".publicar",
-            flex="1",
-            justify_content="center",
-            gap="6px",
-            min_height="56px",
-            margin="-2px 0 0",
-            padding="0",
-            border_top="2px solid transparent",
-            background="none",
-            color="var(--argila)",
-            font="700 .88rem/1.2 var(--texto)",
-            letter_spacing="0",
-            text_transform="none",
-        ),
-        regra(".publicar svg", width="16px", height="16px"),
-        regra(".publicar:hover", background="none"),
         # No celular os títulos passam para a fonte de texto, em caixa normal (regra do guia).
         regra(".arroba", font="700 2rem/1.1 var(--texto)"),
         regra(".meta", font="600 .88rem/1.4 var(--texto)", letter_spacing="0", text_transform="none"),

@@ -49,7 +49,7 @@ ROTULO = "700 .74rem/1 var(--titulo)"  # rótulo do guia: condensado, maiúscula
 CSS = css(
     regra(
         ":root",
-        **{"--argila": "#c4492a", "--tinta": "#14201b", "--papel": "#f4efe6", "--linha": "#cdc3b1", "--suave": "#5d675f", "--verde": "#0b6b4f", "--pista": "#c4391d", "--titulo": "\"Bahnschrift\", \"Arial Narrow\", \"Helvetica Neue Condensed\", \"Roboto Condensed\", sans-serif", "--texto": "\"Segoe UI\", \"Helvetica Neue\", Roboto, Arial, sans-serif"},
+        **{"--argila": "#c4492a", "--tinta": "#14201b", "--papel": "#ffffff", "--linha": "#d9dcda", "--suave": "#5d675f", "--verde": "#0b6b4f", "--pista": "#c4391d", "--titulo": "\"Bahnschrift\", \"Arial Narrow\", \"Helvetica Neue Condensed\", \"Roboto Condensed\", sans-serif", "--texto": "\"Segoe UI\", \"Helvetica Neue\", Roboto, Arial, sans-serif"},
     ),
     regra("*", box_sizing="border-box"),
     regra(
@@ -59,8 +59,10 @@ CSS = css(
         background="var(--papel)",
         color="var(--tinta)",
         font="16px/1.5 var(--texto)",
+        display="flex",
+        flex_direction="column",
     ),
-    # No computador o perfil é uma coluna só, no meio da tela (como um feed): menu, banner, faixa com o nome e a folha.
+    # No computador o perfil é uma coluna só, no meio da tela (como um feed): menu em cima e, embaixo, o app (banner e folha).
     # --largura é a largura dessa coluna; o banner tem a mesma largura.
     regra(":root", **{"--largura": "640px"}),
     # ---------- Menu: barra fixa no topo, centralizada, com o botão Publicar no fim ----------
@@ -110,7 +112,16 @@ CSS = css(
     regra(".menu a:hover", color="var(--tinta)"),
     regra(".menu a[aria-current]", color="var(--tinta)", border_color="var(--argila)"),
     # ---------- Pista: só o banner ----------
-    regra(".pista, .folha", max_width="var(--largura)", margin="0 auto"),
+    # O app: coluna central com contorno na cor de acento dos lados, que vai até o fim da tela e o separa do resto.
+    regra(
+        ".app",
+        flex="1",
+        width="100%",
+        max_width="var(--largura)",
+        margin="0 auto",
+        border_left="2px solid var(--argila)",
+        border_right="2px solid var(--argila)",
+    ),
     regra(".pista", background="var(--pista)"),
     # Banner deitado (2 × 1, o mesmo recorte do envio), cortado pelo centro em vez de esticado.
     regra(".pista .arte", display="block", width="100%", aspect_ratio="2 / 1", object_fit="cover"),
@@ -327,7 +338,7 @@ CSS = css(
         min_height="44px",
         transition="border-color .15s",
     ),
-    regra(".editar input::placeholder", color="#a39b8b"),
+    regra(".editar input::placeholder", color="#9aa19c"),
     regra(".editar textarea", resize="vertical", line_height="1.45"),
     regra(".editar input:focus, .editar select:focus, .editar textarea:focus", outline="none", border_color="var(--argila)"),
     regra(
@@ -387,6 +398,7 @@ CSS = css(
         "(max-width: 820px)",
         # Celular: o banner em cima, a folha sobe sobre ele e o menu vai para o rodapé.
         regra("body", padding_bottom="58px"),
+        regra(".app", border="0"),  # no celular o app já ocupa a tela toda
         regra(
             ".folha",
             position="relative",

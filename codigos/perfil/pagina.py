@@ -284,7 +284,7 @@ def gerar() -> str:
     folha = tag("main", apresentacao(), recordes(), publicacoes(), classe="folha")
     return documento(
         TITULO,
-        menu() + "\n" + pista() + "\n" + folha + "\n" + editar(),
+        menu() + "\n" + tag("div", pista(), folha, classe="app") + "\n" + editar(),
         origem="codigos/perfil/pagina.py",
         estilos=[f"../estilos/{ESTILO}.css"],
         scripts=[SUPABASE_CDN] + publicados(SCRIPTS),

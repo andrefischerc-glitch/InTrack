@@ -12,34 +12,42 @@ O site abre no cadastro. Por enquanto, **Criar conta** leva direto à tela de sa
 
 ## Como o projeto é organizado
 
-As páginas são escritas em **Python** (pasta `src/`). O `build.py` gera os arquivos que o GitHub Pages publica, e os arquivos `.html` **não contêm código**: só a estrutura da página e a referência aos arquivos de estilo (`.css`) e de código (`.js`).
+O que se edita fica em `codigos/`; o que o site publica é gerado em `site/` pelo `build.py`. As páginas são escritas em **Python** e os arquivos `.html` gerados **não contêm código**: só a estrutura da página e a referência aos arquivos de estilo (`.css`) e de código (`.js`).
 
 ```
 InTrack/
-├── build.py                    Gera o site a partir do código em src/
-├── index.html                  GERADO: página inicial, leva ao cadastro
-├── cadastro/ login/            GERADO: só o cadastro.html e o login.html
-├── salto/                      GERADO: salto.html + estilo.css + medidor.js
-├── corrida/                    GERADO: corrida.html + estilo.css + corrida_calculo.js + corrida.js
-├── estilos/                    GERADO: CSS do cadastro e do login (cadastro.css)
-├── scripts/                    GERADO: JavaScript compartilhado (supabase, protecao, cadastro, login)
-├── imagens/                    Imagens do site (cena.png)
+├── build.py                        Gera o site a partir de codigos/
+├── index.html                      GERADO: página inicial, leva ao cadastro
+├── imagens/                        Imagens do site (cena.png); o build.py copia para site/imagens/
 │
-├── src/                        Código-fonte (é aqui que se edita)
-│   ├── paginas/                HTML escrito em Python: inicio, cadastro, login
-│   ├── estilos/                CSS escrito em Python: cadastro.py
-│   ├── scripts/                JavaScript: cadastro, login, supabase, protecao
-│   ├── comum/                  montar.py (gera HTML), estilo.py (gera CSS) e abas.py (abas de medida)
-│   └── testes_fisicos/         Tudo de cada teste físico, junto
-│       ├── salto/              pagina.py, estilo.py, medidor.js (cálculo, câmera e MediaPipe),
-│       │                       teste_salto.js (testes) e salto.py (versão em Python, para vídeos gravados)
-│       └── corrida/            pagina.py, estilo.py, corrida_calculo.js (cálculo), corrida.js (câmera e MediaPipe),
-│                               teste_corrida.js (testes com um corredor simulado)
+├── codigos/                        Código-fonte (é aqui que se edita)
+│   ├── comum/                      montar.py (gera HTML), estilo.py (gera CSS), supabase.js e protecao.js
+│   ├── inicio/                     pagina.py: o index.html da raiz
+│   ├── conta/
+│   │   ├── cadastro/               pagina.py, estilo.py (visual do cadastro e do login) e cadastro.js
+│   │   └── login/                  pagina.py e login.js
+│   ├── perfil/                     pagina.py e estilo.py (protótipo, com dados de exemplo)
+│   └── testes_fisicos/             abas.py (abas Salto / Corrida) e uma pasta por teste
+│       ├── salto/                  pagina.py, estilo.py, medidor.js (cálculo, câmera e MediaPipe),
+│       │                           teste_salto.js (testes) e salto.py (versão em Python, para vídeos gravados)
+│       └── corrida/                pagina.py, estilo.py, corrida_calculo.js (cálculo), corrida.js (câmera e MediaPipe),
+│                                   teste_corrida.js (testes com um corredor simulado)
 │
-└── supabase/schema.sql         Tabelas e regras de segurança do banco
+├── site/                           GERADO: o que o GitHub Pages publica
+│   ├── conta/                      cadastro.html e login.html
+│   ├── perfil/                     perfil.html
+│   ├── testes-fisicos/             salto.html e corrida.html
+│   ├── estilos/                    um .css por tela
+│   ├── scripts/                    todos os .js
+│   └── imagens/                    cópia de imagens/
+│
+├── docs/                           Guia de estilo
+└── supabase/schema.sql             Tabelas e regras de segurança do banco
 ```
 
-**Não edite os arquivos gerados** (os `.html`, `estilos/` e `scripts/`): eles são sobrescritos pelo `build.py`. Mude o código em `src/` e gere de novo. `imagens/` não é gerada: é só colocar as imagens lá.
+**Não edite o que é gerado** (`index.html` e a pasta `site/`): o `build.py` sobrescreve. Mude o código em `codigos/` (ou as imagens em `imagens/`) e gere de novo.
+
+**Página nova:** crie uma pasta em `codigos/` com `pagina.py` (e `estilo.py`, se tiver visual próprio) e coloque a página na lista `PAGINAS` do `build.py`. No `pagina.py`, `DESTINO` diz onde o `.html` é gerado, `ESTILO` dá o nome do `.css` e `SCRIPTS` lista os `.js` que ela usa (caminhos dentro de `codigos/`).
 
 ## Como rodar
 
@@ -47,20 +55,20 @@ InTrack/
 ```
 python build.py
 ```
-Depois de gerar, envie os arquivos gerados junto com as mudanças em `src/`.
+Depois de gerar, envie os arquivos gerados (`index.html` e `site/`) junto com as mudanças em `codigos/`.
 
 **Ver o site:** abra pela internet ou por um servidor local (a câmera só funciona em HTTPS ou em `localhost`). Exemplo: `npx serve .` na raiz do projeto.
 
 **Testes do cálculo:**
 ```
-node src/testes_fisicos/salto/teste_salto.js
-node src/testes_fisicos/corrida/teste_corrida.js
+node codigos/testes_fisicos/salto/teste_salto.js
+node codigos/testes_fisicos/corrida/teste_corrida.js
 ```
 
 **Script em Python do salto (vídeos gravados):**
 ```
 pip install opencv-python mediapipe==0.10.21
-python src/testes_fisicos/salto/salto.py caminho/do/video.mp4
+python codigos/testes_fisicos/salto/salto.py caminho/do/video.mp4
 ```
 Use Python 3.12 e o `mediapipe` 0.10.21. As versões novas removeram a API `mp.solutions`, usada pelo script.
 
@@ -84,16 +92,13 @@ Para um bom resultado:
 
 O site é publicado pelo GitHub Pages a partir da branch `main`, pasta raiz. Os arquivos gerados precisam estar commitados.
 
-
-
-D3k1ngbr4b0%23%40
 ## Login e cadastro (Supabase)
 
 - Contas, senhas e e-mails ficam no Supabase Auth; o e-mail é único (não dá para cadastrar de novo).
 - O perfil (nome, @usuario único, esporte, nascimento) fica na tabela `perfis`, criada por `supabase/schema.sql`
   (rode uma vez em *SQL Editor*). As regras RLS fazem cada pessoa ver só o próprio perfil.
-- `src/scripts/supabase.js` guarda a URL e a chave *publishable* (públicas). **Nunca** coloque a chave `secret`/`service_role` nem a senha do banco no código.
-- Páginas: `cadastro/`, `login/` e `salto/` (protegida: sem login volta para `login/`).
+- `codigos/comum/supabase.js` guarda a URL e a chave *publishable* (públicas). **Nunca** coloque a chave `secret`/`service_role` nem a senha do banco no código.
+- Páginas: `site/conta/cadastro.html`, `site/conta/login.html` e os testes físicos em `site/testes-fisicos/` (protegidos: sem login voltam para o login).
 
 ## Análise de corrida
 
@@ -103,6 +108,6 @@ Na página de medidas há duas abas: **Salto vertical** e **Corrida**. A corrida
 - **Vista lateral:** canela e posição do pé no contato (pisada à frente do corpo), flexão do joelho, tipo de pisada, inclinação do tronco e quanto o quadril sobe e desce.
 - **Vista frontal (de frente ou de costas):** inclinação lateral da pelve, joelho para dentro e largura da pisada.
 - **Ritmo (pace):** ao ar livre, pela velocidade com que a pessoa atravessa o quadro, usando a altura informada como régua (erro de uns 10%; precisa de câmera parada). Na esteira, calculado a partir da velocidade digitada.
-- **Pontos de atenção** (bom, atenção, alerta) e **dicas** de como melhorar. São estimativas, não diagnóstico: os limites ficam em `LIMITES`, no começo de `src/testes_fisicos/corrida/corrida_calculo.js`.
+- **Pontos de atenção** (bom, atenção, alerta) e **dicas** de como melhorar. São estimativas, não diagnóstico: os limites ficam em `LIMITES`, no começo de `codigos/testes_fisicos/corrida/corrida_calculo.js`.
 
-Teste do cálculo: `node src/testes_fisicos/corrida/teste_corrida.js`.
+Teste do cálculo: `node codigos/testes_fisicos/corrida/teste_corrida.js`.

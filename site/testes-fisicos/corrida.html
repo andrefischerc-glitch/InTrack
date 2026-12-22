@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Arquivo gerado por build.py a partir de codigos/testes_fisicos/corrida/pagina.py. Não edite aqui: altere o código em codigos/ e rode build.py. -->
+<title>Corrida · InTrack</title>
+<link rel="stylesheet" href="../estilos/salto.css">
+<link rel="stylesheet" href="../estilos/corrida.css">
+</head>
+<body>
+<main>
+  <h1>Medir</h1>
+  <nav class="abas" aria-label="Tipo de medida">
+    <a href="salto.html">Salto vertical</a>
+    <a href="corrida.html" aria-current="page">Corrida</a>
+  </nav>
+  <button id="sair" class="sair">Sair</button>
+  <div class="colunas">
+    <section>
+      <div class="palco">
+        <video id="video" playsinline muted></video>
+        <canvas id="esqueleto"></canvas>
+        <span id="tempo" hidden>0,0 s</span>
+      </div>
+      <p id="estado" role="status">Câmera parada, de lado e na altura do quadril, a uns 3 a 5 metros. Deixe o corpo inteiro no quadro e corra atravessando a imagem (ou na esteira). Grave de 8 a 15 segundos.</p>
+      <div class="opcoes">
+        <div class="opcao">
+          <label for="vista">Posição da câmera</label>
+          <select id="vista">
+            <option value="lateral">De lado</option>
+            <option value="frontal">De frente ou de costas</option>
+          </select>
+        </div>
+        <div class="opcao">
+          <label for="altura">Sua altura (cm)</label>
+          <input id="altura" type="number" min="120" max="220" value="170" inputmode="numeric">
+        </div>
+        <div class="opcao">
+          <label for="esteira">Velocidade da esteira (km/h)</label>
+          <input id="esteira" type="number" min="3" max="30" step="0.1" placeholder="Vazio, ao ar livre" inputmode="decimal">
+        </div>
+      </div>
+      <div class="botoes">
+        <button id="camera" class="principal">Abrir câmera</button>
+        <button id="gravar" class="principal" hidden>Gravar</button>
+        <label class="arquivo" id="rotuloArquivo">
+          Usar vídeo pronto
+          <input id="arquivo" type="file" accept="video/*">
+        </label>
+      </div>
+    </section>
+    <section class="painel">
+      <h2>Ritmo (pace)</h2>
+      <div class="altura">
+        <span id="ritmo">–</span>
+         
+        <small>/km</small>
+      </div>
+      <div class="suave" id="ritmoInfo">Grave ou escolha um vídeo de corrida para analisar.</div>
+      <dl id="medidas"></dl>
+      <div id="blocoAlertas" hidden>
+        <h2>Pontos de atenção</h2>
+        <ul id="listaAlertas" class="alertas"></ul>
+      </div>
+      <div id="blocoDicas" hidden>
+        <h2>Como correr melhor</h2>
+        <ul id="listaDicas" class="dicas"></ul>
+      </div>
+      <div id="qualidade" class="suave"></div>
+      <p class="suave aviso-medico">São estimativas feitas pela câmera, sem valor de diagnóstico. Não substituem a avaliação de um fisioterapeuta ou treinador. Se sentir dor, procure um profissional.</p>
+    </section>
+  </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../scripts/supabase.js"></script>
+<script src="../scripts/protecao.js"></script>
+<script src="../scripts/corrida_calculo.js"></script>
+<script src="../scripts/corrida.js"></script>
+</body>
+</html>

@@ -2,8 +2,8 @@
   // Foto e banner vão para o Storage do Supabase (buckets "fotos" e "banners", pasta com o id da pessoa); a tabela guarda
   // só o caminho. Os recordes (salto e ritmo da corrida) ficam na própria tabela perfis.
   // Números e publicações ainda são exemplo, fixos no HTML.
-  const CAMPOS = ["nome", "usuario", "esporte", "posicao", "cidade", "bio"];
-  const COLUNAS = "nome, usuario, esporte, posicao, cidade, bio, foto, banner, salto_cm, salto_data, corrida_ritmo, corrida_data";
+  const CAMPOS = ["nome", "usuario", "esporte", "modalidade", "cidade", "bio"];
+  const COLUNAS = "nome, usuario, esporte, modalidade, cidade, bio, foto, banner, salto_cm, salto_data, corrida_ritmo, corrida_data";
   const MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
 
   // As duas imagens: onde ficam, formato do recorte (largura ÷ altura) e tamanho máximo salvo, em JPEG.
@@ -59,12 +59,9 @@
   }
 
   function mostrar(p) {
-    const partes = (p.nome || "").trim().split(/\s+/);
-    $("nome-primeiro").textContent = partes[0] || "";
-    $("nome-fecho").textContent = partes.length > 1 ? partes[partes.length - 1] : "";
-    $("nome-atleta").title = p.nome || "";
+    $("nome-atleta").textContent = p.nome || "";
     $("arroba-usuario").textContent = p.usuario || "";
-    const meta = [p.esporte, p.posicao, p.cidade].filter(Boolean).join(" · ");
+    const meta = [p.esporte, p.modalidade, p.cidade].filter(Boolean).join(" · ");
     $("meta").textContent = meta;
     $("meta").hidden = !meta;
     $("bio").textContent = p.bio || "";

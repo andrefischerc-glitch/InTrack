@@ -1,13 +1,13 @@
 """Página de perfil do atleta (site/perfil/perfil.html).
 
-Funciona com o Supabase (perfil.js): foto, banner, nome, @usuario, esporte, posição, cidade, bio e os recordes vêm
+Funciona com o Supabase (perfil.js): foto, banner, nome, @usuario, esporte, modalidade, cidade, bio e os recordes vêm
 da tabela perfis e são editados na janela do lápis. Números e publicações ainda são EXEMPLO, fixos aqui.
 
-Segue o esquema do cadastro:
-  pista (vermelha)  o banner ocupa o lugar da ilustração e o nome fica onde está o slogan.
-                    Sem banner, aparece a ilustração da marca.
-  folha (papel)     foto de perfil e lápis (editar), quem é, números, recordes dos testes e as publicações.
-No celular a pista vai para cima e a folha sobe sobre ela; o menu vira uma barra no rodapé, ao alcance do polegar.
+Segue o esquema do cadastro, numa coluna só no meio da tela (como um feed):
+  menu              barra fixa no topo; no celular vira uma barra no rodapé, ao alcance do polegar.
+  pista             o banner, da largura da coluna. Sem banner, aparece a ilustração da marca.
+  folha (papel)     foto de perfil e lápis (editar), @usuario com o nome embaixo (pequeno), números, recordes dos
+                    testes e as publicações. No celular ela sobe sobre o banner, com os cantos de cima arredondados.
 """
 from codigos.perfil.estilo import CSS
 from codigos.comum.montar import SUPABASE_CDN, documento, publicados, tag
@@ -37,6 +37,12 @@ LAPIS = (
     '<path d="M4 20h4L19 9l-4-4L4 16v4zM13 7l4 4"/></svg>'
 )
 
+# "+" do botão Publicar.
+MAIS = (
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">'
+    '<path d="M12 5v14M5 12h14"/></svg>'
+)
+
 # Publicações de exemplo. Sem fotos reais, cada quadro mostra um recorte da ilustração da marca.
 # (descrição para leitores de tela, recorte definido no CSS, duração se for vídeo)
 PUBLICACOES = [
@@ -55,14 +61,15 @@ def pista() -> str:
     """Banner (ou a ilustração, enquanto não há banner) e o nome no lugar do slogan: primeiro nome em branco, sobrenome em tinta.
     Fica escondido (aria-busy) até perfil.js preencher com os dados da pessoa."""
     foto = tag("img", id="banner", classe="arte", src="../imagens/cena.png", alt="")
-    nome = tag("h1", tag("span", "", id="nome-primeiro"), " ", tag("span", "", id="nome-fecho", classe="fecho"), id="nome-atleta", classe="nome")
-    return tag("aside", foto, nome, classe="pista", aria_busy="true")
+    return tag("aside", foto, classe="pista", aria_busy="true")
 
 
 def menu() -> str:
+    """Feed, Testes e Perfil, mais o botão Publicar (para postar foto ou vídeo; ainda sem função)."""
     itens = [("Feed", "#", False), ("Testes", "../testes-fisicos/salto.html", False), ("Perfil", "perfil.html", True)]
     links = [tag("a", texto, href=href, aria_current="page" if atual else None) for texto, href, atual in itens]
-    return tag("nav", *links, classe="menu", aria_label="Principal")
+    publicar = tag("button", MAIS + "Publicar", type="button", id="publicar", classe="publicar", title="Publicar foto ou vídeo")
+    return tag("nav", *links, publicar, classe="menu", aria_label="Principal")
 
 
 def apresentacao() -> str:
@@ -84,6 +91,7 @@ def apresentacao() -> str:
         "header",
         topo,
         tag("p", tag("span", "@") + tag("span", "", id="arroba-usuario"), classe="arroba"),
+        tag("h1", "", id="nome-atleta", classe="nome"),
         tag("p", "", id="meta", classe="meta"),
         tag("p", "", id="bio", classe="bio"),
         numeros,
@@ -151,7 +159,7 @@ def editar() -> str:
         banner,
         campo("Nome", "nome", autocomplete="name", required=True, maxlength=60),
         campo("Nome de usuário", "usuario", usuario),
-        tag("div", campo("Esporte", "esporte", esportes), campo("Posição", "posicao", maxlength=40, placeholder="Ex.: Ponteira"), classe="duas"),
+        tag("div", campo("Esporte", "esporte", esportes), campo("Modalidade", "modalidade", maxlength=40, placeholder="Ex.: 100 m rasos"), classe="duas"),
         campo("Cidade", "cidade", autocomplete="address-level2", maxlength=60, placeholder="Ex.: Curitiba, PR"),
         tag(
             "div",
@@ -230,10 +238,10 @@ def publicacoes() -> str:
 
 
 def gerar() -> str:
-    folha = tag("main", menu(), tag("div", apresentacao(), recordes(), publicacoes(), classe="coluna"), classe="folha")
+    folha = tag("main", apresentacao(), recordes(), publicacoes(), classe="folha")
     return documento(
         TITULO,
-        pista() + "\n" + folha + "\n" + editar(),
+        menu() + "\n" + pista() + "\n" + folha + "\n" + editar(),
         origem="codigos/perfil/pagina.py",
         estilos=[f"../estilos/{ESTILO}.css"],
         scripts=[SUPABASE_CDN] + publicados(SCRIPTS),

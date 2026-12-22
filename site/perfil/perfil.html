@@ -5,91 +5,84 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Arquivo gerado por build.py a partir de codigos/perfil/pagina.py. Não edite aqui: altere o código em codigos/ e rode build.py. -->
 <title>Perfil · InTrack</title>
-<link rel="stylesheet" href="../estilos/perfil.css?v=f4079e37">
+<link rel="stylesheet" href="../estilos/perfil.css?v=3992b596">
 </head>
 <body>
-<aside class="pista" aria-busy="true">
-  <img id="banner" class="arte" src="../imagens/cena.png" alt="">
-  <h1 id="nome-atleta" class="nome">
-    <span id="nome-primeiro"></span>
-     
-    <span id="nome-fecho" class="fecho"></span>
-  </h1>
-</aside>
+<nav class="menu" aria-label="Principal">
+  <a href="#">Feed</a>
+  <a href="../testes-fisicos/salto.html">Testes</a>
+  <a href="perfil.html" aria-current="page">Perfil</a>
+  <button type="button" id="publicar" class="publicar" title="Publicar foto ou vídeo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Publicar</button>
+</nav>
+<aside class="pista" aria-busy="true"><img id="banner" class="arte" src="../imagens/cena.png" alt=""></aside>
 <main class="folha">
-  <nav class="menu" aria-label="Principal">
-    <a href="#">Feed</a>
-    <a href="../testes-fisicos/salto.html">Testes</a>
-    <a href="perfil.html" aria-current="page">Perfil</a>
-  </nav>
-  <div class="coluna">
-    <header class="apresentacao" aria-busy="true">
-      <div class="topo-perfil">
-        <div class="avatar">
-          <img id="avatar" alt="" hidden>
-          <span id="avatar-iniciais" aria-hidden="true"></span>
-        </div>
-        <button type="button" id="abrir-editar" class="icone" aria-label="Editar perfil" title="Editar perfil" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13 7l4 4"/></svg></button>
+  <header class="apresentacao" aria-busy="true">
+    <div class="topo-perfil">
+      <div class="avatar">
+        <img id="avatar" alt="" hidden>
+        <span id="avatar-iniciais" aria-hidden="true"></span>
       </div>
-      <p class="arroba"><span>@</span><span id="arroba-usuario"></span></p>
-      <p id="meta" class="meta"></p>
-      <p id="bio" class="bio"></p>
-      <p class="numeros">
-        <span><b>48</b> publicações</span>
-        <span><b>1.204</b> seguidores</span>
-        <span><b>312</b> seguindo</span>
-      </p>
-      <p class="apoio">Quer mostrar para o treinador? <a href="#">Copiar link do perfil</a></p>
-    </header>
-    <section class="recordes" aria-labelledby="recordes">
-      <h2 id="recordes">Recordes</h2>
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Teste</th>
-            <th scope="col">Recorde</th>
-            <th scope="col">Data</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th scope="row">Salto vertical</th>
-            <td>
-              <strong id="recorde-salto">—</strong>
-              <small id="unidade-salto" hidden>cm</small>
-            </td>
-            <td id="data-salto" class="data">—</td>
-          </tr>
-          <tr>
-            <th scope="row">Ritmo na corrida</th>
-            <td>
-              <strong id="recorde-corrida">—</strong>
-              <small id="unidade-corrida" hidden>/km</small>
-            </td>
-            <td id="data-corrida" class="data">—</td>
-          </tr>
-        </tbody>
-      </table>
-      <p class="apoio"><a href="../testes-fisicos/salto.html">Fazer um teste</a></p>
-    </section>
-    <section class="publicacoes">
-      <div class="abas" role="tablist" aria-label="Publicações do atleta">
-        <button type="button" role="tab" aria-selected="true">Publicações</button>
-        <button type="button" role="tab" aria-selected="false">Vídeos</button>
-      </div>
-      <div class="grade" role="tabpanel">
-        <a href="#" class="quadro recorte-1" aria-label="Vídeo: Salto de 54 cm, novo recorde"><span class="duracao">0:12</span></a>
-        <a href="#" class="quadro recorte-2" aria-label="Foto: Treino de bloqueio"></a>
-        <a href="#" class="quadro recorte-3" aria-label="Foto: Final do estadual"></a>
-        <a href="#" class="quadro recorte-4" aria-label="Vídeo: Pliometria, semana 6"><span class="duracao">0:31</span></a>
-        <a href="#" class="quadro recorte-5" aria-label="Foto: Corrida leve de 6 km"></a>
-        <a href="#" class="quadro recorte-6" aria-label="Foto: Dia de jogo"></a>
-        <a href="#" class="quadro recorte-7" aria-label="Vídeo: Saque viagem em câmera lenta"><span class="duracao">0:08</span></a>
-        <a href="#" class="quadro recorte-8" aria-label="Foto: Pré-temporada"></a>
-        <a href="#" class="quadro recorte-9" aria-label="Vídeo: Primeira vez nos 50 cm"><span class="duracao">0:15</span></a>
-      </div>
-    </section>
-  </div>
+      <button type="button" id="abrir-editar" class="icone" aria-label="Editar perfil" title="Editar perfil" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13 7l4 4"/></svg></button>
+    </div>
+    <p class="arroba"><span>@</span><span id="arroba-usuario"></span></p>
+    <h1 id="nome-atleta" class="nome"></h1>
+    <p id="meta" class="meta"></p>
+    <p id="bio" class="bio"></p>
+    <p class="numeros">
+      <span><b>48</b> publicações</span>
+      <span><b>1.204</b> seguidores</span>
+      <span><b>312</b> seguindo</span>
+    </p>
+    <p class="apoio">Quer mostrar para o treinador? <a href="#">Copiar link do perfil</a></p>
+  </header>
+  <section class="recordes" aria-labelledby="recordes">
+    <h2 id="recordes">Recordes</h2>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Teste</th>
+          <th scope="col">Recorde</th>
+          <th scope="col">Data</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Salto vertical</th>
+          <td>
+            <strong id="recorde-salto">—</strong>
+            <small id="unidade-salto" hidden>cm</small>
+          </td>
+          <td id="data-salto" class="data">—</td>
+        </tr>
+        <tr>
+          <th scope="row">Ritmo na corrida</th>
+          <td>
+            <strong id="recorde-corrida">—</strong>
+            <small id="unidade-corrida" hidden>/km</small>
+          </td>
+          <td id="data-corrida" class="data">—</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="apoio"><a href="../testes-fisicos/salto.html">Fazer um teste</a></p>
+  </section>
+  <section class="publicacoes">
+    <div class="abas" role="tablist" aria-label="Publicações do atleta">
+      <button type="button" role="tab" aria-selected="true">Publicações</button>
+      <button type="button" role="tab" aria-selected="false">Vídeos</button>
+    </div>
+    <div class="grade" role="tabpanel">
+      <a href="#" class="quadro recorte-1" aria-label="Vídeo: Salto de 54 cm, novo recorde"><span class="duracao">0:12</span></a>
+      <a href="#" class="quadro recorte-2" aria-label="Foto: Treino de bloqueio"></a>
+      <a href="#" class="quadro recorte-3" aria-label="Foto: Final do estadual"></a>
+      <a href="#" class="quadro recorte-4" aria-label="Vídeo: Pliometria, semana 6"><span class="duracao">0:31</span></a>
+      <a href="#" class="quadro recorte-5" aria-label="Foto: Corrida leve de 6 km"></a>
+      <a href="#" class="quadro recorte-6" aria-label="Foto: Dia de jogo"></a>
+      <a href="#" class="quadro recorte-7" aria-label="Vídeo: Saque viagem em câmera lenta"><span class="duracao">0:08</span></a>
+      <a href="#" class="quadro recorte-8" aria-label="Foto: Pré-temporada"></a>
+      <a href="#" class="quadro recorte-9" aria-label="Vídeo: Primeira vez nos 50 cm"><span class="duracao">0:15</span></a>
+    </div>
+  </section>
 </main>
 <dialog id="editar" class="editar" aria-labelledby="editar-titulo">
   <form id="form-perfil">
@@ -147,8 +140,8 @@
         </select>
       </div>
       <div class="campo">
-        <label for="posicao">Posição</label>
-        <input id="posicao" name="posicao" maxlength="40" placeholder="Ex.: Ponteira">
+        <label for="modalidade">Modalidade</label>
+        <input id="modalidade" name="modalidade" maxlength="40" placeholder="Ex.: 100 m rasos">
       </div>
     </div>
     <div class="campo">
@@ -193,6 +186,6 @@
 </dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../scripts/supabase.js?v=cb3b57fd"></script>
-<script src="../scripts/perfil.js?v=af9989a5"></script>
+<script src="../scripts/perfil.js?v=1ded21b5"></script>
 </body>
 </html>

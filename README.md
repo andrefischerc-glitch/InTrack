@@ -105,7 +105,7 @@ O site é publicado pelo GitHub Pages a partir da branch `main`, pasta raiz. Os 
   (rode uma vez em *SQL Editor*). As regras RLS fazem cada pessoa ver só o próprio perfil.
 - `codigos/comum/supabase.js` guarda a URL e a chave *publishable* (públicas). **Nunca** coloque a chave `secret`/`service_role` nem a senha do banco no código.
 - Páginas: `site/conta/cadastro.html`, `site/conta/login.html`, `site/perfil/perfil.html` e os testes físicos em `site/testes-fisicos/` (protegidos: sem login voltam para o login, e depois de entrar voltam para a página de onde vieram).
-- Perfil: nome, @usuario, esporte, posição, cidade e bio são editados em **Editar perfil**. O banner vai para o Storage (bucket `banners`, uma pasta por pessoa), reduzido no navegador para no máximo 1500 × 750 antes de enviar. As colunas e o bucket estão no fim de `supabase/schema.sql`. Números, recordes e publicações do perfil ainda são exemplo.
+- Perfil: nome, @usuario, esporte, modalidade, cidade e bio são editados em **Editar perfil**. O banner vai para o Storage (bucket `banners`, uma pasta por pessoa), reduzido no navegador para no máximo 1500 × 750 antes de enviar. As colunas e o bucket estão no fim de `supabase/schema.sql`. Números, recordes e publicações do perfil ainda são exemplo.
 
 ## Análise de corrida
 

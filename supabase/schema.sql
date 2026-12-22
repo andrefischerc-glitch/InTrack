@@ -56,7 +56,16 @@ grant execute on function public.usuario_disponivel(text) to anon, authenticated
 
 -- ---------- Perfil editável (página de perfil) ----------
 -- Campos que o atleta muda na janela de editar. foto e banner guardam o caminho da imagem no Storage.
-alter table public.perfis add column if not exists posicao text check (char_length(posicao) <= 40);
+-- Modalidade dentro do esporte (100 m rasos, salto em distância...). Substitui a antiga coluna posicao:
+-- se ela existir, é renomeada e o que estava escrito nela é mantido.
+do $$
+begin
+  if exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'perfis' and column_name = 'posicao')
+     and not exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'perfis' and column_name = 'modalidade') then
+    alter table public.perfis rename column posicao to modalidade;
+  end if;
+end $$;
+alter table public.perfis add column if not exists modalidade text check (char_length(modalidade) <= 40);
 alter table public.perfis add column if not exists cidade  text check (char_length(cidade) <= 60);
 alter table public.perfis add column if not exists bio     text check (char_length(bio) <= 160);
 alter table public.perfis add column if not exists banner  text;

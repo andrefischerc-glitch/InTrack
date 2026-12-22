@@ -59,63 +59,63 @@ CSS = css(
         background="var(--papel)",
         color="var(--tinta)",
         font="16px/1.5 var(--texto)",
-        display="grid",
-        grid_template_columns="minmax(300px, 4fr) 7fr",  # coluna da pista mais estreita que a do cadastro: aqui ela é só o banner
     ),
-    # ---------- Pista: a foto e o nome, como a ilustração e o slogan do cadastro ----------
+    # No computador o perfil é uma coluna só, no meio da tela (como um feed): menu, banner, faixa com o nome e a folha.
+    # --largura é a largura dessa coluna; o banner tem a mesma largura.
+    regra(":root", **{"--largura": "640px"}),
+    # ---------- Menu: barra fixa no topo, centralizada, com o botão Publicar no fim ----------
     regra(
-        ".pista",
+        ".menu",
         position="sticky",
         top="0",
-        height="100vh",
-        align_self="start",
-        overflow="hidden",
-        background="var(--pista)",
-        color="#fff",
-        padding="40px 48px",
+        z_index="10",
         display="flex",
-        flex_direction="column",
-        justify_content="flex-end",
+        justify_content="center",
+        align_items="center",
+        gap="44px",
+        background="var(--papel)",
+        border_bottom="2px solid var(--linha)",
+        padding="0 24px",
     ),
-    # Banner: a foto ocupa só a parte de cima da coluna e é cortada (object-fit) em vez de esticada.
-    regra(
-        ".pista .arte",
-        position="absolute",
-        top="0",
-        left="0",
-        width="100%",
-        height="58vh",
-        object_fit="cover",
-        object_position="center 25%",
-        display="block",
-    ),
-    regra(
-        ".nome",
-        position="relative",
-        margin="0",
-        text_align="center",
-        font="700 clamp(1.6rem, 2.9vw, 4rem)/1.12 var(--titulo)",
-        text_transform="uppercase",
-        letter_spacing=".01em",
-    ),
-    regra(".nome span", display="block"),
-    regra(".nome .fecho", color="var(--tinta)"),
-    # ---------- Folha ----------
-    regra(".folha", padding="40px 32px 48px", min_width="0"),
-    regra(".coluna", max_width="600px", margin="0 auto"),
-    regra(".menu", display="flex", justify_content="flex-end", gap="30px", margin_bottom="48px"),
     regra(
         ".menu a",
         color="var(--suave)",
         text_decoration="none",
-        font=ROTULO,
-        letter_spacing=".2em",
+        font="700 1rem/1 var(--titulo)",
+        letter_spacing=".18em",
         text_transform="uppercase",
-        padding="12px 0 10px",
+        padding="24px 0 20px",
+        margin_bottom="-2px",  # o sublinhado do link atual fica por cima da linha da barra
         border_bottom="2px solid transparent",
     ),
+    # Publicar: o único botão cheio do menu, na cor de acento
+    regra(
+        ".publicar",
+        display="inline-flex",
+        align_items="center",
+        gap="8px",
+        border="0",
+        background="var(--argila)",
+        color="#fff",
+        cursor="pointer",
+        padding="0 20px",
+        min_height="44px",
+        font="700 1rem/1 var(--titulo)",
+        letter_spacing=".16em",
+        text_transform="uppercase",
+        transition="background .15s",
+    ),
+    regra(".publicar svg", width="18px", height="18px", flex="none"),
+    regra(".publicar:hover", background="var(--tinta)"),
     regra(".menu a:hover", color="var(--tinta)"),
     regra(".menu a[aria-current]", color="var(--tinta)", border_color="var(--argila)"),
+    # ---------- Pista: só o banner ----------
+    regra(".pista, .folha", max_width="var(--largura)", margin="0 auto"),
+    regra(".pista", background="var(--pista)"),
+    # Banner deitado (2 × 1, o mesmo recorte do envio), cortado pelo centro em vez de esticado.
+    regra(".pista .arte", display="block", width="100%", aspect_ratio="2 / 1", object_fit="cover"),
+    # ---------- Folha ----------
+    regra(".folha", padding="24px 24px 56px", min_width="0"),
     # Topo da folha: foto de perfil (círculo) à esquerda e o lápis de editar à direita
     regra(".topo-perfil", display="flex", justify_content="space-between", align_items="flex-start", margin_bottom="20px"),
     regra(
@@ -153,6 +153,7 @@ CSS = css(
     # Quem é
     regra(".arroba", margin="0", font="700 2.6rem/1 var(--titulo)", letter_spacing=".01em"),
     regra(".arroba span", color="var(--argila)"),
+    regra(".nome", margin="6px 0 0", font="600 1rem/1.3 var(--texto)", color="var(--tinta)"),  # nome real, pequeno, embaixo do @
     regra(
         ".meta",
         margin="12px 0 0",
@@ -201,7 +202,7 @@ CSS = css(
     regra(".apoio a", color="var(--verde)", font_weight="600", text_underline_offset="3px"),
     # Recordes: uma tabela de placar, com linhas e sem caixas
     regra(".recordes", margin_top="48px"),
-    regra("h2[id]", scroll_margin_top="48px"),  # ao abrir perfil.html#recordes, o título não fica colado no topo
+    regra("h2[id]", scroll_margin_top="80px"),  # ao abrir perfil.html#recordes, o título não fica embaixo do menu
     regra(
         "h2",
         margin="0 0 12px",
@@ -271,7 +272,7 @@ CSS = css(
         outline_offset="3px",
     ),
     # Enquanto perfil.js não carrega os dados, nome, banner e apresentação ficam escondidos (sem piscar o exemplo).
-    regra(".pista[aria-busy=true] .arte, .pista[aria-busy=true] .nome, .apresentacao[aria-busy=true] > :not(.numeros)", visibility="hidden"),
+    regra(".pista[aria-busy=true] .arte, .apresentacao[aria-busy=true] > :not(.numeros)", visibility="hidden"),
     regra("[hidden]", display="none !important"),
     # ---------- Editar perfil: janela por cima da página, com os campos do cadastro ----------
     regra("body:has(.editar[open])", overflow="hidden"),  # a página de trás não rola junto
@@ -384,12 +385,8 @@ CSS = css(
     regra(".principal:disabled", opacity=".6", cursor="wait"),
     media(
         "(max-width: 820px)",
-        # Celular: a pista em cima, a folha sobe sobre ela e o menu vai para o rodapé.
-        regra("body", grid_template_columns="minmax(0, 1fr)", align_content="start", padding_bottom="58px"),
-        regra(".pista", position="relative", height="auto", padding="0 0 30px", display="block"),
-        regra(".pista .arte", position="relative", height="auto", aspect_ratio="2 / 1"),  # banner baixo, como capa de perfil
-        regra(".nome", padding="14px 22px 16px", font_size="clamp(1.4rem, 7vw, 2.4rem)"),
-        regra(".nome span", display="inline"),  # nome e sobrenome numa linha só, para a faixa vermelha ficar baixa
+        # Celular: o banner em cima, a folha sobe sobre ele e o menu vai para o rodapé.
+        regra("body", padding_bottom="58px"),
         regra(
             ".folha",
             position="relative",
@@ -402,6 +399,7 @@ CSS = css(
             ".menu",
             position="fixed",
             z_index="10",
+            top="auto",  # desfaz o top: 0 da barra do computador, senão o menu cobre a tela toda
             left="0",
             right="0",
             bottom="0",
@@ -409,7 +407,8 @@ CSS = css(
             gap="0",
             background="var(--papel)",
             border_top="2px solid var(--linha)",
-            padding_bottom="env(safe-area-inset-bottom)",
+            border_bottom="0",
+            padding="0 0 env(safe-area-inset-bottom)",
         ),
         regra(
             ".menu a",
@@ -419,12 +418,29 @@ CSS = css(
             padding="18px 0 0",
             border_bottom="0",
             border_top="2px solid transparent",
-            margin_top="-2px",
+            margin="-2px 0 0",
             font="600 .88rem/1.2 var(--texto)",
             letter_spacing="0",
             text_transform="none",
         ),
         regra(".menu a[aria-current]", border_color="var(--argila)"),
+        regra(
+            ".publicar",
+            flex="1",
+            justify_content="center",
+            gap="6px",
+            min_height="56px",
+            margin="-2px 0 0",
+            padding="0",
+            border_top="2px solid transparent",
+            background="none",
+            color="var(--argila)",
+            font="700 .88rem/1.2 var(--texto)",
+            letter_spacing="0",
+            text_transform="none",
+        ),
+        regra(".publicar svg", width="16px", height="16px"),
+        regra(".publicar:hover", background="none"),
         # No celular os títulos passam para a fonte de texto, em caixa normal (regra do guia).
         regra(".arroba", font="700 2rem/1.1 var(--texto)"),
         regra(".meta", font="600 .88rem/1.4 var(--texto)", letter_spacing="0", text_transform="none"),

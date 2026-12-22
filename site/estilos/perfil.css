@@ -18,68 +18,54 @@
     background: var(--papel);
     color: var(--tinta);
     font: 16px/1.5 var(--texto);
-    display: grid;
-    grid-template-columns: minmax(300px, 4fr) 7fr;
   }
-  .pista {
-    position: sticky;
-    top: 0;
-    height: 100vh;
-    align-self: start;
-    overflow: hidden;
-    background: var(--pista);
-    color: #fff;
-    padding: 40px 48px;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-  }
-  .pista .arte {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 58vh;
-    object-fit: cover;
-    object-position: center 25%;
-    display: block;
-  }
-  .nome {
-    position: relative;
-    margin: 0;
-    text-align: center;
-    font: 700 clamp(1.6rem, 2.9vw, 4rem)/1.12 var(--titulo);
-    text-transform: uppercase;
-    letter-spacing: .01em;
-  }
-  .nome span {
-    display: block;
-  }
-  .nome .fecho {
-    color: var(--tinta);
-  }
-  .folha {
-    padding: 40px 32px 48px;
-    min-width: 0;
-  }
-  .coluna {
-    max-width: 600px;
-    margin: 0 auto;
+  :root {
+    --largura: 640px;
   }
   .menu {
+    position: sticky;
+    top: 0;
+    z-index: 10;
     display: flex;
-    justify-content: flex-end;
-    gap: 30px;
-    margin-bottom: 48px;
+    justify-content: center;
+    align-items: center;
+    gap: 44px;
+    background: var(--papel);
+    border-bottom: 2px solid var(--linha);
+    padding: 0 24px;
   }
   .menu a {
     color: var(--suave);
     text-decoration: none;
-    font: 700 .74rem/1 var(--titulo);
-    letter-spacing: .2em;
+    font: 700 1rem/1 var(--titulo);
+    letter-spacing: .18em;
     text-transform: uppercase;
-    padding: 12px 0 10px;
+    padding: 24px 0 20px;
+    margin-bottom: -2px;
     border-bottom: 2px solid transparent;
+  }
+  .publicar {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 0;
+    background: var(--argila);
+    color: #fff;
+    cursor: pointer;
+    padding: 0 20px;
+    min-height: 44px;
+    font: 700 1rem/1 var(--titulo);
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    transition: background .15s;
+  }
+  .publicar svg {
+    width: 18px;
+    height: 18px;
+    flex: none;
+  }
+  .publicar:hover {
+    background: var(--tinta);
   }
   .menu a:hover {
     color: var(--tinta);
@@ -87,6 +73,23 @@
   .menu a[aria-current] {
     color: var(--tinta);
     border-color: var(--argila);
+  }
+  .pista, .folha {
+    max-width: var(--largura);
+    margin: 0 auto;
+  }
+  .pista {
+    background: var(--pista);
+  }
+  .pista .arte {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2 / 1;
+    object-fit: cover;
+  }
+  .folha {
+    padding: 24px 24px 56px;
+    min-width: 0;
   }
   .topo-perfil {
     display: flex;
@@ -142,6 +145,11 @@
   }
   .arroba span {
     color: var(--argila);
+  }
+  .nome {
+    margin: 6px 0 0;
+    font: 600 1rem/1.3 var(--texto);
+    color: var(--tinta);
   }
   .meta {
     margin: 12px 0 0;
@@ -215,7 +223,7 @@
     margin-top: 48px;
   }
   h2[id] {
-    scroll-margin-top: 48px;
+    scroll-margin-top: 80px;
   }
   h2 {
     margin: 0 0 12px;
@@ -355,7 +363,7 @@
     outline: 3px solid var(--verde);
     outline-offset: 3px;
   }
-  .pista[aria-busy=true] .arte, .pista[aria-busy=true] .nome, .apresentacao[aria-busy=true] > :not(.numeros) {
+  .pista[aria-busy=true] .arte, .apresentacao[aria-busy=true] > :not(.numeros) {
     visibility: hidden;
   }
   [hidden] {
@@ -549,27 +557,7 @@
   }
   @media (max-width: 820px) {
     body {
-      grid-template-columns: minmax(0, 1fr);
-      align-content: start;
       padding-bottom: 58px;
-    }
-    .pista {
-      position: relative;
-      height: auto;
-      padding: 0 0 30px;
-      display: block;
-    }
-    .pista .arte {
-      position: relative;
-      height: auto;
-      aspect-ratio: 2 / 1;
-    }
-    .nome {
-      padding: 14px 22px 16px;
-      font-size: clamp(1.4rem, 7vw, 2.4rem);
-    }
-    .nome span {
-      display: inline;
     }
     .folha {
       position: relative;
@@ -581,6 +569,7 @@
     .menu {
       position: fixed;
       z-index: 10;
+      top: auto;
       left: 0;
       right: 0;
       bottom: 0;
@@ -588,7 +577,8 @@
       gap: 0;
       background: var(--papel);
       border-top: 2px solid var(--linha);
-      padding-bottom: env(safe-area-inset-bottom);
+      border-bottom: 0;
+      padding: 0 0 env(safe-area-inset-bottom);
     }
     .menu a {
       flex: 1;
@@ -597,13 +587,34 @@
       padding: 18px 0 0;
       border-bottom: 0;
       border-top: 2px solid transparent;
-      margin-top: -2px;
+      margin: -2px 0 0;
       font: 600 .88rem/1.2 var(--texto);
       letter-spacing: 0;
       text-transform: none;
     }
     .menu a[aria-current] {
       border-color: var(--argila);
+    }
+    .publicar {
+      flex: 1;
+      justify-content: center;
+      gap: 6px;
+      min-height: 56px;
+      margin: -2px 0 0;
+      padding: 0;
+      border-top: 2px solid transparent;
+      background: none;
+      color: var(--argila);
+      font: 700 .88rem/1.2 var(--texto);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .publicar svg {
+      width: 16px;
+      height: 16px;
+    }
+    .publicar:hover {
+      background: none;
     }
     .arroba {
       font: 700 2rem/1.1 var(--texto);

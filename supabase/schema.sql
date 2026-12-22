@@ -13,6 +13,10 @@ create table if not exists public.perfis (
 -- Nome de usuário único, sem diferenciar maiúsculas de minúsculas.
 create unique index if not exists perfis_usuario_unico on public.perfis (lower(usuario));
 
+-- Quem está logado pode ler e editar a tabela pela API do site (sem isto: "permission denied for table perfis").
+-- Quais linhas cada pessoa alcança é o RLS abaixo que decide. Visitantes sem login (anon) não acessam a tabela.
+grant select, update on public.perfis to authenticated;
+
 -- RLS: cada pessoa só enxerga e edita o próprio perfil.
 alter table public.perfis enable row level security;
 

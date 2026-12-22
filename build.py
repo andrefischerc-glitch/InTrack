@@ -8,8 +8,12 @@ para a primeira tela. Cada página em codigos/ diz:
   CSS      o estilo escrito em Python, gerado em site/estilos/<ESTILO>.css
   SCRIPTS  os .js que ela usa (caminhos dentro de codigos/), copiados para site/scripts/
 As imagens de imagens/ são copiadas para site/imagens/.
+Os links para .css e .js levam ?v=<impressão do arquivo>: quando o arquivo muda, o navegador baixa o novo em vez de
+usar o guardado em cache.
 Depois de mudar qualquer coisa em codigos/ ou imagens/, rode este script e envie os arquivos gerados junto.
 """
+import hashlib
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -40,9 +44,22 @@ def copiar(origem: Path, destino: Path) -> None:
     print(f"copiado: {destino.relative_to(RAIZ).as_posix()}")
 
 
+# Links locais para estilos e scripts dentro de um HTML gerado.
+LINK_LOCAL = re.compile(r'(href|src)="([^"?:]+\.(?:css|js))"')
+
+
+def com_versao(html: str, pasta: Path) -> str:
+    """Acrescenta ?v=<8 primeiros caracteres do SHA-256 do arquivo> a cada link local de .css e .js."""
+    def trocar(m: re.Match) -> str:
+        arquivo = (pasta / m[2]).resolve()
+        impressao = hashlib.sha256(arquivo.read_bytes()).hexdigest()[:8]
+        return f'{m[1]}="{m[2]}?v={impressao}"'
+    return LINK_LOCAL.sub(trocar, html)
+
+
 def main() -> None:
+    # Primeiro estilos, scripts e imagens; depois os HTML, que precisam deles prontos para calcular a versão.
     for pagina in PAGINAS:
-        gerar(RAIZ / pagina.DESTINO, pagina.gerar())
         css = getattr(pagina, "CSS", None)
         if css:
             gerar(SITE / "estilos" / f"{pagina.ESTILO}.css", css + "\n")
@@ -51,6 +68,9 @@ def main() -> None:
     for imagem in sorted((RAIZ / "imagens").iterdir()):
         if imagem.is_file():
             copiar(imagem, SITE / "imagens" / imagem.name)
+    for pagina in PAGINAS:
+        destino = RAIZ / pagina.DESTINO
+        gerar(destino, com_versao(pagina.gerar(), destino.parent))
 
 
 if __name__ == "__main__":

@@ -147,7 +147,19 @@
     }
   }
   .pista {
+    position: relative;
     background: var(--pista);
+  }
+  .pista .engrenagem {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: var(--papel);
+    border-color: var(--papel);
+  }
+  .pista .engrenagem:hover {
+    background: var(--tinta);
+    border-color: var(--tinta);
   }
   .pista .arte {
     display: block;

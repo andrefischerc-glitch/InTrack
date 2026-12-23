@@ -21,6 +21,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent
 sys.path.insert(0, str(RAIZ))
 
+from codigos.configuracoes import pagina as configuracoes  # noqa: E402
 from codigos.conta.cadastro import pagina as cadastro  # noqa: E402
 from codigos.conta.login import pagina as login  # noqa: E402
 from codigos.inicio import pagina as inicio  # noqa: E402
@@ -28,7 +29,7 @@ from codigos.perfil import pagina as perfil  # noqa: E402
 from codigos.testes_fisicos.corrida import pagina as corrida  # noqa: E402
 from codigos.testes_fisicos.salto import pagina as salto  # noqa: E402
 
-PAGINAS = [inicio, cadastro, login, perfil, salto, corrida]
+PAGINAS = [inicio, cadastro, login, perfil, configuracoes, salto, corrida]
 SITE = RAIZ / "site"
 
 

@@ -70,6 +70,13 @@ LAPIS = (
     '<path d="M4 20h4L19 9l-4-4L4 16v4zM13 7l4 4"/></svg>'
 )
 
+# Engrenagem do canto de cima (abre as configurações pessoais).
+ENGRENAGEM = (
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+    '<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>'
+    '<circle cx="12" cy="12" r="3"/></svg>'
+)
+
 # Publicações de exemplo. Sem fotos reais, cada quadro mostra um recorte da ilustração da marca.
 # (descrição para leitores de tela, recorte definido no CSS, duração se for vídeo)
 PUBLICACOES = [
@@ -88,7 +95,8 @@ def pista() -> str:
     """Banner (ou a ilustração, enquanto não há banner) e o nome no lugar do slogan: primeiro nome em branco, sobrenome em tinta.
     Fica escondido (aria-busy) até perfil.js preencher com os dados da pessoa."""
     foto = tag("img", id="banner", classe="arte", src="../imagens/cena.png", alt="")
-    return tag("aside", foto, classe="pista", aria_busy="true")
+    config = tag("a", ENGRENAGEM, href="../configuracoes/configuracoes.html", classe="icone engrenagem", aria_label="Configurações", title="Configurações")
+    return tag("aside", foto, config, classe="pista", aria_busy="true")
 
 
 def apresentacao() -> str:

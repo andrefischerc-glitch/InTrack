@@ -77,6 +77,12 @@ alter table public.perfis add column if not exists salto_data    date;
 alter table public.perfis add column if not exists corrida_ritmo integer check (corrida_ritmo between 120 and 1200);
 alter table public.perfis add column if not exists corrida_data  date;
 
+-- Dados pessoais (tela de Configurações): só a própria pessoa vê. Quando os perfis ficarem visíveis para outras pessoas,
+-- estas colunas (e nascimento) não podem entrar no que é público.
+alter table public.perfis add column if not exists telefone  text check (char_length(telefone) <= 20);
+alter table public.perfis add column if not exists altura_cm smallint check (altura_cm between 100 and 250);
+alter table public.perfis add column if not exists peso_kg   numeric(4, 1) check (peso_kg between 20 and 250);
+
 -- Buckets públicos de imagens (qualquer um vê pelo link); até 5 MB, só JPG, PNG ou WebP.
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('banners', 'banners', true, 5242880, array['image/jpeg', 'image/png', 'image/webp']),

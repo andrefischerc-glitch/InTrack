@@ -52,7 +52,10 @@ CSS = css(
     # No computador o perfil é uma coluna de 640 px no meio da tela (como um feed); o banner tem a mesma largura.
     *base("640px"),
     # ---------- Pista: só o banner ----------
-    regra(".pista", background="var(--pista)"),
+    regra(".pista", position="relative", background="var(--pista)"),
+    # Engrenagem (configurações) no canto de cima, à direita, sobre o banner: círculo branco para aparecer em qualquer foto.
+    regra(".pista .engrenagem", position="absolute", top="16px", right="16px", background="var(--papel)", border_color="var(--papel)"),
+    regra(".pista .engrenagem:hover", background="var(--tinta)", border_color="var(--tinta)"),
     # Banner deitado (2 × 1, o mesmo recorte do envio), cortado pelo centro em vez de esticado.
     regra(".pista .arte", display="block", width="100%", aspect_ratio="2 / 1", object_fit="cover"),
     # ---------- Folha ----------

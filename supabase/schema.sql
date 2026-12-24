@@ -199,3 +199,80 @@ create policy "testes: enviar video" on storage.objects for insert to authentica
 drop policy if exists "testes: apagar video" on storage.objects;
 create policy "testes: apagar video" on storage.objects for delete to authenticated
   using (bucket_id = 'testes' and (storage.foldername(name))[1] = (select auth.uid())::text);
+
+-- ---------- Publicações e comentários (botão Publicar e perfil) ----------
+-- Por enquanto cada pessoa vê só as próprias publicações, no próprio perfil. Quando o feed for compartilhado, basta
+-- uma política de select a mais em posts (por exemplo, para quem segue o autor): os comentários acompanham sozinhos.
+create table if not exists public.posts (
+  id         uuid primary key default gen_random_uuid(),
+  autor      uuid not null default auth.uid() references public.perfis (id) on delete cascade,
+  texto      text check (char_length(texto) <= 2200),
+  midia      text unique,  -- caminho da foto ou do vídeo no bucket "posts" (posts/<id da pessoa>/x.jpg)
+  midia_tipo text check (midia_tipo in ('foto', 'video')),
+  criado_em  timestamptz not null default now(),
+  constraint posts_tem_conteudo check (char_length(btrim(coalesce(texto, ''))) > 0 or midia is not null),
+  constraint posts_midia_com_tipo check ((midia is null) = (midia_tipo is null)),
+  constraint posts_midia_na_pasta check (midia is null or midia like autor::text || '/%')
+);
+create index if not exists posts_autor on public.posts (autor, criado_em desc);
+
+grant select, insert, delete on public.posts to authenticated;  -- publicação não é editada: apaga e publica de novo
+alter table public.posts enable row level security;
+
+drop policy if exists "posts: ver os proprios" on public.posts;
+create policy "posts: ver os proprios" on public.posts for select to authenticated
+  using (autor = (select auth.uid()));
+
+drop policy if exists "posts: publicar" on public.posts;
+create policy "posts: publicar" on public.posts for insert to authenticated
+  with check (autor = (select auth.uid()));
+
+drop policy if exists "posts: apagar" on public.posts;
+create policy "posts: apagar" on public.posts for delete to authenticated
+  using (autor = (select auth.uid()));
+
+-- Comentários: quem consegue ver a publicação vê e escreve os comentários dela (o RLS de posts vale dentro do exists).
+create table if not exists public.comentarios (
+  id        uuid primary key default gen_random_uuid(),
+  post      uuid not null references public.posts (id) on delete cascade,  -- apagou a publicação, vão junto
+  autor     uuid not null default auth.uid() references public.perfis (id) on delete cascade,
+  texto     text not null check (char_length(btrim(texto)) between 1 and 500),
+  criado_em timestamptz not null default now()
+);
+create index if not exists comentarios_post on public.comentarios (post, criado_em);
+
+grant select, insert, delete on public.comentarios to authenticated;
+alter table public.comentarios enable row level security;
+
+drop policy if exists "comentarios: ver" on public.comentarios;
+create policy "comentarios: ver" on public.comentarios for select to authenticated
+  using (exists (select 1 from public.posts p where p.id = comentarios.post));
+
+drop policy if exists "comentarios: escrever" on public.comentarios;
+create policy "comentarios: escrever" on public.comentarios for insert to authenticated
+  with check (autor = (select auth.uid()) and exists (select 1 from public.posts p where p.id = comentarios.post));
+
+-- Apaga quem escreveu o comentário ou o dono da publicação.
+drop policy if exists "comentarios: apagar" on public.comentarios;
+create policy "comentarios: apagar" on public.comentarios for delete to authenticated
+  using (autor = (select auth.uid())
+         or exists (select 1 from public.posts p where p.id = comentarios.post and p.autor = (select auth.uid())));
+
+-- Bucket PRIVADO das fotos e vídeos das publicações (o site pede um link temporário). Até 50 MB por arquivo.
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('posts', 'posts', false, 52428800,
+        array['image/jpeg', 'image/png', 'image/webp', 'video/mp4', 'video/webm', 'video/quicktime'])
+on conflict (id) do update
+  set public = excluded.public, file_size_limit = excluded.file_size_limit, allowed_mime_types = excluded.allowed_mime_types;
+
+drop policy if exists "posts: ver os proprios arquivos" on storage.objects;
+create policy "posts: ver os proprios arquivos" on storage.objects for select to authenticated
+  using (bucket_id = 'posts' and (storage.foldername(name))[1] = (select auth.uid())::text);
+
+drop policy if exists "posts: enviar arquivo" on storage.objects;
+create policy "posts: enviar arquivo" on storage.objects for insert to authenticated
+  with check (bucket_id = 'posts' and (storage.foldername(name))[1] = (select auth.uid())::text);
+
+drop policy if exists "posts: apagar arquivo" on storage.objects;
+create policy "posts: apagar arquivo" on storage.objects for delete to authenticated
+  using (bucket_id = 'posts' and (storage.foldername(name))[1] = (select auth.uid())::text);

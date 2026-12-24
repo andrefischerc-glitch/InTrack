@@ -16,7 +16,7 @@ from codigos.configuracoes.estilo import CSS
 TITULO = "Configurações · InTrack"
 DESTINO = "site/configuracoes/configuracoes.html"
 ESTILO = "configuracoes"  # CSS escrito em estilo.py (nesta pasta), gerado em site/estilos/configuracoes.css
-SCRIPTS = ["comum/supabase.js", "configuracoes/configuracoes.js"]  # caminhos em codigos/, copiados para site/scripts/
+SCRIPTS = ["comum/supabase.js", "comum/publicar.js", "configuracoes/configuracoes.js"]  # caminhos em codigos/, copiados para site/scripts/
 
 VOLTAR = (
     '<svg viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">'

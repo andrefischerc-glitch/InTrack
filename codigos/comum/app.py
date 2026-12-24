@@ -1,7 +1,8 @@
 """Moldura do app, igual em todas as telas de dentro (perfil e testes físicos).
 
   cores        as do guia de estilo, com fundo branco
-  menu         Feed, Testes e Perfil, mais o botão Publicar (para postar foto ou vídeo; ainda sem função).
+  menu         Feed, Testes e Perfil, mais o botão Publicar, que abre a janela de nova publicação
+               (comum/publicar.py e publicar.js).
                No computador é uma barra fixa no topo, centralizada; no celular vira uma barra no rodapé.
   .app         a coluna do meio, com contorno na cor de acento dos lados (só no computador)
 
@@ -12,6 +13,7 @@ As telas ficam um nível abaixo de site/ (site/perfil/, site/testes-fisicos/), p
 """
 from codigos.comum.estilo import media, regra
 from codigos.comum.montar import tag
+from codigos.comum.publicar import janela, regras, regras_celular
 
 CORES = {
     "--argila": "#c4492a",  # acento: botão Publicar, item atual do menu, contorno do app
@@ -53,8 +55,10 @@ MAIS = (
 def menu(atual: str) -> str:
     """Menu principal, com o item 'atual' marcado."""
     links = [tag("a", texto, href=href, aria_current="page" if chave == atual else None) for chave, texto, href in ITENS]
-    publicar = tag("button", MAIS + "Publicar", type="button", id="publicar", classe="publicar", title="Publicar foto ou vídeo")
-    return tag("nav", *links, publicar, classe="menu", aria_label="Principal")
+    publicar = tag("button", MAIS + "Publicar", type="button", id="publicar", classe="publicar", title="Publicar foto ou vídeo",
+                   aria_haspopup="dialog")
+    # A janela do Publicar vem junto do menu; a tela precisa carregar comum/publicar.js (ver comum/publicar.py).
+    return tag("nav", *links, publicar, classe="menu", aria_label="Principal") + "\n" + janela()
 
 
 def base(largura: str) -> list:
@@ -131,8 +135,10 @@ def base(largura: str) -> list:
             border_right="2px solid var(--argila)",
         ),
         regra("[hidden]", display="none !important"),
+        *regras(),  # janela do Publicar
         media(
             CELULAR,
+            *regras_celular(),
             regra("body", padding_bottom="58px"),  # espaço para o menu do rodapé
             regra(".app", border="0"),  # no celular o app já ocupa a tela toda
             regra(

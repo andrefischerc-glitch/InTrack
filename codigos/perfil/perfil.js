@@ -2,7 +2,8 @@
   // Foto e banner vão para o Storage do Supabase (buckets "fotos" e "banners", pasta com o id da pessoa); a tabela guarda
   // só o caminho. Os recordes (salto e ritmo da corrida) ficam na própria tabela perfis.
   // Os vídeos em destaque vêm da tabela testes (escolhidos em Configurações > Testes físicos).
-  // A engrenagem abre o menu das configurações. Números e publicações ainda são exemplo, fixos no HTML.
+  // A engrenagem abre o menu das configurações. As publicações e os comentários ficam no posts.js.
+  // Seguidores e seguindo ainda são exemplo, fixos no HTML.
   const CAMPOS = ["nome", "usuario", "esporte", "modalidade", "cidade", "bio"];
   const COLUNAS = "nome, usuario, esporte, modalidade, cidade, bio, foto, banner, salto_cm, salto_data, corrida_ritmo, corrida_data";
   const MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];

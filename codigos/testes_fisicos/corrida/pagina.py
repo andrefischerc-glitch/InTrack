@@ -11,7 +11,7 @@ TITULO = "Corrida · InTrack"
 DESTINO = "site/testes-fisicos/corrida.html"
 ESTILO = "corrida"  # CSS escrito em estilo.py (nesta pasta), gerado em site/estilos/corrida.css; a base visual vem de salto.css
 SCRIPTS = [  # caminhos em codigos/, copiados para site/scripts/
-    "comum/supabase.js", "comum/protecao.js", "testes_fisicos/corrida/corrida_calculo.js", "testes_fisicos/corrida/corrida.js",
+    "comum/supabase.js", "comum/protecao.js", "comum/publicar.js", "testes_fisicos/corrida/corrida_calculo.js", "testes_fisicos/corrida/corrida.js",
 ]
 
 DICA_LATERAL = (

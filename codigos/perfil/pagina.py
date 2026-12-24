@@ -1,7 +1,9 @@
 """Página de perfil do atleta (site/perfil/perfil.html).
 
 Funciona com o Supabase (perfil.js): foto, banner, nome, @usuario, esporte, modalidade, cidade, bio e os recordes vêm
-da tabela perfis e são editados na janela do lápis. Números e publicações ainda são EXEMPLO, fixos aqui.
+da tabela perfis e são editados na janela do lápis. As publicações vêm da tabela posts (posts.js): por enquanto cada
+pessoa vê só as próprias. Ao tocar numa, abre a janela com a foto ou vídeo, a legenda e os comentários.
+Seguidores e seguindo ainda são EXEMPLO, fixos aqui.
 
 Segue o esquema do cadastro, numa coluna só no meio da tela (como um feed):
   menu              Feed, Testes, Perfil e Publicar (comum/app.py, igual nos testes); no celular, no rodapé.
@@ -18,11 +20,11 @@ from codigos.comum.partes import ESPORTES, OUTRO, SETA
 TITULO = "Perfil · InTrack"
 DESTINO = "site/perfil/perfil.html"
 ESTILO = "perfil"  # CSS escrito em estilo.py (nesta pasta), gerado em site/estilos/perfil.css
-SCRIPTS = ["comum/supabase.js", "perfil/perfil.js"]  # caminhos em codigos/, copiados para site/scripts/
+SCRIPTS = ["comum/supabase.js", "comum/publicar.js", "perfil/perfil.js", "perfil/posts.js"]  # caminhos em codigos/, copiados para site/scripts/
 
-# Números de exemplo. Depois virão das tabelas de posts e seguidores no Supabase.
+# Seguidores e seguindo ainda são exemplo (não há tabela de seguidores). As publicações são contadas pelo posts.js.
 ATLETA = {
-    "publicacoes": "48",
+    "publicacoes": "0",
     "seguidores": "1.204",
     "seguindo": "312",
 }
@@ -78,20 +80,6 @@ ENGRENAGEM = (
     '<circle cx="12" cy="12" r="3"/></svg>'
 )
 
-# Publicações de exemplo. Sem fotos reais, cada quadro mostra um recorte da ilustração da marca.
-# (descrição para leitores de tela, recorte definido no CSS, duração se for vídeo)
-PUBLICACOES = [
-    ("Salto de 54 cm, novo recorde", 1, "0:12"),
-    ("Treino de bloqueio", 2, None),
-    ("Final do estadual", 3, None),
-    ("Pliometria, semana 6", 4, "0:31"),
-    ("Corrida leve de 6 km", 5, None),
-    ("Dia de jogo", 6, None),
-    ("Saque viagem em câmera lenta", 7, "0:08"),
-    ("Pré-temporada", 8, None),
-    ("Primeira vez nos 50 cm", 9, "0:15"),
-]
-
 def pista() -> str:
     """Banner (ou a ilustração, enquanto não há banner) e a engrenagem das configurações.
     Fica escondido (aria-busy) até perfil.js preencher com os dados da pessoa."""
@@ -120,7 +108,7 @@ def apresentacao() -> str:
     # Cada número fica grudado no seu rótulo, para não quebrar a linha entre eles.
     numeros = tag(
         "p",
-        *[tag("span", tag("b", a[chave]) + " " + rotulo) for chave, rotulo in
+        *[tag("span", tag("b", a[chave], id=f"n-{chave}") + " " + rotulo) for chave, rotulo in
           [("publicacoes", "publicações"), ("seguidores", "seguidores"), ("seguindo", "seguindo")]],
         classe="numeros",
     )
@@ -284,28 +272,66 @@ def destaques() -> str:
 
 
 def publicacoes() -> str:
+    """Grade das publicações da pessoa (montada pelo posts.js), com as abas Publicações (todas) e Vídeos."""
     abas = tag(
         "div",
-        tag("button", "Publicações", type="button", role="tab", aria_selected="true"),
-        tag("button", "Vídeos", type="button", role="tab", aria_selected="false"),
+        tag("button", "Publicações", type="button", role="tab", aria_selected="true", data_filtro="todas"),
+        tag("button", "Vídeos", type="button", role="tab", aria_selected="false", data_filtro="videos"),
         classe="abas", role="tablist", aria_label="Publicações do atleta",
     )
-    quadros = [
-        tag(
-            "a",
-            tag("span", duracao, classe="duracao") if duracao else "",
-            href="#", classe=f"quadro recorte-{recorte}", aria_label=("Vídeo: " if duracao else "Foto: ") + texto,
-        )
-        for texto, recorte, duracao in PUBLICACOES
-    ]
-    return tag("section", abas, tag("div", *quadros, classe="grade", role="tabpanel"), classe="publicacoes")
+    vazio = tag(
+        "div",
+        tag("p", tag("strong", "Nenhuma publicação ainda."), id="posts-vazio-titulo"),
+        tag("p", "Use o botão Publicar para postar uma foto, um vídeo ou só um texto.", id="posts-vazio-texto"),
+        tag("button", "Publicar agora", type="button", id="publicar-primeira", classe="secundario"),
+        id="posts-vazio", classe="posts-vazio", hidden=True,
+    )
+    return tag(
+        "section",
+        abas,
+        tag("div", "", id="grade-posts", classe="grade", role="tabpanel", aria_busy="true"),
+        vazio,
+        id="publicacoes", classe="publicacoes",
+    )
+
+
+def ver_post() -> str:
+    """Janela de uma publicação: a foto ou vídeo, a legenda, os comentários e o campo de comentar (posts.js preenche)."""
+    fechar = tag("button", "×", type="button", id="vp-fechar", classe="vp-fechar", aria_label="Fechar")
+    autor = tag(
+        "div",
+        tag("div", tag("img", id="vp-avatar", alt="", hidden=True), tag("span", "", id="vp-iniciais", aria_hidden="true"), classe="avatar vp-avatar"),
+        tag("p", tag("strong", "", id="vp-usuario"), tag("span", "", id="vp-data"), classe="vp-quem"),
+        classe="vp-autor",
+    )
+    comentar = tag(
+        "form",
+        tag("label", "Escreva um comentário", para="comentario", classe="so-leitor"),
+        tag("input", id="comentario", name="comentario", maxlength=500, autocomplete="off", placeholder="Escreva um comentário…", required=True),
+        tag("button", "Enviar", type="submit", classe="vp-enviar"),
+        id="form-comentar", novalidate=True,
+    )
+    lado = tag(
+        "div",
+        tag("div", autor, fechar, classe="vp-topo"),
+        tag("p", "", id="vp-texto", classe="vp-texto"),
+        tag("h3", "Comentários ", tag("span", "", id="vp-n-comentarios"), id="vp-titulo", tabindex="-1"),  # recebe o foco ao abrir
+        tag("ol", "", id="vp-comentarios", classe="vp-comentarios"),
+        tag("p", "Ainda sem comentários. Seja a primeira pessoa a comentar.", id="vp-sem-comentarios", classe="dica", hidden=True),
+        tag("p", "", id="vp-aviso", classe="aviso", role="alert", hidden=True),
+        comentar,
+        tag("button", "Apagar publicação", type="button", id="vp-apagar", classe="texto perigo"),
+        classe="vp-lado",
+    )
+    return tag("dialog", tag("div", "", id="vp-midia", classe="vp-midia"), lado,
+               id="ver-post", classe="ver-post", aria_labelledby="vp-titulo")
 
 
 def gerar() -> str:
     folha = tag("main", apresentacao(), recordes(), destaques(), publicacoes(), classe="folha")
     return documento(
         TITULO,
-        menu("perfil") + "\n" + tag("div", pista(), folha, classe="app") + "\n" + editar(),
+        menu("perfil") + "\n" + tag("div", pista(), folha, classe="app") + "\n" + editar() + "\n" + ver_post(),
         origem="codigos/perfil/pagina.py",
         estilos=[f"../estilos/{ESTILO}.css"],
         scripts=[SUPABASE_CDN] + publicados(SCRIPTS),

@@ -18,7 +18,7 @@ from codigos.feed.estilo import CSS
 TITULO = "Feed · InTrack"
 DESTINO = "site/feed/feed.html"
 ESTILO = "feed"  # CSS escrito em estilo.py (nesta pasta), gerado em site/estilos/feed.css
-SCRIPTS = ["comum/supabase.js", "feed/feed.js"]  # caminhos em codigos/, copiados para site/scripts/
+SCRIPTS = ["comum/supabase.js", "comum/publicar.js", "feed/feed.js"]  # caminhos em codigos/, copiados para site/scripts/
 
 # (âncora, nome da aba, frase de apoio do topo da lista)
 ABAS = [

@@ -10,7 +10,7 @@ from codigos.testes_fisicos.salto.estilo import CSS
 TITULO = "Salto vertical · InTrack"
 DESTINO = "site/testes-fisicos/salto.html"
 ESTILO = "salto"  # CSS escrito em estilo.py (nesta pasta), gerado em site/estilos/salto.css
-SCRIPTS = ["comum/supabase.js", "comum/protecao.js", "testes_fisicos/salto/medidor.js"]  # caminhos em codigos/, copiados para site/scripts/
+SCRIPTS = ["comum/supabase.js", "comum/protecao.js", "comum/publicar.js", "testes_fisicos/salto/medidor.js"]  # caminhos em codigos/, copiados para site/scripts/
 
 
 def camera() -> str:

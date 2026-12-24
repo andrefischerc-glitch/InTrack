@@ -1,0 +1,172 @@
+"""Estilo do feed (CSS escrito em Python).
+
+Mesmo visual do perfil (comum/app.py e docs/guia-de-estilo.html): coluna de 640 px com o menu do app, linhas em vez de
+caixas, argila como acento. As abas ficam grudadas embaixo do menu enquanto a lista rola (como no Twitter).
+Cada publicação: avatar à esquerda (redondo para pessoas, quadrado para clubes) e, à direita, quem publicou, o texto,
+o resultado do teste (se houver), a foto ou vídeo e as ações. No celular, a foto ou vídeo ocupa a largura da tela.
+"""
+from codigos.comum.app import CELULAR, base
+from codigos.comum.estilo import css, media, regra
+from codigos.comum.recortes import recortes
+
+ROTULO = "700 .74rem/1 var(--titulo)"  # rótulo do guia: condensado, maiúsculas, espaçado
+MENU = "62px"  # altura do menu do computador: as abas grudam logo abaixo dele
+
+CSS = css(
+    *base("640px"),
+    regra(".folha", padding="0 24px 56px"),
+    # ---------- Topo: título e abas, grudados embaixo do menu ----------
+    regra(".topo", position="sticky", top=MENU, z_index="5", background="var(--papel)", padding_top="24px"),
+    regra("h1", margin="0", font="700 2.6rem/1 var(--titulo)", text_transform="uppercase", letter_spacing=".01em"),
+    regra(".abas", display="flex", gap="28px", margin_top="16px", border_bottom="2px solid var(--linha)", overflow_x="auto", scrollbar_width="none"),
+    regra(
+        ".abas a",
+        flex="none",
+        padding="12px 0 10px",
+        margin_bottom="-2px",
+        border_bottom="2px solid transparent",
+        color="var(--suave)",
+        text_decoration="none",
+        font="700 .85rem/1 var(--titulo)",
+        letter_spacing=".2em",
+        text_transform="uppercase",
+        white_space="nowrap",
+    ),
+    regra(".abas a:hover", color="var(--tinta)"),
+    regra(".abas a[aria-current]", color="var(--tinta)", border_color="var(--argila)"),
+    regra(".apoio", margin="16px 0 0", color="var(--suave)", font_size=".92rem"),
+    # ---------- Publicação ----------
+    regra(
+        ".post",
+        display="grid",
+        grid_template_columns="48px 1fr",
+        column_gap="14px",
+        padding="20px 0",
+        border_bottom="2px solid var(--linha)",
+    ),
+    regra(".post > :not(header)", grid_column="2"),
+    regra(".post header", display="contents"),  # avatar na 1ª coluna; nome e botão Seguir na 2ª
+    regra(
+        ".avatar",
+        grid_row="1 / span 2",
+        width="48px",
+        height="48px",
+        border_radius="50%",
+        background="var(--linha)",
+        display="grid",
+        place_items="center",
+        font="700 1.1rem/1 var(--titulo)",
+    ),
+    regra(".avatar.treinador", background="var(--tinta)", color="var(--papel)"),
+    regra(".avatar.clube", border_radius="0", background="var(--argila)", color="#fff"),
+    regra(".autor", grid_column="2", grid_row="1", min_width="0", display="flex", flex_direction="column"),
+    regra(".post:has(.seguir) .autor", padding_right="104px"),  # espaço para o botão Seguir, que fica na mesma linha
+    regra(".quem", margin="0", display="flex", align_items="center", gap="8px", flex_wrap="wrap"),
+    regra(".quem strong", font_weight="700"),
+    regra(
+        ".tipo",
+        padding="3px 6px 2px",
+        border="2px solid var(--argila)",
+        color="var(--argila)",
+        font="700 .66rem/1 var(--titulo)",
+        letter_spacing=".16em",
+        text_transform="uppercase",
+    ),
+    regra(".detalhe", margin="2px 0 0", color="var(--suave)", font_size=".88rem", overflow="hidden", text_overflow="ellipsis", white_space="nowrap"),
+    regra(
+        ".seguir",
+        grid_column="2",
+        grid_row="1",
+        justify_self="end",
+        align_self="start",
+        min_height="34px",
+        padding="0 14px",
+        border="2px solid var(--tinta)",
+        background="var(--tinta)",
+        color="var(--papel)",
+        cursor="pointer",
+        font="700 .78rem/1 var(--titulo)",
+        letter_spacing=".14em",
+        text_transform="uppercase",
+        transition="background .15s, color .15s",
+    ),
+    regra(".seguir:hover", background="var(--argila)", border_color="var(--argila)"),
+    regra(".seguir[aria-pressed=true]", background="transparent", color="var(--tinta)"),
+    regra(".seguir[aria-pressed=true]:hover", background="transparent", color="var(--argila)", border_color="var(--argila)"),
+    regra(".texto", margin="10px 0 0"),
+    # Resultado de um teste do InTrack: um placar com linha forte em cima, como nos recordes do perfil
+    regra(".resultado", margin_top="14px", padding="12px 0 14px", border_top="2px solid var(--tinta)", border_bottom="2px solid var(--linha)"),
+    regra(".rotulo", margin="0", font=ROTULO, letter_spacing=".2em", text_transform="uppercase", color="var(--suave)"),
+    regra(".marca", margin="6px 0 0"),
+    regra(".marca strong", font="700 2.8rem/1 var(--titulo)", font_variant_numeric="tabular-nums"),
+    regra(".marca small", margin_left="4px", font_size="1rem", font_weight="700", color="var(--argila)"),
+    regra(".evolucao", margin="6px 0 0", color="var(--verde)", font_weight="600", font_size=".9rem"),
+    # Foto ou vídeo (por enquanto, um recorte da ilustração)
+    regra(
+        ".midia",
+        position="relative",
+        margin_top="14px",
+        aspect_ratio="1",
+        background_color="var(--pista)",
+        background_image="url(\"../imagens/cena.png\")",
+        background_repeat="no-repeat",
+    ),
+    *recortes(),
+    regra(
+        ".duracao",
+        position="absolute",
+        left="12px",
+        bottom="12px",
+        padding="5px 8px 4px",
+        background="var(--tinta)",
+        color="#fff",
+        font=ROTULO,
+        letter_spacing=".12em",
+    ),
+    # Ações: curtir, comentar, compartilhar e, no fim da linha, salvar
+    regra(".acoes", display="flex", align_items="center", gap="22px", margin="12px 0 -8px -8px"),
+    regra(
+        ".acoes button",
+        display="inline-flex",
+        align_items="center",
+        gap="6px",
+        min_height="40px",
+        padding="0 8px",
+        border="0",
+        background="none",
+        color="var(--suave)",
+        cursor="pointer",
+        font="600 .9rem/1 var(--texto)",
+        transition="color .15s",
+    ),
+    regra(".acoes svg", width="22px", height="22px", flex="none", transition="transform .15s"),
+    regra(".acoes button:hover", color="var(--tinta)"),
+    regra(".acoes .salvar", margin_left="auto"),
+    regra(".curtir[aria-pressed=true]", color="var(--argila)"),
+    regra(".curtir[aria-pressed=true] svg", fill="currentColor"),
+    regra(".salvar[aria-pressed=true]", color="var(--tinta)"),
+    regra(".salvar[aria-pressed=true] svg", fill="currentColor"),
+    regra(".acoes button:active svg", transform="scale(.85)"),
+    regra("button:focus-visible, a:focus-visible", outline="3px solid var(--verde)", outline_offset="3px"),
+    media(
+        CELULAR,
+        # No celular o menu vai para o rodapé: as abas grudam no topo da tela.
+        regra(".folha", padding="0 20px 32px"),
+        regra(".topo", top="0", padding_top="18px"),
+        regra("h1", font="700 2rem/1.1 var(--texto)", text_transform="none", letter_spacing="0"),
+        regra(".abas", gap="22px", margin="12px -20px 0", padding="0 20px"),
+        regra(".abas a", font="600 .95rem/1.2 var(--texto)", letter_spacing="0", text_transform="none"),
+        regra(".post", grid_template_columns="44px 1fr", column_gap="12px"),
+        regra(".avatar", width="44px", height="44px", font="700 1rem/1 var(--texto)"),
+        regra(".avatar.clube", border_radius="12px"),
+        regra(".tipo, .seguir, .rotulo, .duracao", font_family="var(--texto)", letter_spacing="0", text_transform="none"),
+        regra(".tipo", font_size=".72rem", border_radius="6px"),
+        regra(".seguir", border_radius="10px", font_size=".85rem"),
+        regra(".rotulo", font_size=".85rem", font_weight="600"),
+        regra(".marca strong", font="700 2.2rem/1 var(--texto)"),
+        # Foto ou vídeo de ponta a ponta da tela
+        regra(".midia", grid_column="1 / -1 !important", margin="14px -20px 0", aspect_ratio="4 / 5"),
+        regra(".duracao", border_radius="6px"),
+    ),
+    media("(prefers-reduced-motion: reduce)", regra("*", transition="none !important")),
+)

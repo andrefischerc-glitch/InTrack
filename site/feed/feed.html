@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Arquivo gerado por build.py a partir de codigos/feed/pagina.py. Não edite aqui: altere o código em codigos/ e rode build.py. -->
+<title>Feed · InTrack</title>
+<link rel="stylesheet" href="../estilos/feed.css?v=5718f3a5">
+</head>
+<body>
+<nav class="menu" aria-label="Principal">
+  <a href="../feed/feed.html" aria-current="page">Feed</a>
+  <a href="../testes-fisicos/salto.html">Testes</a>
+  <a href="../perfil/perfil.html">Perfil</a>
+  <button type="button" id="publicar" class="publicar" title="Publicar foto ou vídeo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Publicar</button>
+</nav>
+<div class="app">
+  <main class="folha">
+    <div class="topo">
+      <h1>Feed</h1>
+      <nav class="abas" aria-label="Tipo de publicação">
+        <a href="#seguindo" data-aba="seguindo">Seguindo</a>
+        <a href="#treinadores" data-aba="treinadores">Treinadores</a>
+        <a href="#clubes" data-aba="clubes">Clubes</a>
+        <a href="#em-alta" data-aba="em-alta">Em alta</a>
+      </nav>
+    </div>
+    <section id="lista-seguindo" class="lista" aria-label="Seguindo">
+      <p class="apoio">Publicações de quem você segue.</p>
+      <article class="post">
+        <header>
+          <div class="avatar atleta" aria-hidden="true">BT</div>
+          <div class="autor">
+            <p class="quem"><strong>Bia Tavares</strong></p>
+            <p class="detalhe">@biatavares · Vôlei · 2 h</p>
+          </div>
+          
+        </header>
+        <p class="texto">Recorde no teste de salto! Seis meses de pliometria duas vezes por semana.</p>
+        <div class="resultado">
+          <p class="rotulo">Salto vertical · teste InTrack</p>
+          <p class="marca"><strong>58</strong><small>cm</small></p>
+          <p class="evolucao">+4 cm desde outubro</p>
+        </div>
+        <div class="acoes">
+          <button type="button" class="curtir" aria-pressed="false" aria-label="Curtir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg><span data-n="214">214</span></button>
+          <button type="button" aria-label="Comentários"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/></svg><span>31</span></button>
+          <button type="button" aria-label="Compartilhar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button>
+          <button type="button" class="salvar" aria-pressed="false" aria-label="Salvar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+        </div>
+      </article>
+      <article class="post">
+        <header>
+          <div class="avatar atleta" aria-hidden="true">LP</div>
+          <div class="autor">
+            <p class="quem"><strong>Lucas Prado</strong></p>
+            <p class="detalhe">@lucasprado · Atletismo · 100 m rasos · 5 h</p>
+          </div>
+          
+        </header>
+        <p class="texto">Treino de saída de bloco. Ainda perco tempo nos primeiros 10 m: aceito dicas.</p>
+        <div class="midia recorte-3" role="img" aria-label="Vídeo de Lucas Prado"><span class="duracao">0:14</span></div>
+        <div class="acoes">
+          <button type="button" class="curtir" aria-pressed="false" aria-label="Curtir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg><span data-n="96">96</span></button>
+          <button type="button" aria-label="Comentários"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/></svg><span>18</span></button>
+          <button type="button" aria-label="Compartilhar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button>
+          <button type="button" class="salvar" aria-pressed="false" aria-label="Salvar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+        </div>
+      </article>
+      <article class="post">
+        <header>
+          <div class="avatar atleta" aria-hidden="true">RN</div>
+          <div class="autor">
+            <p class="quem"><strong>Rafa Nunes</strong></p>
+            <p class="detalhe">@rafanunes · Corrida de rua · 1 d</p>
+          </div>
+          
+        </header>
+        <p class="texto">Longão de domingo: 16 km, terminando mais rápido do que comecei.</p>
+        <div class="resultado">
+          <p class="rotulo">Ritmo na corrida · teste InTrack</p>
+          <p class="marca"><strong>4:31</strong><small>/km</small></p>
+          <p class="evolucao">−9 s/km no mês</p>
+        </div>
+        <div class="acoes">
+          <button type="button" class="curtir" aria-pressed="false" aria-label="Curtir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg><span data-n="152">152</span></button>
+          <button type="button" aria-label="Comentários"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/></svg><span>12</span></button>
+          <button type="button" aria-label="Compartilhar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button>
+          <button type="button" class="salvar" aria-pressed="false" aria-label="Salvar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+        </div>
+      </article>
+      <article class="post">
+        <header>
+          <div class="avatar atleta" aria-hidden="true">JC</div>
+          <div class="autor">
+            <p class="quem"><strong>Júlia Castro</strong></p>
+            <p class="detalhe">@ju.castro · Basquete · 2 d</p>
+          </div>
+          
+        </header>
+        <p class="texto">Treino de arremesso depois da aula. 50 bolas por dia até o estadual.</p>
+        <div class="midia recorte-9" role="img" aria-label="Foto de Júlia Castro"></div>
+        <div class="acoes">
+          <button type="button" class="curtir" aria-pressed="false" aria-label="Curtir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg><span data-n="88">88</span></button>
+          <button type="button" aria-label="Comentários"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/></svg><span>7</span></button>
+          <button type="button" aria-label="Compartilhar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button>
+          <button type="button" class="salvar" aria-pressed="false" aria-label="Salvar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+        </div>
+      </article>
+    </section>
+    <section id="lista-treinadores" class="lista" aria-label="Treinadores" hidden>
+      <p class="apoio">Treinos e dicas de treinadores e preparadores físicos.</p>
+      <article class="post">
+        <header>
+          <div class="avatar treinador" aria-hidden="true">CM</div>
+          <div class="autor">
+            <p class="quem"><strong>Carla Menezes</strong><span class="tipo">Treinadora</span></p>
+            <p class="detalhe">@carla.prep · Preparadora física · 3 h</p>
+          </div>
+          <button type="button" class="seguir" aria-pressed="false" aria-label="Seguir Carla Menezes">Seguir</button>
+        </header>
+        <p class="texto">Três exercícios para ganhar impulsão: agachamento com salto, salto na caixa e saltos laterais. 3 séries de 6, com descanso completo entre elas.</p>
+        <div class="midia recorte-1" role="img" aria-label="Vídeo de Carla Menezes"><span class="duracao">0:45</span></div>
+        <div class="acoes">
+          <button type="button" class="curtir" aria-pressed="false" aria-label="Curtir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg><span data-n="1320">1,3 mil</span></button>
+          <button type="button" aria-label="Comentários"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/></svg><span>87</span></button>
+          <button type="button" aria-label="Compartilhar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button>
+          <button type="button" class="salvar" aria-pressed="false" aria-label="Salvar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+        </div>
+      </article>
+      <article class="post">
+        <header>
+          <div class="avatar treinador" aria-hidden="true">DR</div>
+          <div class="autor">
+            <p class="quem"><strong>Diego Ramos</strong><span class="tipo">Treinador</span></p>
+            <p class="detalhe">@treinador.diego · Treinador de corrida · 8 h</p>
+          </div>
+          <button type="button" class="seguir" aria-pressed="true" aria-label="Seguir Diego Ramos">Seguindo</button>
+        </header>
+        <p class="texto">Ritmo de prova se treina antes da prova: uma vez por semana, faça 3 blocos de 2 km no ritmo que você quer correr no dia.</p>
+        <div class="acoes">
+          <button type="button" class="curtir" aria-pressed="false" aria-label="Curtir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg><span data-n="640">640</span></button>
+          <button type="button" aria-label="Comentários"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/></svg><span>42</span></button>
+          <button type="button" aria-label="Compartilhar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button>
+          <button type="button" class="salvar" aria-pressed="false" aria-label="Salvar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+        </div>
+      </article>
+      <article class="post">
+        <header>
+          <div class="avatar treinador" aria-hidden="true">RL</div>
+          <div class="autor">
+            <p class="quem"><strong>Renata Lima</strong><span class="tipo">Treinadora</span></p>
+            <p class="detalhe">@renata.volei · Técnica de vôlei · 1 d</p>
+          </div>
+          <button type="button" class="seguir" aria-pressed="false" aria-label="Seguir Renata Lima">Seguir</button>
+        </header>
+        <p class="texto">O bloqueio começa no deslocamento, não no salto. Olhe o levantador, depois a bola, depois o atacante.</p>
+        <div class="midia recorte-7" role="img" aria-label="Vídeo de Renata Lima"><span class="duracao">0:22</span></div>
+        <div class="acoes">
+          <button type="button" class="curtir" aria-pressed="false" aria-label="Curtir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg><span data-n="905">905</span></button>
+          <button type="button" aria-label="Comentários"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/></svg><span>56</span></button>
+          <button type="button" aria-label="Compartilhar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button>
+          <button type="button" class="salvar" aria-pressed="false" aria-label="Salvar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+        </div>
+      </article>
+    </section>
+    <section id="lista-clubes" class="lista" aria-label="Clubes" hidden>
+      <p class="apoio">Seletivas, peneiras e notícias de clubes e equipes.</p>
+      <article class="post">
+        <header>
+          <div class="avatar clube" aria-hidden="true">AA</div>
+          <div class="autor">
+            <p class="quem"><strong>Associação Pista Alta</strong><span class="tipo">Clube</span></p>
+            <p class="detalhe">@pistaalta · Atletismo · 4 h</p>
+          </div>
+          <button type="button" class="seguir" aria-pressed="true" aria-label="Seguir Associação Pista Alta">Seguindo</button>
+        </header>
+        <p class="texto">Seletiva para a equipe sub-18 no dia 15 de janeiro. Leve o resultado do seu teste de salto do InTrack.</p>
+        <div class="midia recorte-6" role="img" aria-label="Foto de Associação Pista Alta"></div>
+        <div class="acoes">
+          <button type="button" class="curtir" aria-pressed="false" aria-label="Curtir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg><span data-n="410">410</span></button>
+          <button type="button" aria-label="Comentários"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/></svg><span>64</span></button>
+          <button type="button" aria-label="Compartilhar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button>
+          <button type="button" class="salvar" aria-pressed="false" aria-label="Salvar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+        </div>
+      </article>
+      <article class="post">
+        <header>
+          <div class="avatar clube" aria-hidden="true">VV</div>
+          <div class="autor">
+            <p class="quem"><strong>Vôlei Serra Verde</strong><span class="tipo">Clube</span></p>
+            <p class="detalhe">@voleiserraverde · Vôlei · 1 d</p>
+          </div>
+          <button type="button" class="seguir" aria-pressed="false" aria-label="Seguir Vôlei Serra Verde">Seguir</button>
+        </header>
+        <p class="texto">Peneira aberta para meninas de 13 a 17 anos. Procuramos centrais e ponteiras.</p>
+        <div class="midia recorte-2" role="img" aria-label="Foto de Vôlei Serra Verde"></div>
+        <div class="acoes">
+          <button type="button" class="curtir" aria-pressed="false" aria-label="Curtir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg><span data-n="287">287</span></button>
+          <button type="button" aria-label="Comentários"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/></svg><span>40</span></button>
+          <button type="button" aria-label="Compartilhar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button>
+          <button type="button" class="salvar" aria-pressed="false" aria-label="Salvar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+        </div>
+      </article>
+      <article class="post">
+        <header>
+          <div class="avatar clube" aria-hidden="true">MN</div>
+          <div class="autor">
+            <p class="quem"><strong>Maré Azul Natação</strong><span class="tipo">Clube</span></p>
+            <p class="detalhe">@mareazul · Natação · 3 d</p>
+          </div>
+          <button type="button" class="seguir" aria-pressed="false" aria-label="Seguir Maré Azul Natação">Seguir</button>
+        </header>
+        <p class="texto">Parabéns à equipe pelas 12 medalhas no regional! Próxima parada: o estadual de verão.</p>
+        <div class="acoes">
+          <button type="button" class="curtir" aria-pressed="false" aria-label="Curtir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg><span data-n="530">530</span></button>
+          <button type="button" aria-label="Comentários"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/></svg><span>29</span></button>
+          <button type="button" aria-label="Compartilhar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button>
+          <button type="button" class="salvar" aria-pressed="false" aria-label="Salvar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+        </div>
+      </article>
+    </section>
+    <section id="lista-em-alta" class="lista" aria-label="Em alta" hidden>
+      <p class="apoio">O que mais está sendo curtido no InTrack hoje.</p>
+      <article class="post">
+        <header>
+          <div class="avatar treinador" aria-hidden="true">CM</div>
+          <div class="autor">
+            <p class="quem"><strong>Carla Menezes</strong><span class="tipo">Treinadora</span></p>
+            <p class="detalhe">@carla.prep · Preparadora física · 3 h</p>
+          </div>
+          <button type="button" class="seguir" aria-pressed="false" aria-label="Seguir Carla Menezes">Seguir</button>
+        </header>
+        <p class="texto">Três exercícios para ganhar impulsão: agachamento com salto, salto na caixa e saltos laterais.</p>
+        <div class="midia recorte-1" role="img" aria-label="Vídeo de Carla Menezes"><span class="duracao">0:45</span></div>
+        <div class="acoes">
+          <button type="button" class="curtir" aria-pressed="false" aria-label="Curtir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg><span data-n="1320">1,3 mil</span></button>
+          <button type="button" aria-label="Comentários"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/></svg><span>87</span></button>
+          <button type="button" aria-label="Compartilhar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button>
+          <button type="button" class="salvar" aria-pressed="false" aria-label="Salvar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+        </div>
+      </article>
+      <article class="post">
+        <header>
+          <div class="avatar atleta" aria-hidden="true">TA</div>
+          <div class="autor">
+            <p class="quem"><strong>Thiago Alves</strong></p>
+            <p class="detalhe">@thiagoalves · Futebol · 6 h</p>
+          </div>
+          <button type="button" class="seguir" aria-pressed="false" aria-label="Seguir Thiago Alves">Seguir</button>
+        </header>
+        <p class="texto">Primeira vez passando dos 60 cm. O treinador do sub-20 já pediu o vídeo.</p>
+        <div class="resultado">
+          <p class="rotulo">Salto vertical · teste InTrack</p>
+          <p class="marca"><strong>61,5</strong><small>cm</small></p>
+          <p class="evolucao">Top 5% do futebol sub-20</p>
+        </div>
+        <div class="midia recorte-8" role="img" aria-label="Vídeo de Thiago Alves"><span class="duracao">0:09</span></div>
+        <div class="acoes">
+          <button type="button" class="curtir" aria-pressed="false" aria-label="Curtir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg><span data-n="980">980</span></button>
+          <button type="button" aria-label="Comentários"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/></svg><span>112</span></button>
+          <button type="button" aria-label="Compartilhar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button>
+          <button type="button" class="salvar" aria-pressed="false" aria-label="Salvar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+        </div>
+      </article>
+      <article class="post">
+        <header>
+          <div class="avatar clube" aria-hidden="true">VV</div>
+          <div class="autor">
+            <p class="quem"><strong>Vôlei Serra Verde</strong><span class="tipo">Clube</span></p>
+            <p class="detalhe">@voleiserraverde · Vôlei · 1 d</p>
+          </div>
+          <button type="button" class="seguir" aria-pressed="false" aria-label="Seguir Vôlei Serra Verde">Seguir</button>
+        </header>
+        <p class="texto">Peneira aberta para meninas de 13 a 17 anos. Procuramos centrais e ponteiras.</p>
+        <div class="midia recorte-2" role="img" aria-label="Foto de Vôlei Serra Verde"></div>
+        <div class="acoes">
+          <button type="button" class="curtir" aria-pressed="false" aria-label="Curtir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg><span data-n="287">287</span></button>
+          <button type="button" aria-label="Comentários"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/></svg><span>40</span></button>
+          <button type="button" aria-label="Compartilhar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button>
+          <button type="button" class="salvar" aria-pressed="false" aria-label="Salvar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+        </div>
+      </article>
+    </section>
+  </main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../scripts/supabase.js?v=cb3b57fd"></script>
+<script src="../scripts/feed.js?v=a5955ab4"></script>
+</body>
+</html>

@@ -29,7 +29,7 @@ CELULAR = "(max-width: 820px)"
 
 # (chave, texto, endereço)
 ITENS = [
-    ("feed", "Feed", "#"),
+    ("feed", "Feed", "../feed/feed.html"),
     ("testes", "Testes", "../testes-fisicos/salto.html"),
     ("perfil", "Perfil", "../perfil/perfil.html"),
 ]

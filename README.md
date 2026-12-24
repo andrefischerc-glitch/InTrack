@@ -29,6 +29,7 @@ InTrack/
 │   │   ├── cadastro/               pagina.py e cadastro.js
 │   │   └── login/                  pagina.py e login.js
 │   ├── perfil/                     pagina.py, estilo.py e perfil.js (carrega, edita o perfil e troca o banner)
+│   ├── feed/                       pagina.py, estilo.py e feed.js (abas Seguindo, Treinadores, Clubes, Em alta; posts de exemplo)
 │   ├── configuracoes/              pagina.py, estilo.py e configuracoes.js (dados pessoais, contato, vídeos dos testes, senha; abre pelo menu da engrenagem)
 │   └── testes_fisicos/             abas.py (abas Salto / Corrida) e uma pasta por teste
 │       ├── salto/                  pagina.py, estilo.py e medidor.js (cálculo, câmera e MediaPipe)
@@ -42,6 +43,7 @@ InTrack/
 ├── site/                           GERADO: o que o GitHub Pages publica
 │   ├── conta/                      cadastro.html e login.html
 │   ├── perfil/                     perfil.html
+│   ├── feed/                       feed.html
 │   ├── configuracoes/              configuracoes.html
 │   ├── testes-fisicos/             salto.html e corrida.html
 │   ├── estilos/                    um .css por tela
@@ -107,7 +109,7 @@ O site é publicado pelo GitHub Pages a partir da branch `main`, pasta raiz. Os 
 - O perfil (nome, @usuario único, esporte, nascimento) fica na tabela `perfis`, criada por `supabase/schema.sql`
   (rode uma vez em *SQL Editor*). As regras RLS fazem cada pessoa ver só o próprio perfil.
 - `codigos/comum/supabase.js` guarda a URL e a chave *publishable* (públicas). **Nunca** coloque a chave `secret`/`service_role` nem a senha do banco no código.
-- Páginas: `site/conta/cadastro.html`, `site/conta/login.html`, `site/perfil/perfil.html`, `site/configuracoes/configuracoes.html` e os testes físicos em `site/testes-fisicos/` (protegidos: sem login voltam para o login, e depois de entrar voltam para a página de onde vieram).
+- Páginas: `site/conta/cadastro.html`, `site/conta/login.html`, `site/feed/feed.html`, `site/perfil/perfil.html`, `site/configuracoes/configuracoes.html` e os testes físicos em `site/testes-fisicos/` (protegidos: sem login voltam para o login, e depois de entrar voltam para a página de onde vieram).
 - Perfil: nome, @usuario, esporte, modalidade, cidade e bio são editados em **Editar perfil**. O banner vai para o Storage (bucket `banners`, uma pasta por pessoa), reduzido no navegador para no máximo 1500 × 750 antes de enviar. As colunas e o bucket estão no fim de `supabase/schema.sql`. Números, recordes e publicações do perfil ainda são exemplo.
 - Vídeos dos testes físicos: tabela `testes` e bucket **privado** `testes` (uma pasta por pessoa; o site mostra os vídeos por link temporário). Em **Configurações > Testes físicos** cada vídeo fica privado ou público, e até 3 públicos ficam em destaque no perfil (o limite é conferido no banco).
 

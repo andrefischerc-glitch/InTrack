@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Arquivo gerado por build.py a partir de codigos/perfil/pagina.py. Não edite aqui: altere o código em codigos/ e rode build.py. -->
 <title>Perfil · InTrack</title>
-<link rel="stylesheet" href="../estilos/perfil.css?v=4bce8ee5">
+<link rel="stylesheet" href="../estilos/perfil.css?v=a035d19f">
 </head>
 <body>
 <nav class="menu" aria-label="Principal">
@@ -17,7 +17,16 @@
 <div class="app">
   <aside class="pista" aria-busy="true">
     <img id="banner" class="arte" src="../imagens/cena.png" alt="">
-    <a href="../configuracoes/configuracoes.html" class="icone engrenagem" aria-label="Configurações" title="Configurações"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></a>
+    <div class="config">
+      <button type="button" id="abrir-config" class="icone engrenagem" aria-label="Configurações" title="Configurações" aria-expanded="false" aria-controls="menu-config"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
+      <nav id="menu-config" class="menu-config" aria-label="Configurações" hidden>
+        <p class="menu-config-titulo">Configurações</p>
+        <a href="../configuracoes/configuracoes.html#dados"><strong>Dados pessoais</strong><small>Nascimento, altura e peso</small></a>
+        <a href="../configuracoes/configuracoes.html#contato"><strong>Contato</strong><small>E-mail e telefone</small></a>
+        <a href="../configuracoes/configuracoes.html#testes"><strong>Testes físicos</strong><small>Vídeos, quem vê e destaques</small></a>
+        <a href="../configuracoes/configuracoes.html#conta"><strong>Conta</strong><small>Senha e sair</small></a>
+      </nav>
+    </div>
   </aside>
   <main class="folha">
     <header class="apresentacao" aria-busy="true">
@@ -69,6 +78,10 @@
         </tbody>
       </table>
       <p class="apoio"><a href="../testes-fisicos/salto.html">Fazer um teste</a></p>
+    </section>
+    <section class="destaques" aria-labelledby="destaques" hidden>
+      <h2 id="destaques">Destaques</h2>
+      <div id="lista-destaques" class="destaques-grade"></div>
     </section>
     <section class="publicacoes">
       <div class="abas" role="tablist" aria-label="Publicações do atleta">
@@ -214,6 +227,6 @@
 </dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../scripts/supabase.js?v=cb3b57fd"></script>
-<script src="../scripts/perfil.js?v=255daf19"></script>
+<script src="../scripts/perfil.js?v=a3cff4fc"></script>
 </body>
 </html>

@@ -51,6 +51,20 @@ $("vista").addEventListener("change", () => { guardarOpcoes(); mostrarDica(); })
 $("altura").addEventListener("change", guardarOpcoes);
 mostrarDica();
 
+// Altura salva em Configurações > Dados pessoais (tabela perfis): vale mais que a guardada no aparelho, para o teste já
+// abrir com ela. Se a pessoa mexer no campo antes de o perfil chegar, fica o que ela escreveu.
+let alturaMexida = false;
+$("altura").addEventListener("input", () => { alturaMexida = true; $("altura-origem").hidden = true; });
+sb.auth.getSession().then(async ({ data }) => {
+  if (!data.session) return;
+  const r = await sb.from("perfis").select("altura_cm").eq("id", data.session.user.id).single();
+  const cm = r.data?.altura_cm;
+  if (alturaMexida || !(cm >= 120 && cm <= 220)) return; // sem altura salva, ou fora do que o cálculo aceita
+  $("altura").value = cm;
+  $("altura-origem").hidden = false;
+  guardarOpcoes();
+}).catch(() => {});
+
 // ---------- MediaPipe ----------
 let mediapipe; // promessa única: o modelo só é carregado uma vez
 function carregarMediapipe() {

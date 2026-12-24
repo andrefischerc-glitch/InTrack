@@ -5,12 +5,13 @@ da tabela perfis e são editados na janela do lápis. Números e publicações a
 
 Segue o esquema do cadastro, numa coluna só no meio da tela (como um feed):
   menu              Feed, Testes, Perfil e Publicar (comum/app.py, igual nos testes); no celular, no rodapé.
-  pista             o banner, da largura da coluna. Sem banner, aparece a ilustração da marca.
+  pista             o banner, da largura da coluna (sem banner, a ilustração da marca), e a engrenagem, que abre o
+                    menu das configurações (Dados pessoais, Contato, Testes físicos, Conta).
   folha (papel)     foto de perfil e lápis (editar), @usuario com o nome embaixo (pequeno), números, recordes dos
-                    testes e as publicações. No celular ela sobe sobre o banner, com os cantos de cima arredondados.
+                    testes, os vídeos em destaque (escolhidos em Configurações > Testes físicos) e as publicações. No celular ela sobe sobre o banner, com os cantos de cima arredondados.
 """
 from codigos.perfil.estilo import CSS
-from codigos.comum.app import menu
+from codigos.comum.app import CONFIGURACOES, menu
 from codigos.comum.montar import SUPABASE_CDN, documento, publicados, tag
 from codigos.comum.partes import ESPORTES, OUTRO, SETA
 
@@ -92,11 +93,26 @@ PUBLICACOES = [
 ]
 
 def pista() -> str:
-    """Banner (ou a ilustração, enquanto não há banner) e o nome no lugar do slogan: primeiro nome em branco, sobrenome em tinta.
+    """Banner (ou a ilustração, enquanto não há banner) e a engrenagem das configurações.
     Fica escondido (aria-busy) até perfil.js preencher com os dados da pessoa."""
     foto = tag("img", id="banner", classe="arte", src="../imagens/cena.png", alt="")
-    config = tag("a", ENGRENAGEM, href="../configuracoes/configuracoes.html", classe="icone engrenagem", aria_label="Configurações", title="Configurações")
-    return tag("aside", foto, config, classe="pista", aria_busy="true")
+    return tag("aside", foto, configuracoes(), classe="pista", aria_busy="true")
+
+
+def configuracoes() -> str:
+    """Engrenagem do canto de cima: abre um menu (como um hambúrguer) com as seções das configurações.
+    Cada item leva a configuracoes.html já na seção escolhida. Abrir e fechar fica no perfil.js."""
+    botao = tag(
+        "button", ENGRENAGEM, type="button", id="abrir-config", classe="icone engrenagem",
+        aria_label="Configurações", title="Configurações", aria_expanded="false", aria_controls="menu-config",
+    )
+    itens = [
+        tag("a", tag("strong", nome) + tag("small", apoio), href=f"../configuracoes/configuracoes.html#{chave}")
+        for chave, nome, apoio in CONFIGURACOES
+    ]
+    lista = tag("nav", tag("p", "Configurações", classe="menu-config-titulo"), *itens,
+                id="menu-config", classe="menu-config", aria_label="Configurações", hidden=True)
+    return tag("div", botao, lista, classe="config")
 
 
 def apresentacao() -> str:
@@ -257,6 +273,16 @@ def recordes() -> str:
     )
 
 
+def destaques() -> str:
+    """Até 3 vídeos de testes que a pessoa marcou como destaque (tabela testes). Some quando não há nenhum."""
+    return tag(
+        "section",
+        tag("h2", "Destaques", id="destaques"),
+        tag("div", "", id="lista-destaques", classe="destaques-grade"),
+        classe="destaques", aria_labelledby="destaques", hidden=True,
+    )
+
+
 def publicacoes() -> str:
     abas = tag(
         "div",
@@ -276,7 +302,7 @@ def publicacoes() -> str:
 
 
 def gerar() -> str:
-    folha = tag("main", apresentacao(), recordes(), publicacoes(), classe="folha")
+    folha = tag("main", apresentacao(), recordes(), destaques(), publicacoes(), classe="folha")
     return documento(
         TITULO,
         menu("perfil") + "\n" + tag("div", pista(), folha, classe="app") + "\n" + editar(),

@@ -1,13 +1,14 @@
-"""Configurações da conta (site/configuracoes/configuracoes.html), aberta pela engrenagem do perfil.
+"""Configurações da conta (site/configuracoes/configuracoes.html), aberta pelo menu da engrenagem do perfil.
 
-Só o que é pessoal, o que não aparece no perfil (o público é editado no lápis do perfil):
+Só o que é pessoal, o que não aparece no perfil (o público é editado no lápis do perfil). Uma seção por vez, escolhida
+nas abas ou no menu da engrenagem (configuracoes.html#dados, #contato, #testes, #conta; lista em comum/app.py):
   Dados pessoais   nascimento, altura e peso (altura e peso servem para os testes físicos)
   Contato          e-mail da conta e telefone
-  Testes físicos   onde ficarão os vídeos dos testes (ainda não são salvos: por enquanto, só o aviso)
+  Testes físicos   os vídeos dos testes: quem vê cada um (público ou privado) e quais ficam em destaque no perfil
   Conta            trocar a senha e sair
-O funcionamento fica em configuracoes.js; os dados, na tabela perfis (colunas em supabase/schema.sql).
+O funcionamento fica em configuracoes.js; os dados, nas tabelas perfis e testes (supabase/schema.sql).
 """
-from codigos.comum.app import menu
+from codigos.comum.app import CONFIGURACOES, menu
 from codigos.comum.montar import SUPABASE_CDN, documento, publicados, tag
 from codigos.comum.partes import SETA
 from codigos.configuracoes.estilo import CSS
@@ -37,20 +38,35 @@ def mensagem(id: str) -> str:
 
 
 def topo() -> str:
+    abas = tag(
+        "nav",
+        *[tag("a", nome, href=f"#{chave}", data_secao=chave) for chave, nome, _ in CONFIGURACOES],
+        classe="abas", aria_label="Seções das configurações",
+    )
     return tag(
         "div",
         tag("a", VOLTAR + "Perfil", href="../perfil/perfil.html", classe="voltar"),
         tag("h1", "Configurações"),
         tag("p", "Só você vê o que está aqui. Foto, nome, bio e recordes são editados no lápis do perfil.", classe="apoio"),
+        abas,
         classe="topo",
     )
 
 
+def secao(chave: str, *conteudo: str) -> str:
+    """Uma seção das configurações, com o título da lista em comum/app.py. configuracoes.js mostra uma por vez."""
+    nome = next(n for c, n, _ in CONFIGURACOES if c == chave)
+    # id "secao-<chave>", não só "<chave>": com o mesmo nome do #endereço, o navegador rolaria a página até a seção.
+    return tag("section", tag("h2", nome), *conteudo, id=f"secao-{chave}", classe="secao")
+
+
+def salvar(id_aviso: str) -> str:
+    return mensagem(id_aviso) + tag("button", "Salvar", SETA, type="submit", classe="principal")
+
+
 def dados() -> str:
-    """Dados pessoais e contato: um formulário, um Salvar."""
-    pessoais = tag(
-        "section",
-        tag("h2", "Dados pessoais"),
+    form = tag(
+        "form",
         campo("Data de nascimento", "nascimento", type="date", autocomplete="bday"),
         tag(
             "div",
@@ -59,36 +75,44 @@ def dados() -> str:
             classe="duas",
         ),
         tag("p", "Altura e peso são opcionais. Servem para os testes físicos calcularem melhor as medidas.", classe="dica"),
+        salvar("aviso-dados"),
+        id="form-dados", novalidate=True,
     )
-    contato = tag(
-        "section",
-        tag("h2", "Contato"),
+    return secao("dados", form)
+
+
+def contato() -> str:
+    form = tag(
+        "form",
         campo("E-mail", "email", "Para trocar, enviamos um link de confirmação para o e-mail novo.",
               type="email", autocomplete="email", required=True),
         campo("Telefone", "telefone", type="tel", autocomplete="tel", inputmode="tel", maxlength=20, placeholder="(41) 99999-9999"),
+        salvar("aviso-contato"),
+        id="form-contato", novalidate=True,
     )
-    return tag(
-        "form",
-        pessoais,
-        contato,
-        mensagem("aviso-dados"),
-        tag("button", "Salvar", SETA, type="submit", classe="principal"),
-        id="form-dados", novalidate=True,
-    )
+    return secao("contato", form)
 
 
 def testes() -> str:
-    return tag(
-        "section",
-        tag("h2", "Testes físicos"),
+    """Lista dos vídeos (montada pelo configuracoes.js): cada um com Público/Privado, Destaque e Apagar."""
+    return secao(
+        "testes",
+        tag(
+            "p",
+            "Cada vídeo começa <strong>privado</strong>: só você vê. Os <strong>públicos</strong> aparecem para quem visitar o seu perfil, "
+            "e até 3 deles podem ficar em <strong>destaque</strong>, no alto do perfil.",
+            classe="apoio",
+        ),
+        tag("p", "", id="contagem-destaques", classe="contagem", hidden=True),
+        mensagem("aviso-testes"),
+        tag("div", "", id="lista-testes", classe="lista-testes"),
         tag(
             "div",
             tag("p", tag("strong", "Nenhum vídeo salvo ainda.")),
-            tag("p", "Os vídeos dos seus testes de salto e de corrida vão ficar guardados aqui, com a data e o resultado de cada um."),
+            tag("p", "Os vídeos dos seus testes de salto e de corrida ficam guardados aqui, com a data e o resultado de cada um."),
             tag("p", '<a href="../testes-fisicos/salto.html">Fazer um teste</a>'),
-            classe="vazio", id="lista-testes",
+            classe="vazio", id="testes-vazio", hidden=True,
         ),
-        classe="testes",
     )
 
 
@@ -106,17 +130,15 @@ def conta() -> str:
         tag("button", "Trocar senha", type="submit", classe="secundario"),
         id="form-senha", novalidate=True,
     )
-    return tag(
-        "section",
-        tag("h2", "Conta"),
+    return secao(
+        "conta",
         senha,
         tag("div", tag("button", "Sair da conta", type="button", id="sair", classe="texto"), classe="sair-linha"),
-        classe="conta",
     )
 
 
 def gerar() -> str:
-    folha = tag("main", topo(), dados(), testes(), conta(), classe="folha", aria_busy="true")
+    folha = tag("main", topo(), dados(), contato(), testes(), conta(), classe="folha", aria_busy="true")
     return documento(
         TITULO,
         menu("perfil") + "\n" + tag("div", folha, classe="app"),

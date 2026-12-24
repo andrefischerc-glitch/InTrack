@@ -1,7 +1,8 @@
   // Perfil: carrega os dados da pessoa logada (tabela perfis) e abre a janela de editar (o lápis).
   // Foto e banner vão para o Storage do Supabase (buckets "fotos" e "banners", pasta com o id da pessoa); a tabela guarda
   // só o caminho. Os recordes (salto e ritmo da corrida) ficam na própria tabela perfis.
-  // Números e publicações ainda são exemplo, fixos no HTML.
+  // Os vídeos em destaque vêm da tabela testes (escolhidos em Configurações > Testes físicos).
+  // A engrenagem abre o menu das configurações. Números e publicações ainda são exemplo, fixos no HTML.
   const CAMPOS = ["nome", "usuario", "esporte", "modalidade", "cidade", "bio"];
   const COLUNAS = "nome, usuario, esporte, modalidade, cidade, bio, foto, banner, salto_cm, salto_data, corrida_ritmo, corrida_data";
   const MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
@@ -89,7 +90,59 @@
     if (r.error) return console.error("perfil:", r.error.message);
     perfil = r.data;
     mostrar(perfil);
+    carregarDestaques();
   }
+
+  // ---------- Destaques: até 3 vídeos de testes (bucket privado "testes", com link temporário) ----------
+  const TIPOS = { salto: "Salto vertical", corrida: "Corrida" };
+  const marca = t => t.resultado == null ? TIPOS[t.tipo]
+    : t.tipo === "salto" ? `${numeroTexto(t.resultado)} cm` : `${ritmoTexto(Math.round(t.resultado))}/km`;
+
+  async function carregarDestaques() {
+    const r = await sb.from("testes").select("tipo, resultado, video, feito_em")
+      .eq("atleta", uid).eq("destaque", true).order("feito_em", { ascending: false }).limit(3);
+    if (r.error || !r.data.length) {
+      if (r.error && !/testes|relation|schema cache/i.test(r.error.message)) console.warn("destaques:", r.error.message);
+      return; // sem a tabela ainda, ou sem destaques: a seção fica escondida
+    }
+    const links = await sb.storage.from("testes").createSignedUrls(r.data.map(t => t.video), 3600);
+    if (links.error) return console.warn("destaques:", links.error.message);
+    const lista = $("lista-destaques");
+    lista.replaceChildren(...r.data.map((t, i) => {
+      const fig = document.createElement("figure");
+      fig.className = "destaque";
+      const video = document.createElement("video");
+      Object.assign(video, { src: links.data[i]?.signedUrl || "", controls: true, playsInline: true, preload: "metadata", muted: true });
+      const legenda = document.createElement("figcaption");
+      const b = document.createElement("b");
+      b.textContent = marca(t);
+      legenda.append(b, `${TIPOS[t.tipo]} · ${dataCurta(t.feito_em.slice(0, 10))}`);
+      fig.append(video, legenda);
+      return fig;
+    }));
+    lista.closest("section").hidden = false;
+  }
+
+  // ---------- Engrenagem: menu das configurações ----------
+  const botaoConfig = $("abrir-config"), menuConfig = $("menu-config");
+  function menuAberto(aberto) {
+    menuConfig.hidden = !aberto;
+    botaoConfig.setAttribute("aria-expanded", String(aberto));
+  }
+  botaoConfig.addEventListener("click", e => {
+    menuAberto(menuConfig.hidden);
+    // Aberto pelo teclado (Enter ou espaço: e.detail é 0), o foco vai para o primeiro item; com o mouse, fica no botão.
+    if (!menuConfig.hidden && e.detail === 0) menuConfig.querySelector("a").focus();
+  });
+  document.addEventListener("click", e => {
+    if (!menuConfig.hidden && !e.target.closest(".config")) menuAberto(false);
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && !menuConfig.hidden) {
+      menuAberto(false);
+      botaoConfig.focus();
+    }
+  });
 
   // ---------- Abrir e fechar a janela ----------
   $("abrir-editar").addEventListener("click", () => {

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Arquivo gerado por build.py a partir de codigos/configuracoes/pagina.py. Não edite aqui: altere o código em codigos/ e rode build.py. -->
 <title>Configurações · InTrack</title>
-<link rel="stylesheet" href="../estilos/configuracoes.css?v=5a1145d1">
+<link rel="stylesheet" href="../estilos/configuracoes.css?v=e15c4850">
 </head>
 <body>
 <nav class="menu" aria-label="Principal">
@@ -20,10 +20,16 @@
       <a href="../perfil/perfil.html" class="voltar"><svg viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M26 7H2M8 1L2 7l6 6"/></svg>Perfil</a>
       <h1>Configurações</h1>
       <p class="apoio">Só você vê o que está aqui. Foto, nome, bio e recordes são editados no lápis do perfil.</p>
+      <nav class="abas" aria-label="Seções das configurações">
+        <a href="#dados" data-secao="dados">Dados pessoais</a>
+        <a href="#contato" data-secao="contato">Contato</a>
+        <a href="#testes" data-secao="testes">Testes físicos</a>
+        <a href="#conta" data-secao="conta">Conta</a>
+      </nav>
     </div>
-    <form id="form-dados" novalidate>
-      <section>
-        <h2>Dados pessoais</h2>
+    <section id="secao-dados" class="secao">
+      <h2>Dados pessoais</h2>
+      <form id="form-dados" novalidate>
         <div class="campo">
           <label for="nascimento">Data de nascimento</label>
           <input id="nascimento" name="nascimento" type="date" autocomplete="bday">
@@ -39,9 +45,15 @@
           </div>
         </div>
         <p class="dica">Altura e peso são opcionais. Servem para os testes físicos calcularem melhor as medidas.</p>
-      </section>
-      <section>
-        <h2>Contato</h2>
+        <p id="aviso-dados" class="aviso" role="status" aria-live="polite" hidden></p><button type="submit" class="principal">
+          Salvar
+          <svg viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 7h24M18 1l6 6-6 6"/></svg>
+        </button>
+      </form>
+    </section>
+    <section id="secao-contato" class="secao">
+      <h2>Contato</h2>
+      <form id="form-contato" novalidate>
         <div class="campo">
           <label for="email">E-mail</label>
           <input id="email" name="email" type="email" autocomplete="email" required>
@@ -51,22 +63,25 @@
           <label for="telefone">Telefone</label>
           <input id="telefone" name="telefone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="(41) 99999-9999">
         </div>
-      </section>
-      <p id="aviso-dados" class="aviso" role="status" aria-live="polite" hidden></p>
-      <button type="submit" class="principal">
-        Salvar
-        <svg viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 7h24M18 1l6 6-6 6"/></svg>
-      </button>
-    </form>
-    <section class="testes">
+        <p id="aviso-contato" class="aviso" role="status" aria-live="polite" hidden></p><button type="submit" class="principal">
+          Salvar
+          <svg viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 7h24M18 1l6 6-6 6"/></svg>
+        </button>
+      </form>
+    </section>
+    <section id="secao-testes" class="secao">
       <h2>Testes físicos</h2>
-      <div class="vazio" id="lista-testes">
+      <p class="apoio">Cada vídeo começa <strong>privado</strong>: só você vê. Os <strong>públicos</strong> aparecem para quem visitar o seu perfil, e até 3 deles podem ficar em <strong>destaque</strong>, no alto do perfil.</p>
+      <p id="contagem-destaques" class="contagem" hidden></p>
+      <p id="aviso-testes" class="aviso" role="status" aria-live="polite" hidden></p>
+      <div id="lista-testes" class="lista-testes"></div>
+      <div class="vazio" id="testes-vazio" hidden>
         <p><strong>Nenhum vídeo salvo ainda.</strong></p>
-        <p>Os vídeos dos seus testes de salto e de corrida vão ficar guardados aqui, com a data e o resultado de cada um.</p>
+        <p>Os vídeos dos seus testes de salto e de corrida ficam guardados aqui, com a data e o resultado de cada um.</p>
         <p><a href="../testes-fisicos/salto.html">Fazer um teste</a></p>
       </div>
     </section>
-    <section class="conta">
+    <section id="secao-conta" class="secao">
       <h2>Conta</h2>
       <form id="form-senha" novalidate>
         <h3>Trocar senha</h3>
@@ -89,6 +104,6 @@
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../scripts/supabase.js?v=cb3b57fd"></script>
-<script src="../scripts/configuracoes.js?v=c1923ef6"></script>
+<script src="../scripts/configuracoes.js?v=7ef3839e"></script>
 </body>
 </html>

@@ -112,3 +112,90 @@ create policy "imagens: trocar" on storage.objects for update to authenticated
 drop policy if exists "imagens: apagar" on storage.objects;
 create policy "imagens: apagar" on storage.objects for delete to authenticated
   using (bucket_id in ('banners', 'fotos') and (storage.foldername(name))[1] = (select auth.uid())::text);
+
+-- ---------- Vídeos dos testes físicos (Configurações > Testes físicos) ----------
+-- Cada linha é um teste feito: o tipo, o resultado e o caminho do vídeo no bucket "testes" (testes/<id da pessoa>/x.webm).
+-- O atleta escolhe quem vê cada vídeo (publico) e quais aparecem em destaque no perfil (até 3, e só vídeos públicos).
+create table if not exists public.testes (
+  id        uuid primary key default gen_random_uuid(),
+  atleta    uuid not null default auth.uid() references public.perfis (id) on delete cascade,
+  tipo      text not null check (tipo in ('salto', 'corrida')),
+  resultado numeric(5, 1),  -- salto: altura em cm; corrida: ritmo em segundos por km
+  video     text not null unique,
+  publico   boolean not null default false,  -- começa privado: só fica público quando a pessoa escolhe
+  destaque  boolean not null default false,
+  feito_em  timestamptz not null default now(),
+  constraint testes_video_na_pasta check (video like atleta::text || '/%'),
+  constraint testes_destaque_publico check (not destaque or publico),
+  constraint testes_resultado check (
+    resultado is null
+    or (tipo = 'salto' and resultado between 1 and 150)
+    or (tipo = 'corrida' and resultado between 120 and 1200)
+  )
+);
+create index if not exists testes_atleta on public.testes (atleta, feito_em desc);
+
+-- Quem está logado pode ler, guardar e apagar testes; editar, só a visibilidade e o destaque. As linhas são o RLS que decide.
+grant select, insert, delete on public.testes to authenticated;
+grant update (publico, destaque) on public.testes to authenticated;
+
+alter table public.testes enable row level security;
+
+drop policy if exists "testes: ver os proprios" on public.testes;
+create policy "testes: ver os proprios" on public.testes for select to authenticated
+  using (atleta = (select auth.uid()));
+
+-- Para quando os perfis puderem ser vistos por outras pessoas: os vídeos públicos já ficam liberados para quem tem conta.
+drop policy if exists "testes: ver os publicos" on public.testes;
+create policy "testes: ver os publicos" on public.testes for select to authenticated
+  using (publico);
+
+drop policy if exists "testes: guardar" on public.testes;
+create policy "testes: guardar" on public.testes for insert to authenticated
+  with check (atleta = (select auth.uid()));
+
+drop policy if exists "testes: editar" on public.testes;
+create policy "testes: editar" on public.testes for update to authenticated
+  using (atleta = (select auth.uid())) with check (atleta = (select auth.uid()));
+
+drop policy if exists "testes: apagar" on public.testes;
+create policy "testes: apagar" on public.testes for delete to authenticated
+  using (atleta = (select auth.uid()));
+
+-- No máximo 3 vídeos em destaque por atleta.
+create or replace function public.limitar_destaques() returns trigger
+language plpgsql set search_path = public as $$
+begin
+  if new.destaque and (tg_op = 'INSERT' or not old.destaque) and
+     (select count(*) from public.testes where atleta = new.atleta and destaque and id <> new.id) >= 3 then
+    raise exception 'limite de 3 destaques' using errcode = 'P0001', hint = 'Tire um vídeo do destaque antes.';
+  end if;
+  return new;
+end $$;
+
+drop trigger if exists testes_limitar_destaques on public.testes;
+create trigger testes_limitar_destaques before insert or update of destaque on public.testes
+  for each row execute function public.limitar_destaques();
+
+-- Bucket PRIVADO dos vídeos (sem link aberto: o site pede um link temporário). Até 50 MB, o máximo do plano grátis.
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('testes', 'testes', false, 52428800, array['video/webm', 'video/mp4', 'video/quicktime'])
+on conflict (id) do update
+  set public = excluded.public, file_size_limit = excluded.file_size_limit, allowed_mime_types = excluded.allowed_mime_types;
+
+-- A pessoa envia, vê e apaga os vídeos da própria pasta; os de outras pessoas, só os que estão marcados como públicos.
+drop policy if exists "testes: ver os proprios videos" on storage.objects;
+create policy "testes: ver os proprios videos" on storage.objects for select to authenticated
+  using (bucket_id = 'testes' and (storage.foldername(name))[1] = (select auth.uid())::text);
+
+drop policy if exists "testes: ver os videos publicos" on storage.objects;
+create policy "testes: ver os videos publicos" on storage.objects for select to authenticated
+  using (bucket_id = 'testes' and exists (select 1 from public.testes t where t.video = storage.objects.name and t.publico));
+
+drop policy if exists "testes: enviar video" on storage.objects;
+create policy "testes: enviar video" on storage.objects for insert to authenticated
+  with check (bucket_id = 'testes' and (storage.foldername(name))[1] = (select auth.uid())::text);
+
+drop policy if exists "testes: apagar video" on storage.objects;
+create policy "testes: apagar video" on storage.objects for delete to authenticated
+  using (bucket_id = 'testes' and (storage.foldername(name))[1] = (select auth.uid())::text);

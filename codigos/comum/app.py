@@ -34,6 +34,15 @@ ITENS = [
     ("perfil", "Perfil", "../perfil/perfil.html"),
 ]
 
+# Seções das configurações: (âncora em configuracoes.html, nome, linha de apoio). Usadas no menu da engrenagem do
+# perfil e nas abas da própria tela de configurações.
+CONFIGURACOES = [
+    ("dados", "Dados pessoais", "Nascimento, altura e peso"),
+    ("contato", "Contato", "E-mail e telefone"),
+    ("testes", "Testes físicos", "Vídeos, quem vê e destaques"),
+    ("conta", "Conta", "Senha e sair"),
+]
+
 # "+" do botão Publicar.
 MAIS = (
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">'

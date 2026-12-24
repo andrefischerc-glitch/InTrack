@@ -150,16 +150,69 @@
     position: relative;
     background: var(--pista);
   }
-  .pista .engrenagem {
+  .config {
     position: absolute;
     top: 16px;
     right: 16px;
+    z-index: 5;
+  }
+  .pista .engrenagem {
     background: var(--papel);
     border-color: var(--papel);
   }
-  .pista .engrenagem:hover {
+  .pista .engrenagem:hover, .pista .engrenagem[aria-expanded=true] {
     background: var(--tinta);
     border-color: var(--tinta);
+    color: var(--papel);
+  }
+  .engrenagem svg {
+    transition: transform .3s;
+  }
+  .engrenagem[aria-expanded=true] svg {
+    transform: rotate(60deg);
+  }
+  .menu-config {
+    position: absolute;
+    top: 54px;
+    right: 0;
+    width: 270px;
+    background: var(--papel);
+    border: 2px solid var(--tinta);
+    box-shadow: 6px 6px 0 var(--argila);
+  }
+  .menu-config-titulo {
+    margin: 0;
+    padding: 14px 18px 10px;
+    font: 700 .74rem/1 var(--titulo);
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--suave);
+  }
+  .menu-config a {
+    display: block;
+    padding: 12px 18px;
+    border-top: 2px solid var(--linha);
+    color: var(--tinta);
+    text-decoration: none;
+    transition: background .15s;
+  }
+  .menu-config a:hover {
+    background: #f3f4f3;
+  }
+  .menu-config a:hover strong {
+    color: var(--argila);
+  }
+  .menu-config strong {
+    display: block;
+    font: 700 1.05rem/1.2 var(--titulo);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+  .menu-config small {
+    display: block;
+    margin-top: 2px;
+    color: var(--suave);
+    font-size: .85rem;
   }
   .pista .arte {
     display: block;
@@ -350,6 +403,35 @@
   thead th:last-child, .data {
     text-align: right;
     padding-right: 0;
+  }
+  .destaques {
+    margin-top: 48px;
+  }
+  .destaques-grade {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+  }
+  .destaque {
+    margin: 0;
+    min-width: 0;
+  }
+  .destaque video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    object-fit: cover;
+    background: #000;
+  }
+  .destaque figcaption {
+    padding: 8px 0 0;
+    font-size: .85rem;
+    color: var(--suave);
+  }
+  .destaque figcaption b {
+    display: block;
+    color: var(--tinta);
+    font: 700 1.25rem/1.1 var(--titulo);
   }
   .publicacoes {
     margin-top: 48px;
@@ -670,8 +752,34 @@
       text-transform: none;
       letter-spacing: 0;
     }
-    .recordes, .publicacoes {
+    .recordes, .destaques, .publicacoes {
       margin-top: 30px;
+    }
+    .destaques-grade {
+      gap: 2px;
+      margin: 0 -22px;
+    }
+    .destaque figcaption {
+      padding: 6px 8px 0;
+    }
+    .destaque figcaption b {
+      font: 700 1rem/1.2 var(--texto);
+    }
+    .menu-config {
+      width: min(270px, calc(100vw - 32px));
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .18);
+      overflow: hidden;
+    }
+    .menu-config-titulo {
+      font: 600 .85rem/1.2 var(--texto);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .menu-config strong {
+      font: 700 1rem/1.25 var(--texto);
+      letter-spacing: 0;
+      text-transform: none;
     }
     thead th {
       font: 600 .85rem/1.2 var(--texto);

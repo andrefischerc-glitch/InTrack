@@ -30,7 +30,9 @@ def opcoes() -> str:
     altura = tag(
         "div",
         tag("label", "Sua altura (cm)", para="altura"),
-        tag("input", id="altura", type="number", min=120, max=220, value=170, inputmode="numeric"),
+        tag("input", id="altura", type="number", min=120, max=220, value=170, inputmode="numeric", aria_describedby="altura-origem"),
+        # Aparece quando corrida.js preenche a altura salva em Configurações > Dados pessoais.
+        tag("p", 'Das suas <a href="../configuracoes/configuracoes.html#dados">configurações</a>', id="altura-origem", classe="origem", hidden=True),
         classe="opcao",
     )
     esteira = tag(

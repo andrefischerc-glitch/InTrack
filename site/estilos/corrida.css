@@ -41,6 +41,16 @@
   .opcao select:disabled, .opcao input:disabled {
     opacity: .5;
   }
+  .origem {
+    margin: 6px 0 0;
+    font-size: .82rem;
+    color: var(--suave);
+  }
+  .origem a {
+    color: var(--verde);
+    font-weight: 600;
+    text-underline-offset: 3px;
+  }
   #ritmoInfo {
     min-height: 2.8em;
   }

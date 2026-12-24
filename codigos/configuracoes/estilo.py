@@ -2,7 +2,8 @@
 
 Mesmo visual do perfil (comum/app.py e docs/guia-de-estilo.html): coluna de 640 px com o menu do app; no computador,
 títulos condensados em maiúsculas e campos só com a linha de baixo; no celular, fonte de texto e campos em caixa
-arredondada, como no cadastro.
+arredondada, como no cadastro. As seções ficam em abas (como as dos testes); em Testes físicos, cada vídeo é uma linha
+com o vídeo à esquerda e, à direita, o resultado, Privado/Público, Destaque e Apagar.
 """
 from codigos.comum.app import CELULAR, base
 from codigos.comum.estilo import css, media, regra
@@ -12,7 +13,7 @@ ROTULO = "700 .74rem/1 var(--titulo)"  # rótulo do guia: condensado, maiúscula
 CSS = css(
     *base("640px"),
     regra(".folha", padding="28px 24px 56px"),
-    regra(".folha[aria-busy=true] form, .folha[aria-busy=true] .conta", visibility="hidden"),  # até carregar os dados
+    regra(".folha[aria-busy=true] .secao", visibility="hidden"),  # até carregar os dados
     # ---------- Topo ----------
     regra(
         ".voltar",
@@ -31,8 +32,25 @@ CSS = css(
     regra(".voltar:hover svg", transform="translateX(-4px)"),
     regra("h1", margin="8px 0 0", font="700 2.6rem/1 var(--titulo)", text_transform="uppercase", letter_spacing=".01em"),
     regra(".apoio", margin="12px 0 0", color="var(--suave)"),
-    # ---------- Seções: título e uma linha forte em cima, sem caixas ----------
-    regra("section", margin_top="40px", padding_top="18px", border_top="2px solid var(--tinta)"),
+    # ---------- Abas das seções (as mesmas dos testes) ----------
+    regra(".abas", display="flex", gap="28px", margin_top="28px", border_bottom="2px solid var(--linha)", overflow_x="auto", scrollbar_width="none"),
+    regra(
+        ".abas a",
+        flex="none",
+        padding="12px 0 10px",
+        margin_bottom="-2px",
+        border_bottom="2px solid transparent",
+        color="var(--suave)",
+        text_decoration="none",
+        font=ROTULO,
+        letter_spacing=".2em",
+        text_transform="uppercase",
+        white_space="nowrap",
+    ),
+    regra(".abas a:hover", color="var(--tinta)"),
+    regra(".abas a[aria-current]", color="var(--tinta)", border_color="var(--argila)"),
+    # ---------- Seções: uma por vez, com o título e uma linha forte em cima, sem caixas ----------
+    regra("section", margin_top="30px"),  # as abas já fazem a linha de cima
     regra("h2", margin="0 0 20px", font="700 1.6rem/1.05 var(--titulo)", text_transform="uppercase", letter_spacing=".01em"),
     regra("h3", margin="0 0 16px", font="700 1.1rem/1.1 var(--titulo)", text_transform="uppercase", letter_spacing=".04em"),
     # ---------- Campos: os mesmos da janela de editar do perfil ----------
@@ -117,11 +135,74 @@ CSS = css(
     ),
     regra("button:focus-visible, a:focus-visible", outline="3px solid var(--verde)", outline_offset="3px"),
     # ---------- Testes físicos ----------
+    regra(".secao > .apoio", margin="0 0 16px"),
+    regra(".apoio strong", color="var(--tinta)"),
+    regra(
+        ".contagem",
+        margin="0 0 12px",
+        font=ROTULO,
+        letter_spacing=".2em",
+        text_transform="uppercase",
+        color="var(--argila)",
+    ),
+    regra(
+        ".video-teste",
+        display="grid",
+        grid_template_columns="132px 1fr",
+        gap="18px",
+        padding="18px 0",
+        border_top="2px solid var(--linha)",
+    ),
+    regra(".video-teste:last-child", border_bottom="2px solid var(--linha)"),
+    regra(".video-teste video, .sem-video", display="block", width="100%", aspect_ratio="9 / 16", object_fit="cover", background="#000"),
+    regra(".sem-video", display="grid", place_items="center", padding="8px", text_align="center", color="#fff", font_size=".8rem"),
+    regra(".em-destaque video", outline="3px solid var(--argila)", outline_offset="-3px"),
+    regra(".info", min_width="0"),
+    regra(".marca", margin="0", font="700 2.2rem/1 var(--titulo)", font_variant_numeric="tabular-nums"),
+    regra(".quando", margin="6px 0 16px", color="var(--suave)", font_size=".92rem"),
+    # Privado | Público: dois botões grudados, o escolhido cheio
+    regra(".quem-ve", margin="0 0 14px", padding="0", border="0", min_width="0"),
+    regra(".quem-ve legend", margin="0 0 6px", padding="0", font=ROTULO, letter_spacing=".2em", text_transform="uppercase", color="var(--suave)"),
+    regra(
+        ".opcao",
+        position="relative",
+        display="inline-grid",
+        place_items="center",
+        min_height="40px",
+        padding="0 16px",
+        border="2px solid var(--tinta)",
+        cursor="pointer",
+        font="700 .85rem/1 var(--titulo)",
+        letter_spacing=".14em",
+        text_transform="uppercase",
+        transition="background .15s, color .15s",
+    ),
+    regra(".opcao + .opcao", border_left="0"),
+    regra(".opcao input", position="absolute", opacity="0", pointer_events="none"),
+    regra(".opcao:has(:checked)", background="var(--tinta)", color="var(--papel)"),
+    regra(".opcao:has(:focus-visible)", outline="3px solid var(--verde)", outline_offset="3px"),
+    regra(".acoes", display="flex", flex_wrap="wrap", align_items="center", gap="6px 18px"),
+    regra(
+        ".estrela",
+        min_height="40px",
+        padding="0 14px",
+        border="2px solid var(--argila)",
+        background="transparent",
+        color="var(--argila)",
+        cursor="pointer",
+        font="700 .85rem/1 var(--titulo)",
+        letter_spacing=".14em",
+        text_transform="uppercase",
+        transition="background .15s, color .15s",
+    ),
+    regra(".estrela[aria-pressed=true], .estrela:hover:not(:disabled)", background="var(--argila)", color="#fff"),
+    regra(".estrela:disabled", border_color="var(--linha)", color="var(--suave)", cursor="not-allowed"),
+    regra(".info .dica", margin="10px 0 0"),
     regra(".vazio", padding="20px", border="2px dashed var(--linha)", color="var(--suave)"),
     regra(".vazio p", margin="0 0 8px"),
     regra(".vazio p:last-child", margin="0"),
     regra(".vazio strong", color="var(--tinta)"),
-    regra("main a:not(.voltar)", color="var(--verde)", font_weight="600", text_underline_offset="3px"),
+    regra(".vazio a", color="var(--verde)", font_weight="600", text_underline_offset="3px"),
     # ---------- Conta ----------
     regra(".sair-linha", margin_top="28px", padding_top="12px", border_top="2px solid var(--linha)"),
     media(
@@ -133,7 +214,7 @@ CSS = css(
         regra("h3", font="700 1.05rem/1.2 var(--texto)", text_transform="none", letter_spacing="0"),
         regra(".voltar, label", font="600 .9rem/1.2 var(--texto)", letter_spacing="0", text_transform="none"),
         regra("label", color="var(--tinta)", margin_bottom="6px"),
-        regra("section", margin_top="32px"),
+        regra("section", margin_top="24px"),
         regra("input", border="2px solid var(--linha)", border_radius="12px", padding="0 14px", min_height="50px"),
         regra(
             ".principal, .secundario",
@@ -146,6 +227,15 @@ CSS = css(
         regra(".principal", min_height="50px"),
         regra(".principal svg", display="none"),
         regra(".vazio", border_radius="12px"),
+        regra(".abas", gap="22px", margin="22px -20px 0", padding="0 20px"),
+        regra(".abas a, .contagem, .quem-ve legend", font="600 .95rem/1.2 var(--texto)", letter_spacing="0", text_transform="none"),
+        regra(".video-teste", grid_template_columns="108px 1fr", gap="14px"),
+        regra(".video-teste video, .sem-video", border_radius="10px"),
+        regra(".marca", font="700 1.6rem/1.1 var(--texto)"),
+        regra(".opcao, .estrela", font="600 .9rem/1 var(--texto)", letter_spacing="0", text_transform="none", min_height="42px"),
+        regra(".opcao:first-of-type", border_radius="10px 0 0 10px"),
+        regra(".opcao:last-of-type", border_radius="0 10px 10px 0"),
+        regra(".estrela", border_radius="10px"),
     ),
     media("(max-width: 380px)", regra(".duas", grid_template_columns="1fr", gap="0")),
 )

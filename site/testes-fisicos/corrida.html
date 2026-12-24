@@ -6,7 +6,7 @@
 <!-- Arquivo gerado por build.py a partir de codigos/testes_fisicos/corrida/pagina.py. Não edite aqui: altere o código em codigos/ e rode build.py. -->
 <title>Corrida · InTrack</title>
 <link rel="stylesheet" href="../estilos/salto.css?v=05bbcf03">
-<link rel="stylesheet" href="../estilos/corrida.css?v=5b7d8d03">
+<link rel="stylesheet" href="../estilos/corrida.css?v=d07cbebb">
 </head>
 <body>
 <nav class="menu" aria-label="Principal">
@@ -43,7 +43,8 @@
           </div>
           <div class="opcao">
             <label for="altura">Sua altura (cm)</label>
-            <input id="altura" type="number" min="120" max="220" value="170" inputmode="numeric">
+            <input id="altura" type="number" min="120" max="220" value="170" inputmode="numeric" aria-describedby="altura-origem">
+            <p id="altura-origem" class="origem" hidden>Das suas <a href="../configuracoes/configuracoes.html#dados">configurações</a></p>
           </div>
           <div class="opcao">
             <label for="esteira">Velocidade da esteira (km/h)</label>
@@ -86,6 +87,6 @@
 <script src="../scripts/supabase.js?v=cb3b57fd"></script>
 <script src="../scripts/protecao.js?v=868f1959"></script>
 <script src="../scripts/corrida_calculo.js?v=9d527055"></script>
-<script src="../scripts/corrida.js?v=6dde1e32"></script>
+<script src="../scripts/corrida.js?v=f9778308"></script>
 </body>
 </html>

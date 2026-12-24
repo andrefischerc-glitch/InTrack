@@ -32,6 +32,8 @@ CSS = css(
     regra(".opcao select:focus, .opcao input:focus", outline="none", border_color="var(--argila)"),
     regra(".opcao input::placeholder", color="#9aa19c"),
     regra(".opcao select:disabled, .opcao input:disabled", opacity=".5"),
+    regra(".origem", margin="6px 0 0", font_size=".82rem", color="var(--suave)"),
+    regra(".origem a", color="var(--verde)", font_weight="600", text_underline_offset="3px"),
     regra("#ritmoInfo", min_height="2.8em"),
     regra("#blocoAlertas, #blocoDicas", margin_top="26px"),
     regra(".alertas, .dicas", list_style="none", padding="0", margin="0", display="grid", gap="14px"),
